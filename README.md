@@ -8,3 +8,12 @@
 - بيانات التلاميذ تبقى داخل الهاتف فقط ولا تُرفع إلى أي خادم.
 
 Powered by MohTayeb
+
+## 📱 تطبيق Android (APK)
+
+يُبنى تلقائياً مع كل تحديث (GitHub Actions). رابط التحميل المباشر لآخر نسخة:
+
+**https://github.com/MohTayebz/bimoo/releases/latest/download/Noqati.apk**
+
+- الإدخال بالصوت يستعمل خدمة التعرف على الكلام في Android (تطبيق Google)، ويعمل بدون إنترنت إذا حمّلت اللغة العربية للتعرف دون اتصال.
+- ملفات Excel تُحفظ في: التنزيلات/Noqati — وملف PDF عبر «طباعة ← حفظ بتنسيق PDF».
