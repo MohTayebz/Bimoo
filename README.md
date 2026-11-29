@@ -15,5 +15,5 @@ Powered by MohTayeb
 
 **https://github.com/MohTayebz/bimoo/releases/latest/download/Noqati.apk**
 
-- الإدخال بالصوت يستعمل خدمة التعرف على الكلام في Android (تطبيق Google)، ويعمل بدون إنترنت إذا حمّلت اللغة العربية للتعرف دون اتصال.
+- الإدخال بالصوت يعمل **بدون إنترنت 100%** بنموذج عربي مدمج داخل التطبيق (Vosk + LinTO Arabic، رخصة Apache 2.0)، مع خيار استعمال Google عند توفر الإنترنت.
 - ملفات Excel تُحفظ في: التنزيلات/Noqati — وملف PDF عبر «طباعة ← حفظ بتنسيق PDF».

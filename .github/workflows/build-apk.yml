@@ -34,6 +34,35 @@ jobs:
           PY
           cp -r icons android/app/src/main/assets/icons
 
+      - name: Cache Arabic speech model
+        id: model-cache
+        uses: actions/cache@v4
+        with:
+          path: model-cache
+          key: linto-ar-tn-android-0.1
+
+      - name: Download Arabic speech model (offline)
+        if: steps.model-cache.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p model-cache
+          curl -L --retry 5 --fail -o model-cache/android-model.zip \
+            https://huggingface.co/linagora/linto-asr-ar-tn-0.1/resolve/main/android-model.zip
+          ls -la model-cache
+
+      - name: Put the model inside the APK
+        run: |
+          rm -rf /tmp/m && mkdir -p /tmp/m
+          unzip -q model-cache/android-model.zip -d /tmp/m
+          MDL=$(find /tmp/m -name final.mdl | head -1)
+          echo "final.mdl: $MDL"
+          ROOT=$(dirname "$(dirname "$MDL")")
+          if [ ! -d "$ROOT/conf" ] && [ -d "$(dirname "$MDL")/conf" ]; then ROOT=$(dirname "$MDL"); fi
+          echo "model root: $ROOT"; ls -la "$ROOT"
+          mkdir -p android/app/src/main/assets/model-ar
+          cp -r "$ROOT"/. android/app/src/main/assets/model-ar/
+          echo "linto-ar-tn-0.1" > android/app/src/main/assets/model-ar/uuid
+          du -sh android/app/src/main/assets/model-ar
+
       - name: Build APK
         working-directory: android
         run: gradle assembleRelease --no-daemon --stacktrace

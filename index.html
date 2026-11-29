@@ -1509,6 +1509,15 @@
         <select id="voiceStart" class="voice-input"></select>
         <details class="voice-more">
           <summary>⚙️ إعدادات إضافية</summary>
+          <div id="voiceEngineBox" style="display:none;">
+            <label class="voice-lbl">محرك التعرف على الكلام</label>
+            <select id="voiceEngine" class="voice-input">
+              <option value="offline">📦 المدمج في التطبيق: بدون إنترنت 100%</option>
+              <option value="auto">🔄 تلقائي: المدمج، وGoogle عند تعذره</option>
+              <option value="google">🌐 Google: يحتاج إنترنت</option>
+            </select>
+            <div class="voice-diag" id="voiceEngineStatus"></div>
+          </div>
           <label class="voice-lbl">لغة قراءة النقاط</label>
           <select id="voiceLang" class="voice-input">
             <option value="ar-DZ">العربية - الجزائر</option>
@@ -4941,7 +4950,7 @@
     const VOICE_ALIAS_KEY = "mohtayeb_voice_aliases_v1";
     const VOICE_FIELD_LABEL = { c1: "التعبير", c2: "القراءة", c3: "الإنتاج", exam: "الاختبار" };
     const VOICE_FIELD_SPOKEN = { c1: "التعبير الشفهي", c2: "القراءة والمحفوظات", c3: "الإنتاج الكتابي", exam: "الاختبار" };
-    let voiceSettings = { lang: "ar-DZ", fields: ["c1", "c2", "c3", "exam"], mode: "all", skipGraded: true, readBack: false, rate: 1, speakNames: true, local: false };
+    let voiceSettings = { lang: "ar-DZ", fields: ["c1", "c2", "c3", "exam"], mode: "all", skipGraded: true, readBack: false, rate: 1, speakNames: true, local: false, engine: "offline" };
     let voiceAliases = {};
     let VS = null; // حالة الجلسة
 
@@ -5147,6 +5156,7 @@
       try { if (speechSynthesis.speaking) speechSynthesis.cancel(); } catch (e) {}
       const rec = new SR();
       rec.lang = voiceSettings.lang || "ar-DZ";
+      rec.engine = voiceSettings.engine || "offline";
       rec.interimResults = true;
       rec.maxAlternatives = 5;
       rec.continuous = false;
@@ -5247,7 +5257,7 @@
       const info = ` [${location.protocol.replace(":", "")} · ${window.isSecureContext ? "آمن" : "غير آمن"}]`;
       if (gumErr) out.textContent = gumErr + info + " — أجرب الآن التعرف على الصوت مباشرة…";
       const rec = new SR();
-      rec.lang = voiceSettings.lang; rec.interimResults = true; rec.maxAlternatives = 3;
+      rec.lang = voiceSettings.lang; rec.engine = voiceSettings.engine || "offline"; rec.interimResults = true; rec.maxAlternatives = 3;
       let heard = "";
       rec.onstart = () => { out.textContent = "🟢 تكلم الآن: قل مثلاً «عشرة، سبعة ونص، ثمانية»"; };
       rec.onresult = ev => { heard = Array.from(ev.results).map(r => r[0].transcript).join(" "); out.textContent = "سمعت: «" + heard + "»"; };
@@ -5537,6 +5547,9 @@
       document.getElementById("voiceSpeakNames").checked = voiceSettings.speakNames !== false;
       document.getElementById("voiceRate").value = voiceSettings.rate;
       document.getElementById("voiceLocal").checked = !!voiceSettings.local;
+      const inApp = !!window.__NOQATI_APP__;
+      document.getElementById("voiceEngineBox").style.display = inApp ? "block" : "none";
+      if (inApp) { document.getElementById("voiceEngine").value = voiceSettings.engine || "offline"; voiceEngineStatusRefresh(); }
       GRADE_KEYS.forEach(k => { document.getElementById("voiceF_" + k).checked = voiceSettings.fields.includes(k); });
       if (continuousOnlyMode) document.getElementById("voiceF_exam").checked = false;
       voiceFillStartSelect();
@@ -5564,6 +5577,7 @@
       voiceSettings.speakNames = document.getElementById("voiceSpeakNames").checked;
       voiceSettings.rate = Number(document.getElementById("voiceRate").value) || 1;
       voiceSettings.local = document.getElementById("voiceLocal").checked;
+      if (window.__NOQATI_APP__) voiceSettings.engine = document.getElementById("voiceEngine").value || "offline";
       voiceSettings.fields = GRADE_KEYS.filter(k => document.getElementById("voiceF_" + k).checked);
       try { localStorage.setItem(VOICE_SET_KEY, JSON.stringify(voiceSettings)); } catch (e) {}
     }
@@ -5618,6 +5632,19 @@
       document.getElementById("voiceModal").style.display = "none";
       document.querySelectorAll("#gradesBody tr.voice-row").forEach(tr => tr.classList.remove("voice-row"));
       if (sheetNamesList.length) document.getElementById("documentWrapper").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    // حالة النموذج العربي المدمج (داخل تطبيق Android فقط)
+    function voiceEngineStatusRefresh() {
+      const el = document.getElementById("voiceEngineStatus");
+      if (!el || !window.NoqatiNative || !NoqatiNative.voskStatus) return;
+      let st = "";
+      try { st = NoqatiNative.voskStatus(); } catch (e) { st = "error"; }
+      el.textContent = st === "ready" ? "✅ النموذج العربي المدمج جاهز — يعمل بدون إنترنت"
+        : st === "loading" ? "⏳ تجهيز النموذج العربي لأول مرة (دقيقة تقريباً)…"
+        : st === "none" ? "⚠️ هذه النسخة لا تحتوي النموذج المدمج"
+        : "⚠️ تعذر تحميل النموذج المدمج: " + st.replace(/^error:?/, "");
+      if (st === "loading" && document.getElementById("voiceModal").style.display !== "none") setTimeout(voiceEngineStatusRefresh, 2000);
     }
     // =========================================================================
     // 5. عرض الجدول التفاعلي، التوسيط، الملاحظات، وحفظ Excel و PDF محلياً
@@ -6329,7 +6356,6 @@
     }
   </script>
   <script>
-    // تطبيق قابل للتثبيت + يعمل بدون إنترنت بعد أول فتح
     if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
       window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(e => console.warn("SW:", e)));
     }

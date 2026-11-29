@@ -40,6 +40,12 @@ import androidx.core.content.FileProvider;
 import androidx.webkit.WebViewAssetLoader;
 
 import org.json.JSONArray;
+import org.vosk.LibVosk;
+import org.vosk.LogLevel;
+import org.vosk.Model;
+import org.vosk.Recognizer;
+import org.vosk.android.SpeechService;
+import org.vosk.android.StorageService;
 import org.json.JSONObject;
 
 import java.io.File;
@@ -73,6 +79,17 @@ public class MainActivity extends Activity {
 
     private WebView printView;
     private boolean activityPaused = false;
+
+    // التعرف المدمج بدون إنترنت (Vosk + نموذج عربي داخل التطبيق)
+    private Model voskModel;
+    private String voskState = "loading";
+    private SpeechService voskService;
+    private String voskId = null;
+    private static final String GRAMMAR_WORDS =
+        "صفر واحد واحدة وحدة اثنين اثنان زوج جوج ثلاثة ثلاث تلاتة تلاثة أربعة اربعة اربع ربعة خمسة خمس ستة ست سبعة سبع ثمانية ثمنية تمنية ثمان تسعة تسع عشرة عشر "
+      + "عشرين خمسين سبعين خمسة وعشرين و ونص نص نصف النص ربع وربع الربع ثلاث ارباع أرباع الا إلا غير فاصلة فاصل "
+      + "التالي تالي تجاوز السابق رجوع ارجع اعد أعد عاود كرر غائب غايب امسح احذف صحح خطأ غلط توقف قف وقف خلاص انتهى كلها الكل "
+      + "zero un une deux trois quatre cinq six sept huit neuf dix et demi virgule suivant";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -155,6 +172,8 @@ public class MainActivity extends Activity {
         if (!hasPerm(Manifest.permission.RECORD_AUDIO)) {
             requestPermissions(new String[]{Manifest.permission.RECORD_AUDIO}, REQ_AUDIO);
         }
+
+        initVosk();
 
         if (savedInstanceState != null) web.restoreState(savedInstanceState);
         else web.loadUrl(START_URL);
@@ -272,6 +291,132 @@ public class MainActivity extends Activity {
             pendingWebPermission = null;
         }
         if (requestCode == REQ_AUDIO && !granted) toast("بدون إذن الميكروفون لن يعمل الإدخال بالصوت");
+    }
+
+    // ------------------------------------------------------------------ النموذج العربي المدمج (بدون إنترنت)
+    private void initVosk() {
+        try {
+            String[] list = getAssets().list("model-ar");
+            if (list == null || list.length == 0) { voskState = "none"; return; }
+        } catch (Exception e) { voskState = "none"; return; }
+        try { LibVosk.setLogLevel(LogLevel.WARNINGS); } catch (Throwable ignored) { }
+        voskState = "loading";
+        StorageService.unpack(this, "model-ar", "model-ar",
+            model -> { voskModel = model; voskState = "ready"; },
+            exception -> { voskState = "error:" + exception.getMessage(); });
+    }
+
+    private Recognizer makeRecognizer() throws Exception {
+        String grammar = new JSONArray().put(GRAMMAR_WORDS).put("[unk]").toString();
+        try {
+            Recognizer r = new Recognizer(voskModel, 16000.0f, grammar);
+            r.setMaxAlternatives(5);
+            return r;
+        } catch (Throwable t) {
+            Recognizer r = new Recognizer(voskModel, 16000.0f);
+            r.setMaxAlternatives(5);
+            return r;
+        }
+    }
+
+    private static ArrayList<String> voskTexts(String json, String key) {
+        ArrayList<String> out = new ArrayList<>();
+        try {
+            JSONObject o = new JSONObject(json);
+            if (o.has("alternatives")) {
+                JSONArray a = o.getJSONArray("alternatives");
+                for (int i = 0; i < a.length(); i++) {
+                    String t = a.getJSONObject(i).optString("text", "").replace("[unk]", "").trim();
+                    if (!t.isEmpty() && !out.contains(t)) out.add(t);
+                }
+            } else {
+                String t = o.optString(key, "").replace("[unk]", "").trim();
+                if (!t.isEmpty()) out.add(t);
+            }
+        } catch (Exception ignored) { }
+        return out;
+    }
+
+    private void stopVosk() {
+        if (voskService != null) {
+            try { voskService.stop(); } catch (Throwable ignored) { }
+            try { voskService.shutdown(); } catch (Throwable ignored) { }
+            voskService = null;
+        }
+    }
+
+    private void startVosk(final String id) {
+        if (!hasPerm(Manifest.permission.RECORD_AUDIO)) {
+            emit(id, "error", JSONObject.quote("not-allowed"));
+            emit(id, "end", "null");
+            requestPermissions(new String[]{Manifest.permission.RECORD_AUDIO}, REQ_AUDIO);
+            return;
+        }
+        stopVosk();
+        if (recognizer != null) try { recognizer.cancel(); } catch (Exception ignored) { }
+        voskId = id;
+        try {
+            Recognizer rec = makeRecognizer();
+            voskService = new SpeechService(rec, 16000.0f);
+            final boolean[] ended = {false};
+            final Runnable end = () -> {
+                if (ended[0]) return;
+                ended[0] = true;
+                ui.post(this::stopVosk);
+                emit(id, "end", "null");
+                if (id.equals(voskId)) voskId = null;
+            };
+            voskService.startListening(new org.vosk.android.RecognitionListener() {
+                boolean speech = false;
+                @Override public void onPartialResult(String hyp) {
+                    ArrayList<String> t = voskTexts(hyp, "partial");
+                    if (t.isEmpty()) return;
+                    if (!speech) { speech = true; emit(id, "speechstart", "null"); }
+                    emit(id, "partial", new JSONArray(t).toString());
+                }
+                @Override public void onResult(String hyp) {
+                    ArrayList<String> t = voskTexts(hyp, "text");
+                    if (t.isEmpty()) return;          // صمت: نواصل الاستماع
+                    emit(id, "final", new JSONArray(t).toString());
+                    end.run();
+                }
+                @Override public void onFinalResult(String hyp) {
+                    ArrayList<String> t = voskTexts(hyp, "text");
+                    if (!t.isEmpty()) emit(id, "final", new JSONArray(t).toString());
+                    end.run();
+                }
+                @Override public void onError(Exception e) {
+                    emit(id, "error", JSONObject.quote("audio-capture"));
+                    end.run();
+                }
+                @Override public void onTimeout() {
+                    emit(id, "error", JSONObject.quote("no-speech"));
+                    end.run();
+                }
+            }, 9000);
+            emit(id, "start", "null");
+        } catch (Throwable e) {
+            stopVosk();
+            emit(id, "error", JSONObject.quote("audio-capture"));
+            emit(id, "end", "null");
+        }
+    }
+
+    private void routeSpeech(String id, String lang, String engine, boolean preferOffline) {
+        if (activityPaused) { startSpeech(id, lang, preferOffline); return; }
+        boolean voskReady = voskModel != null;
+        boolean googleOk = SpeechRecognizer.isRecognitionAvailable(this);
+        if ("google".equals(engine) && googleOk) { stopVosk(); startSpeech(id, lang, preferOffline); return; }
+        if (voskReady) { startVosk(id); return; }
+        if ("loading".equals(voskState) && !"auto".equals(engine) && !"google".equals(engine)) {
+            toast("⏳ النموذج العربي يُجهَّز لأول مرة، انتظر قليلاً…");
+            final String pid = id;
+            ui.postDelayed(() -> { emit(pid, "error", JSONObject.quote("no-speech")); emit(pid, "end", "null"); }, 2500);
+            return;
+        }
+        if (googleOk) { startSpeech(id, lang, preferOffline); return; }
+        emit(id, "error", JSONObject.quote("service-not-allowed"));
+        emit(id, "end", "null");
     }
 
     // ------------------------------------------------------------------ التعرف على الكلام (نظام Android)
@@ -448,18 +593,31 @@ public class MainActivity extends Activity {
     private class Bridge {
         @JavascriptInterface
         public void speechStart(final String id, final String lang, final boolean preferOffline) {
-            ui.post(() -> startSpeech(id, lang == null || lang.isEmpty() ? "ar-DZ" : lang, preferOffline));
+            ui.post(() -> routeSpeech(id, lang == null || lang.isEmpty() ? "ar-DZ" : lang, "offline", preferOffline));
         }
 
         @JavascriptInterface
+        public void speechStart2(final String id, final String lang, final String engine, final boolean preferOffline) {
+            ui.post(() -> routeSpeech(id, lang == null || lang.isEmpty() ? "ar-DZ" : lang, engine == null ? "offline" : engine, preferOffline));
+        }
+
+        @JavascriptInterface
+        public String voskStatus() { return voskState; }
+
+        @JavascriptInterface
         public void speechStop() {
-            ui.post(() -> { if (recognizer != null) try { recognizer.stopListening(); } catch (Exception ignored) { } });
+            ui.post(() -> {
+                if (voskService != null) { try { voskService.stop(); } catch (Throwable ignored) { } }
+                if (recognizer != null) try { recognizer.stopListening(); } catch (Exception ignored) { }
+            });
         }
 
         @JavascriptInterface
         public void speechCancel() {
             ui.post(() -> {
                 speechId = null;
+                voskId = null;
+                stopVosk();
                 if (recognizer != null) try { recognizer.cancel(); } catch (Exception ignored) { }
             });
         }
@@ -543,6 +701,7 @@ public class MainActivity extends Activity {
         activityPaused = true;
         if (recognizer != null) try { recognizer.cancel(); } catch (Exception ignored) { }
         if (speechId != null) { emit(speechId, "end", "null"); speechId = null; }
+        if (voskId != null) { stopVosk(); emit(voskId, "end", "null"); voskId = null; }
         if (web != null) web.evaluateJavascript("try{autoSaveSessionState&&autoSaveSessionState()}catch(e){}", null);
     }
 
@@ -554,6 +713,8 @@ public class MainActivity extends Activity {
 
     @Override
     protected void onDestroy() {
+        stopVosk();
+        if (voskModel != null) { try { voskModel.close(); } catch (Throwable ignored) { } voskModel = null; }
         if (recognizer != null) { try { recognizer.destroy(); } catch (Exception ignored) { } recognizer = null; }
         if (tts != null) { try { tts.shutdown(); } catch (Exception ignored) { } tts = null; }
         if (web != null) { web.destroy(); web = null; }

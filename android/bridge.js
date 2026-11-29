@@ -36,7 +36,8 @@
         me.onend && me.onend({});
       }
     };
-    N.speechStart(id, me.lang || "ar-DZ", !!me.processLocally);
+    if (N.speechStart2) N.speechStart2(id, me.lang || "ar-DZ", me.engine || "offline", !!me.processLocally);
+    else N.speechStart(id, me.lang || "ar-DZ", !!me.processLocally);
   };
   NativeSR.prototype.stop = function () { N.speechStop(); };
   NativeSR.prototype.abort = function () {
