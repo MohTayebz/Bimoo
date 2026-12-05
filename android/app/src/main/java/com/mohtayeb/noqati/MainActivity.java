@@ -39,6 +39,8 @@ import android.widget.Toast;
 import androidx.core.content.FileProvider;
 import androidx.webkit.WebViewAssetLoader;
 
+import com.google.firebase.messaging.FirebaseMessaging;
+
 import org.json.JSONArray;
 import org.vosk.LibVosk;
 import org.vosk.LogLevel;
@@ -62,6 +64,7 @@ public class MainActivity extends Activity {
     private static final int REQ_FILE = 1001;
     private static final int REQ_AUDIO = 1002;
     private static final int REQ_CAMERA = 1003;
+    private static final int REQ_NOTIFY = 1004;
 
     private WebView web;
     private final Handler ui = new Handler(Looper.getMainLooper());
@@ -169,9 +172,18 @@ public class MainActivity extends Activity {
             }
         });
 
+        // الأذونات في طلب واحد: Android يتجاهل طلباً ثانياً أثناء عرض الأول
+        boolean needNotify = Build.VERSION.SDK_INT >= 33 && !hasPerm(Manifest.permission.POST_NOTIFICATIONS);
         if (!hasPerm(Manifest.permission.RECORD_AUDIO)) {
-            requestPermissions(new String[]{Manifest.permission.RECORD_AUDIO}, REQ_AUDIO);
+            requestPermissions(needNotify
+                    ? new String[]{Manifest.permission.RECORD_AUDIO, Manifest.permission.POST_NOTIFICATIONS}
+                    : new String[]{Manifest.permission.RECORD_AUDIO}, REQ_AUDIO);
+        } else if (needNotify) {
+            requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, REQ_NOTIFY);
         }
+
+        // إشعارات التحديث: كل الهواتف تشترك في الموضوع noqati
+        FirebaseMessaging.getInstance().subscribeToTopic("noqati");
 
         initVosk();
 
