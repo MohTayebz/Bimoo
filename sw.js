@@ -1,5 +1,5 @@
 // نقاطي — Service Worker: يحفظ التطبيق في الهاتف ليعمل بدون إنترنت
-const CACHE = "noqati-v11";
+const CACHE = "rakmana-v1";
 const FILES = ["./", "./index.html", "./manifest.webmanifest", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/maskable-512.png", "./icons/apple-touch-icon.png", "./icons/icon-32.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => {

@@ -55,7 +55,7 @@ import java.util.ArrayList;
 import java.util.Locale;
 
 /**
- * نقاطي — غلاف Android للأداة: WebView + ميكروفون + تعرف على الكلام + نطق + ملفات + طباعة PDF.
+ * حجز نقاط الرقمنة — غلاف Android للأداة: WebView + ميكروفون + تعرف على الكلام + نطق + ملفات + طباعة PDF.
  */
 public class MainActivity extends Activity {
     private static final String START_URL = "https://appassets.androidplatform.net/assets/index.html";

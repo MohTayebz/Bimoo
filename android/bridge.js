@@ -1,4 +1,4 @@
-/* نقاطي — جسر تطبيق Android: ميكروفون/تعرف على الكلام، نطق، حفظ الملفات، طباعة PDF */
+/* حجز نقاط الرقمنة — جسر تطبيق Android: ميكروفون/تعرف على الكلام، نطق، حفظ الملفات، طباعة PDF */
 (function () {
   var N = window.NoqatiNative;
   if (!N) return;
@@ -110,7 +110,7 @@
   window.open = function (url) {
     if (url && /^blob:/.test(String(url))) {
       fetch(url).then(function (r) { return r.blob(); }).then(function (b) {
-        if (/html/.test(b.type)) b.text().then(function (t) { N.printHtml(t, "نقاطي - كشف النقاط"); });
+        if (/html/.test(b.type)) b.text().then(function (t) { N.printHtml(t, "حجز نقاط الرقمنة - كشف النقاط"); });
         else blobToBase64(b, function (s) { N.saveFile("noqati_file", b.type, s); });
       });
       return { close: function () {}, focus: function () {}, closed: false };

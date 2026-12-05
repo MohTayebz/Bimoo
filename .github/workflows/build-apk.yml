@@ -1,4 +1,4 @@
-name: Build APK (نقاطي)
+name: Build APK (حجز نقاط الرقمنة)
 
 on:
   push:
@@ -29,7 +29,8 @@ jobs:
           cp android/bridge.js android/app/src/main/assets/bridge.js
           python3 - <<'PY'
           src = open('index.html', encoding='utf-8').read()
-          src = src.replace('<head>', '<head>\n  <script src="bridge.js"></script>', 1)
+          import os
+          src = src.replace('<head>', '<head>\n  <script src="bridge.js"></script>\n  <script>window.APP_BUILD=%d;</script>' % int(os.environ['GITHUB_RUN_NUMBER']), 1)
           open('android/app/src/main/assets/index.html', 'w', encoding='utf-8').write(src)
           PY
           cp -r icons android/app/src/main/assets/icons
@@ -79,9 +80,9 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v1.0.${{ github.run_number }}
-          name: نقاطي 1.0.${{ github.run_number }}
+          name: حجز نقاط الرقمنة 1.0.${{ github.run_number }}
           body: |
-            تطبيق نقاطي لـ Android — حمّل ملف Noqati.apk وثبّته.
+            تطبيق حجز نقاط الرقمنة لـ Android — حمّل ملف Noqati.apk وثبّته.
             رابط ثابت لآخر نسخة: https://github.com/${{ github.repository }}/releases/latest/download/Noqati.apk
           files: Noqati.apk
           make_latest: true
