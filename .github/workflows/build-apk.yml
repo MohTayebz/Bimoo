@@ -57,3 +57,17 @@ jobs:
             رابط ثابت لآخر نسخة: https://github.com/${{ github.repository }}/releases/latest/download/Noqati.apk
           files: Noqati.apk
           make_latest: true
+
+      # إشعار تلقائي بعد نشر النسخة الجديدة (يُتجاوز إذا لم يوجد المفتاح)
+      - name: Send update notification
+        continue-on-error: true
+        env:
+          FIREBASE_KEY: ${{ secrets.FIREBASE_KEY }}
+          APP: noqati
+          TITLE: تحديث جديد
+          BODY: افتح التطبيق لتنزيل التحديث
+        run: |
+          if [ -z "$FIREBASE_KEY" ]; then echo "No FIREBASE_KEY secret, skipping"; exit 0; fi
+          cd panel
+          npm install --no-save firebase-admin@13
+          node send.js
