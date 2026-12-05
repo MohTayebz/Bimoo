@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "572456023227",
+    "project_id": "my-app-center-4c745",
+    "storage_bucket": "my-app-center-4c745.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:572456023227:android:a96e73517a47f7e3c3659e",
+        "android_client_info": {
+          "package_name": "com.mohtayeb.noqati"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBS_mJLVP7CshzVZxwtMIjM2pNa8qBcqTQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
