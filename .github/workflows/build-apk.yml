@@ -3,6 +3,11 @@ name: Build APK (حجز نقاط الرقمنة)
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - 'panel/**'
+      - '.github/workflows/send-notification.yml'
+      - 'sw.js'
+      - 'README.md'
   workflow_dispatch:
 
 permissions:

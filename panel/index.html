@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>App Designer Panel</title>
+<style>
+body{font-family:system-ui,sans-serif;margin:0 auto;max-width:520px;padding:16px;background:#f2f4f8;color:#172033}
+h1{font-size:22px}
+section{background:#fff;border-radius:12px;padding:14px;margin-bottom:12px}
+input,textarea,select,button{box-sizing:border-box;width:100%;font:inherit;padding:10px;margin-top:8px;border-radius:8px;border:1px solid #c5ccd9}
+button{background:#1e4b8f;color:#fff;border:0}
+button.light{background:#e5eaf3;color:#172033}
+#status{position:sticky;bottom:0;background:#172033;color:#fff;padding:10px;border-radius:8px;white-space:pre-wrap}
+#status:empty{display:none}
+</style>
+</head>
+<body>
+<h1>App Designer Panel</h1>
+<section>
+  <b>1. GitHub token</b> (saved on this phone only)
+  <input id="token" type="password" autocomplete="off" placeholder="Paste token">
+  <button id="saveToken">Save</button>
+  <button id="forget" class="light">Forget token</button>
+</section>
+<section>
+  <b>2. My app</b>
+  <select id="apps"></select>
+  <p id="version"></p>
+  <button id="build">Build new version</button>
+</section>
+<section>
+  <b>3. Notification</b>
+  <input id="title" dir="auto" value="تحديث جديد">
+  <textarea id="message" dir="auto" rows="3">افتح التطبيق لتنزيل التحديث</textarea>
+  <button id="send">Send notification</button>
+</section>
+<section>
+  <b>Add an app</b>
+  <input id="name" placeholder="Name">
+  <input id="repo" placeholder="GitHub repo, e.g. MohTayebz/MyApp">
+  <input id="topic" placeholder="Notification topic, e.g. myapp">
+  <button id="add" class="light">Add</button>
+</section>
+<div id="status"></div>
+<script>
+const HUB = "MohTayebz/Bimoo"; // the repo that holds the notification workflow and its secret
+const $ = id => document.getElementById(id);
+const store = {
+  get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} },
+  del(k) { try { localStorage.removeItem(k); } catch (e) {} }
+};
+let token = store.get("gh_token") || "";
+let apps = [{ name: "Noqati", repo: HUB, topic: "noqati" }];
+try { apps = JSON.parse(store.get("apps")) || apps; } catch (e) {}
+const say = t => $("status").textContent = t;
+const current = () => apps[$("apps").value];
+
+function api(path, options = {}) {
+  const headers = { Accept: "application/vnd.github+json" };
+  if (token) headers.Authorization = "Bearer " + token;
+  return fetch("https://api.github.com/repos/" + path, { ...options, headers });
+}
+async function run(repo, workflow, inputs, done) {
+  if (!token) return say("Save your GitHub token first.");
+  say("Please wait...");
+  try {
+    const r = await api(repo + "/actions/workflows/" + workflow + "/dispatches",
+      { method: "POST", body: JSON.stringify({ ref: "main", inputs }) });
+    say(r.ok ? done : "Failed (" + r.status + "). Check the token and its permissions.");
+  } catch (e) { say("No connection."); }
+}
+async function showVersion() {
+  const app = current();
+  $("version").textContent = "Checking version...";
+  let text = "No published version found.";
+  try {
+    const r = await api(app.repo + "/releases/latest");
+    if (r.ok) text = "Latest version: " + (await r.json()).tag_name;
+  } catch (e) { text = "No connection."; }
+  if (current() === app) $("version").textContent = text;
+}
+function list() {
+  $("apps").replaceChildren(...apps.map((a, i) => new Option(a.name, i)));
+}
+$("saveToken").onclick = () => {
+  token = $("token").value.trim(); store.set("gh_token", token); $("token").value = "";
+  say("Token saved."); showVersion();
+};
+$("forget").onclick = () => { token = ""; store.del("gh_token"); say("Token removed."); };
+$("apps").onchange = showVersion;
+$("build").onclick = () => {
+  if (confirm("Build and publish a new version of " + current().name + "?"))
+    run(current().repo, "build-apk.yml", {}, "Build started. Wait about 10 minutes.");
+};
+$("send").onclick = () => {
+  const title = $("title").value.trim(), message = $("message").value.trim();
+  if (!title || !message) return say("Write a title and a message.");
+  if (confirm("Send this notification to all users of " + current().name + "?"))
+    run(HUB, "send-notification.yml", { app: current().topic, title, message },
+      "Request accepted. It arrives in about a minute.");
+};
+$("add").onclick = () => {
+  const name = $("name").value.trim(), repo = $("repo").value.trim(), topic = $("topic").value.trim();
+  if (!name || !/^[\w.-]+\/[\w.-]+$/.test(repo) || !/^[\w.~%-]+$/.test(topic))
+    return say("Check the name, repo (owner/name) and topic (English letters, no spaces).");
+  apps.push({ name, repo, topic }); store.set("apps", JSON.stringify(apps)); list();
+  $("apps").value = apps.length - 1; showVersion(); say("App added.");
+};
+list(); showVersion();
+</script>
+</body>
+</html>

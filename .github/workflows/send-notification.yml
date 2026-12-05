@@ -5,9 +5,8 @@ on:
     inputs:
       app:
         description: App
-        type: choice
-        options:
-          - noqati
+        type: string
+        required: true
         default: noqati
       title:
         description: Title
