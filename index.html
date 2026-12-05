@@ -3443,6 +3443,9 @@
 
     function openVoicePanel() {
       if (!sheetNamesList.length) { showToast("يرجى استيراد ملف Excel أولاً"); return; }
+      window.alert(navigator.onLine
+        ? "📶 تنبيه: طريقة الإدخال بالصوت تحتاج إلى إنترنت."
+        : "📶 لا يوجد اتصال بالإنترنت الآن.\nطريقة الإدخال بالصوت تحتاج إلى إنترنت.");
       const sel = document.getElementById("voiceSheetSelect");
       sel.innerHTML = sheetNamesList.map(n => `<option value="${escapeHtml(n)}" ${n === currentSheetName ? "selected" : ""}>${escapeHtml(n)} (${(parsedSheets[n].students || []).length} تلميذ)</option>`).join("");
       document.getElementById("voiceLang").value = voiceSettings.lang;
@@ -4041,11 +4044,8 @@
       }
     } catch (e) {}
 
-    // ===== داخل تطبيق Android: الصوت يعمل بنموذج مدمج + تنبيه التحديث =====
+    // ===== داخل تطبيق Android: تنبيه التحديث =====
     if (window.__NOQATI_APP__) {
-      document.querySelectorAll(".method-card small + small").forEach(e => e.remove());
-      const note = document.querySelector("#voiceSetup > div");
-      if (note) note.innerHTML = "🎤 داخل التطبيق يعمل التعرف على الصوت بنموذج عربي مدمج بدون إنترنت.<br><span style='font-weight:700;'>قل مثلاً «خمسة ونصف» فتُكتب 5.5، و«تسعة ونص» فتُكتب 9.5.</span>";
       if (window.APP_BUILD && navigator.onLine) {
         fetch("https://api.github.com/repos/MohTayebz/bimoo/releases/latest")
           .then(r => r.ok ? r.json() : null)
