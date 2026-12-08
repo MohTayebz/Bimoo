@@ -3,6 +3,10 @@ name: Build APK (حجز نقاط الرقمنة)
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - 'masarif/**'
+      - '.github/workflows/build-masarif.yml'
+      - '.github/workflows/build-apk.yml'
   workflow_dispatch:
 
 permissions:
