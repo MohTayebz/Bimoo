@@ -912,6 +912,70 @@
       .p-cell-x { font-weight: 900; color: #dc2626; font-size: 1.1rem; }
       .p-foot { margin-top: 20px; text-align: center; font-size: 0.82rem; border-top: 1px dashed #64748b; padding-top: 8px; }
     }
+
+    /* ==========================================================================
+       8. Smart-phone launcher theme
+       ========================================================================== */
+    @media screen {
+    :root { --bg-page:#f2f3f7; --bg-soft:#f5f6fa; --border:#e8eaf0; --r-sm:16px; --r-md:22px; --r-lg:28px;
+      --shadow-sm:0 4px 18px rgba(20,30,60,.05); }
+    body { background:#f2f3f7; }
+    .app-shell { max-width:720px; padding:14px 14px 120px; }
+    .entry-card, .panel-card, .mode-bar { border:0; box-shadow:var(--shadow-sm); }
+    img.hero-icon { display:block; width:88px; height:88px; border-radius:26px; background:none; object-fit:cover; }
+    .top-header { background:linear-gradient(140deg,#12b8a0 0%,#0f766e 50%,#145374 100%); padding:20px 18px; border-radius:32px; box-shadow:0 16px 34px rgba(15,118,110,.28); }
+    .wallet-pill { border:0; border-radius:20px; background:rgba(255,255,255,.16); }
+    .top-btn { border-radius:999px; }
+
+    .app-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:16px 6px; background:#fff; border-radius:30px; padding:18px 8px; box-shadow:var(--shadow-sm); }
+    .app-btn { display:flex; flex-direction:column; align-items:center; gap:7px; min-width:0; }
+    .app-ico { width:58px; height:58px; border-radius:20px; display:flex; align-items:center; justify-content:center; color:#fff; box-shadow:inset 0 1px 0 rgba(255,255,255,.45), 0 7px 14px rgba(30,40,80,.16); }
+    .app-ico svg { width:29px; height:29px; }
+    .app-ico svg, .dock svg { fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+    .app-lbl { font-size:.74rem; font-weight:800; color:#2b3245; text-align:center; line-height:1.2; }
+    .g1{background:linear-gradient(145deg,#ffc247,#f08400)} .g2{background:linear-gradient(145deg,#4ade80,#0e9f6e)}
+    .g3{background:linear-gradient(145deg,#6ea8ff,#2f62e8)} .g4{background:linear-gradient(145deg,#38d5e8,#0788b8)}
+    .g5{background:linear-gradient(145deg,#ff9a5a,#f4511e)} .g6{background:linear-gradient(145deg,#c58bff,#8140e0)}
+    .g7{background:linear-gradient(145deg,#ff7eb3,#e0356f)} .g8{background:linear-gradient(145deg,#8b93ff,#4c46d6)}
+    .g9{background:linear-gradient(145deg,#ffd84d,#f5a300)} .g10{background:linear-gradient(145deg,#5eead4,#0f8f83)}
+    .g11{background:linear-gradient(145deg,#a7b0c2,#5b657a)} .g12{background:linear-gradient(145deg,#ff7a70,#d92d20)}
+
+    .mode-bar { border-radius:24px; padding:12px; }
+    .mode-bar > div:last-child { width:100%; display:grid !important; grid-template-columns:repeat(3,1fr); background:#f2f3f7; border-radius:18px; padding:4px; }
+    .mode-bar .btn-secondary { border:0; background:transparent; }
+    .mode-bar .btn-secondary.on { background:#fff; color:var(--primary); box-shadow:0 3px 10px rgba(20,30,60,.1); }
+
+    .today-card { background:#fff; border:0; box-shadow:0 10px 28px rgba(16,185,129,.16); border-top:6px solid var(--today-accent); }
+    .past-days-grid { align-items:start; }
+    .past-card { background:#fff; border:0; border-right:6px solid var(--past-accent); flex-direction:column; align-items:stretch; border-radius:24px; }
+    .past-head { display:flex; align-items:center; gap:10px; }
+    .past-card-click { text-align:right; }
+    .past-date, .past-sub { display:block; }
+
+    .x-row { display:flex; align-items:center; gap:6px; background:#f5f6fa; border-radius:18px; padding:8px; }
+    .x-main { flex:1; min-width:0; display:flex; align-items:center; gap:8px; text-align:right; }
+    .x-main > span:nth-child(2) { flex:1; min-width:0; }
+    .x-main .item-title, .x-main .item-sub { display:block; }
+    .x-ico { width:38px; height:38px; flex-shrink:0; border-radius:13px; background:#fff; display:flex; align-items:center; justify-content:center; font-size:1.2rem; }
+    .x-amt { font-weight:900; font-size:.86rem; white-space:nowrap; }
+    .x-btn { width:38px; height:38px; flex-shrink:0; border-radius:13px; }
+    .x-btn.edit { background:#e3efff; } .x-btn.del { background:#ffe4e2; }
+
+    .mode-card { border-radius:26px; border:0; box-shadow:var(--shadow-sm); background:#fff; }
+    .profile-card { border-radius:24px; }
+    .sheet { border-radius:32px 32px 0 0; }
+    .prod-card, .metric-tile, .list-item, .ch-box { border-radius:20px; }
+    .btn-primary, .btn-gold, .btn-secondary, .btn-danger, .btn-today-add { border-radius:999px; }
+
+    .dock { position:fixed; left:50%; transform:translateX(-50%); bottom:calc(12px + env(safe-area-inset-bottom)); width:calc(100% - 24px); max-width:520px; z-index:80;
+      display:grid; grid-template-columns:1fr 1fr auto 1fr 1fr; align-items:center; gap:4px; padding:8px; border-radius:30px; background:rgba(255,255,255,.94); backdrop-filter:blur(14px); box-shadow:0 12px 32px rgba(20,30,60,.18); }
+    .dock button { display:flex; flex-direction:column; align-items:center; gap:2px; font-size:.68rem; font-weight:800; color:#5b657a; }
+    .dock svg { width:23px; height:23px; }
+    .dock .dock-add { width:56px; height:56px; justify-content:center; border-radius:22px; color:#fff; background:linear-gradient(145deg,#2dd4bf,#0f766e); box-shadow:0 8px 18px rgba(15,118,110,.4); }
+    .dock .dock-add svg { width:30px; height:30px; stroke-width:2.6; }
+    .selection-bar { bottom:104px; }
+    @media (min-width:680px) { .sheet { border-radius:32px; } }
+    }
   </style>
 </head>
 <body>
@@ -961,7 +1025,7 @@
   <section id="entryScreen" class="entry-screen">
     <div class="entry-card">
       <div class="entry-hero">
-        <div class="hero-icon">🏠</div>
+        <img class="hero-icon" alt="" src="data:image/jpeg;base64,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">
         <h1>مصاريف البيت الذكي</h1>
         <p>إدارة ذكية لمصاريف البيت وخزينة ادخار مستقلة بالدينار الجزائري</p>
       </div>
@@ -1109,23 +1173,25 @@
         </div>
       </div>
 
-      <div class="top-actions">
-        <button type="button" class="top-btn treasury-btn" id="btnOpenTreasuryTop">🏦 الخزينة والادخار</button>
-        <button type="button" class="top-btn income-btn hidden" id="btnAddFreeIncome">➕ إضافة مدخول جديد</button>
-        <button type="button" class="top-btn" id="btnEditAccountTop">✏️ تعديل الحساب / الدخل</button>
-        <button type="button" class="top-btn" id="btnWithdraw">🏛️➔💵 سحب من البريد</button>
-        <button type="button" class="top-btn" id="btnSwitchMode">🔄 شاشة البداية</button>
-        <button type="button" class="top-btn" id="btnOpenPrices">🏷️ تغيير الأسعار</button>
-        <button type="button" class="top-btn highlight" id="btnOpenGrocery">🛒 قضية الشهر</button>
-        <button type="button" class="top-btn" id="btnOpenReceiptsGallery">🧾 معرض الوصولات</button>
-        <button type="button" class="top-btn" id="btnOpenReader">🗣️ قارئ المبالغ</button>
-        <button type="button" class="top-btn" id="btnOpenNotifTop">🔔 الإشعارات</button>
-        <button type="button" class="top-btn" id="btnPrintAllPdf">📄 طباعة PDF</button>
-        <button type="button" class="top-btn" id="btnOpenSettingsTop">⚙️ الإعدادات</button>
-        <button type="button" class="top-btn hidden" id="btnQuickLockTop">🔒 قفل</button>
-        <button type="button" class="top-btn" id="btnExitAppTop" style="background:rgba(220,38,38,0.45);border-color:rgba(248,113,113,0.6);">🚪 إغلاق التطبيق</button>
-      </div>
     </header>
+
+
+    <nav class="app-grid">
+      <button type="button" class="app-btn" id="btnOpenTreasuryTop"><span class="app-ico g1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10 12 4l9 6M5 10v8M10 10v8M14 10v8M19 10v8M3 20h18"/></svg></span><span class="app-lbl">الخزينة</span></button>
+      <button type="button" class="app-btn hidden" id="btnAddFreeIncome"><span class="app-ico g2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span><span class="app-lbl">مدخول جديد</span></button>
+      <button type="button" class="app-btn" id="btnEditAccountTop"><span class="app-ico g3"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 15-5 16 0"/></svg></span><span class="app-lbl">الحساب</span></button>
+      <button type="button" class="app-btn" id="btnWithdraw"><span class="app-ico g4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h14l-4-4M20 16H6l4 4"/></svg></span><span class="app-lbl">سحب البريد</span></button>
+      <button type="button" class="app-btn" id="btnOpenGrocery"><span class="app-ico g5"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2 11h11l2-8H6M9 20h.01M17 20h.01"/></svg></span><span class="app-lbl">قضية الشهر</span></button>
+      <button type="button" class="app-btn" id="btnOpenPrices"><span class="app-ico g6"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12V3h9l9 9-9 9zM8 8h.01"/></svg></span><span class="app-lbl">الأسعار</span></button>
+      <button type="button" class="app-btn" id="btnOpenReceiptsGallery"><span class="app-ico g7"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></svg></span><span class="app-lbl">الوصولات</span></button>
+      <button type="button" class="app-btn" id="btnOpenReader"><span class="app-ico g8"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zM16 9c2 2 2 4 0 6M19 6c4 4 4 8 0 12"/></svg></span><span class="app-lbl">قارئ المبالغ</span></button>
+      <button type="button" class="app-btn" id="btnOpenNotifTop"><span class="app-ico g9"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V10a6 6 0 0 1 12 0v6l2 2H4zM10 21h4"/></svg></span><span class="app-lbl">الإشعارات</span></button>
+      <button type="button" class="app-btn" id="btnPrintAllPdf"><span class="app-ico g10"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V3h10v5M7 17H4V8h16v9h-3M7 14h10v7H7z"/></svg></span><span class="app-lbl">طباعة PDF</span></button>
+      <button type="button" class="app-btn" id="btnSwitchMode"><span class="app-ico g2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7M5 10v10h14V10M10 20v-6h4v6"/></svg></span><span class="app-lbl">البداية</span></button>
+      <button type="button" class="app-btn" id="btnOpenSettingsTop"><span class="app-ico g11"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/><circle cx="12" cy="12" r="7"/></svg></span><span class="app-lbl">الإعدادات</span></button>
+      <button type="button" class="app-btn hidden" id="btnQuickLockTop"><span class="app-ico g3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11h12v10H6zM8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="app-lbl">قفل</span></button>
+      <button type="button" class="app-btn" id="btnExitAppTop"><span class="app-ico g12"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v9M7 6a8 8 0 1 0 10 0"/></svg></span><span class="app-lbl">إغلاق</span></button>
+    </nav>
 
     <!-- Active Mode Bar -->
     <div class="mode-bar">
@@ -1252,6 +1318,11 @@
       </div>
 
       <div id="m3TodayContainer"></div>
+      <div class="section-head">
+        <h2>📆 الأيام السابقة</h2>
+        <button type="button" class="btn-secondary" id="btnAddPastDayM3">➕ إضافة يوم سابق</button>
+      </div>
+      <div id="m3PastContainer" class="past-days-grid"></div>
 
       <div class="panel-card">
         <h3 style="font-size:0.98rem;font-weight:900;">💡 نصائح ذكية للاقتصاد (أكثر 3 سلع استنزافاً لميزانيتك)</h3>
@@ -1260,6 +1331,13 @@
     </section>
 
     <footer class="app-footer">Powered by <strong>MohTayeb</strong></footer>
+    <div class="dock">
+      <button type="button" id="dockHome"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7M5 10v10h14V10M10 20v-6h4v6"/></svg><span>الرئيسية</span></button>
+      <button type="button" id="dockPast"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v16H4zM4 10h16M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/></svg><span>يوم سابق</span></button>
+      <button type="button" id="dockAdd" class="dock-add" aria-label="إضافة مصروف"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+      <button type="button" id="dockTreasury"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10 12 4l9 6M5 10v8M10 10v8M14 10v8M19 10v8M3 20h18"/></svg><span>الخزينة</span></button>
+      <button type="button" id="dockSettings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/><circle cx="12" cy="12" r="7"/></svg><span>الإعدادات</span></button>
+    </div>
   </main>
 
   <!-- ======================================================================
@@ -3041,6 +3119,21 @@ try {
 
       function dayItems(ledger, iso) { return (ledger[iso] && ledger[iso].items) || []; }
 
+      const expandedDays = new Set();
+
+      function expenseRowsHtml(ledger, iso, ctx) {
+        return dayItems(ledger, iso).map(i => `
+          <div class="x-row" data-day="${iso}" data-ctx="${ctx}" data-id="${i.id}">
+            <button type="button" class="x-main" data-x="edit">
+              <span class="x-ico">${getCat(i.cat).icon}</span>
+              <span><span class="item-title">${esc(i.name)}</span><span class="item-sub">${fmtQty(i.qty, i.unit)} • ${i.source === 'post' ? 'البريد' : 'كاش'}</span></span>
+              <span class="x-amt">${fmtDZD(i.amount)}</span>
+            </button>
+            <button type="button" class="x-btn edit" data-x="edit" aria-label="تعديل">✏️</button>
+            <button type="button" class="x-btn del" data-x="del" aria-label="حذف">🗑️</button>
+          </div>`).join('');
+      }
+
       function todayCardHtml(ledger, ctx, selectable) {
         const t = todayISO();
         return `
@@ -3048,26 +3141,76 @@ try {
             <div class="day-card-top">
               <div class="day-check-wrap">
                 ${selectable ? `<input type="checkbox" class="day-checkbox" data-sel-day="${t}" ${selectedDays.has(t) ? 'checked' : ''}>` : ''}
-                <div><span class="today-badge">🟢 اليوم</span><div class="today-date">${fmtArDate(t)}</div></div>
+                <div><span class="today-badge">اليوم</span><div class="today-date">${fmtArDate(t)}</div></div>
               </div>
               <div><div class="today-total">${fmtDZD(dayTotal(ledger, t))}</div><div class="today-count">${dayItems(ledger, t).length} مشتريات</div></div>
             </div>
+            ${expenseRowsHtml(ledger, t, ctx)}
             <button type="button" class="btn-today-add" data-open-day="${t}" data-ctx="${ctx}">➕ تسجيل مصاريف اليوم</button>
           </div>`;
       }
 
-      function pastCardsHtml(ledger, ctx) {
+      function pastCardsHtml(ledger, ctx, selectable) {
         const t = todayISO();
         const dates = Object.keys(ledger).filter(d => d !== t && dayItems(ledger, d).length).sort((a, b) => b.localeCompare(a));
         if (!dates.length) return emptyNote('لا توجد أيام سابقة مسجلة بعد');
-        return dates.map(d => `
+        return dates.map(d => {
+          const open = expandedDays.has(ctx + d);
+          return `
           <div class="past-card">
-            <input type="checkbox" class="day-checkbox" data-sel-day="${d}" ${selectedDays.has(d) ? 'checked' : ''}>
-            <div class="past-card-click" data-open-day="${d}" data-ctx="${ctx}">
-              <div><span class="past-badge">يوم سابق</span><div class="past-date">${fmtArDate(d)}</div><div class="past-sub">${dayItems(ledger, d).length} مشتريات</div></div>
-              <div class="past-total">${fmtDZD(dayTotal(ledger, d))}</div>
+            <div class="past-head">
+              ${selectable === false ? '' : `<input type="checkbox" class="day-checkbox" data-sel-day="${d}" ${selectedDays.has(d) ? 'checked' : ''}>`}
+              <button type="button" class="past-card-click" data-toggle-day="${ctx + d}">
+                <span><span class="past-date">${fmtArDate(d)}</span><span class="past-sub">${dayItems(ledger, d).length} مشتريات ${open ? '▲' : '▼'}</span></span>
+                <span class="past-total">${fmtDZD(dayTotal(ledger, d))}</span>
+              </button>
             </div>
-          </div>`).join('');
+            ${open ? expenseRowsHtml(ledger, d, ctx) + `<button type="button" class="btn-secondary" data-open-day="${d}" data-ctx="${ctx}">➕ إضافة مصروف لهذا اليوم</button>` : ''}
+          </div>`;
+        }).join('');
+      }
+
+      function openExpenseEditor(id) {
+        const item = dayItems(getTargetLedger(), activeDayKey).find(x => x.id === id);
+        if (!item) return;
+        $('eeCat').innerHTML = CATEGORIES.map(c => `<option value="${c.id}">${c.icon} ${c.name}</option>`).join('');
+        $('eeId').value = item.id;
+        $('eeName').value = item.name;
+        $('eeAmount').value = item.amount;
+        $('eeQty').value = item.qty || 1;
+        $('eeCat').value = item.cat || 'other';
+        $('eeDate').value = activeDayKey;
+        $('eeDate').max = todayISO();
+        $('eeNote').value = item.note || '';
+        eeSrc = item.source === 'post' ? 'post' : 'cash';
+        $('eeSrcCash').classList.toggle('active', eeSrc === 'cash');
+        $('eeSrcPost').classList.toggle('active', eeSrc === 'post');
+        refreshAllLiveWords();
+        openModal('editExpenseModal');
+      }
+
+      function confirmDeleteExpense(id) {
+        const ledger = getTargetLedger(), day = activeDayKey;
+        const item = dayItems(ledger, day).find(x => x.id === id);
+        if (!item) return;
+        askConfirm('حذف المصروف', `هل تريد حذف «${item.name}» بقيمة ${fmtDZD(item.amount)}؟`, () => {
+          ledger[day].items = ledger[day].items.filter(x => x.id !== id);
+          deleteReceiptImage(id); saveState(); renderDayItemsList(); renderApp();
+          toast('تم حذف المصروف وإرجاع المبلغ ↩️');
+        });
+      }
+
+      function openPastDayPicker() {
+        const period = state.setup.activeMode === 2 ? state.period.active : null;
+        if (state.setup.activeMode === 2 && !period) { toast('ابدأ فترة أولاً ثم أضف أيامها'); return; }
+        pastDateTarget = period ? 'period' : 'main';
+        const yesterday = toISODate(new Date(Date.now() - 86400000));
+        let max = todayISO(), min = '';
+        if (period) { min = period.startDate; if (period.endDate < max) max = period.endDate; if (max < min) { toast('الفترة لم تبدأ بعد'); return; } }
+        $('pdInput').min = min;
+        $('pdInput').max = max;
+        $('pdInput').value = yesterday < min ? min : (yesterday > max ? max : yesterday);
+        openModal('pastDateModal');
       }
 
       function ledgerTotal(ledger) {
@@ -3143,6 +3286,7 @@ try {
         $('m3GaugeBar').style.width = `${Math.min(100, Math.round(ratio * 100))}%`;
         $('m3GaugeBar').style.background = level === 'over' ? '#ef4444' : (level === 'warn' ? '#f59e0b' : '#10b981');
         $('m3TodayContainer').innerHTML = todayCardHtml(state.days, 'main', false);
+        $('m3PastContainer').innerHTML = pastCardsHtml(state.days, 'main', false);
         const sums = {};
         getAllExpensesFlat().forEach(i => { sums[i.name] = (sums[i.name] || 0) + (Number(i.amount) || 0); });
         const top = Object.entries(sums).sort((a, b) => b[1] - a[1]).slice(0, 3);
@@ -3168,6 +3312,7 @@ try {
           3: '🐷 الطريقة الثالثة: السقف اليومي وحصالة التوفير'
         }[mode];
         [1, 2, 3].forEach(m => $('viewMode' + m).classList.toggle('hidden', m !== mode));
+        document.querySelectorAll('[data-quick-mode]').forEach(b => b.classList.toggle('on', Number(b.dataset.quickMode) === mode));
         if (mode === 1) renderMode1(); else if (mode === 2) renderMode2(); else renderMode3();
         renderSelectionBar();
       }
@@ -4312,8 +4457,31 @@ try {
         $('btnClearSelected').addEventListener('click', () => { selectedDays.clear(); renderApp(); });
         $('btnPrintSelectedPdf').addEventListener('click', () => printReport('تقرير الأيام المحددة', Array.from(selectedDays).sort((a, b) => b.localeCompare(a)), getActiveLedger()));
 
-        $('btnAddPastDayM1').addEventListener('click', () => { pastDateTarget = 'main'; $('pdInput').value = toISODate(new Date(Date.now() - 86400000)); openModal('pastDateModal'); });
-        $('btnAddPastDayM2').addEventListener('click', () => { pastDateTarget = 'period'; $('pdInput').value = todayISO(); openModal('pastDateModal'); });
+        ['btnAddPastDayM1', 'btnAddPastDayM2', 'btnAddPastDayM3', 'dockPast'].forEach(id => $(id).addEventListener('click', openPastDayPicker));
+        $('mainApp').addEventListener('click', e => {
+          const toggle = e.target.closest('[data-toggle-day]');
+          if (toggle) {
+            const k = toggle.getAttribute('data-toggle-day');
+            if (!expandedDays.delete(k)) expandedDays.add(k);
+            renderApp();
+            return;
+          }
+          const act = e.target.closest('[data-x]');
+          if (!act) return;
+          const row = act.closest('.x-row');
+          activeDayKey = row.dataset.day;
+          activeDayContext = row.dataset.ctx;
+          if (act.dataset.x === 'del') confirmDeleteExpense(row.dataset.id); else openExpenseEditor(row.dataset.id);
+        });
+        $('dockHome').addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+        $('dockAdd').addEventListener('click', () => {
+          const t = todayISO(), p = state.period.active;
+          if (state.setup.activeMode !== 2) { openDayModal(t, 'main'); return; }
+          if (!p || t < p.startDate || t > p.endDate) { toast('لا توجد فترة نشطة تشمل اليوم'); return; }
+          openDayModal(t, 'period');
+        });
+        $('dockTreasury').addEventListener('click', () => openTreasuryScreen('mainApp'));
+        $('dockSettings').addEventListener('click', () => $('btnOpenSettingsTop').click());
         $('pastDateForm').addEventListener('submit', e => {
           e.preventDefault(); const iso = $('pdInput').value; if (!iso) return;
           closeModal('pastDateModal'); openDayModal(iso, pastDateTarget);
@@ -4379,30 +4547,9 @@ try {
           const viewBtn = e.target.closest('[data-view-receipt]'); if (viewBtn) { openReceiptViewer(viewBtn.getAttribute('data-view-receipt')); return; }
           const attachBtn = e.target.closest('[data-attach-receipt]'); if (attachBtn) { attachTargetItemId = attachBtn.getAttribute('data-attach-receipt'); $('attachExistingFile').value = ''; $('attachExistingFile').click(); return; }
           const editBtn = e.target.closest('[data-edit-item]');
-          if (editBtn) {
-            const id = editBtn.getAttribute('data-edit-item');
-            const ledger = getTargetLedger();
-            const item = ((ledger[activeDayKey] && ledger[activeDayKey].items) || []).find(x => x.id === id);
-            if (!item) return;
-            $('eeCat').innerHTML = CATEGORIES.map(c => `<option value="${c.id}">${c.icon} ${c.name}</option>`).join('');
-            $('eeId').value = item.id;
-            $('eeName').value = item.name;
-            $('eeAmount').value = item.amount;
-            $('eeQty').value = item.qty || 1;
-            $('eeCat').value = item.cat || 'other';
-            $('eeDate').value = activeDayKey;
-            $('eeNote').value = item.note || '';
-            eeSrc = item.source === 'post' ? 'post' : 'cash';
-            $('eeSrcCash').classList.toggle('active', eeSrc === 'cash');
-            $('eeSrcPost').classList.toggle('active', eeSrc === 'post');
-            refreshAllLiveWords();
-            openModal('editExpenseModal');
-            return;
-          }
-          const b = e.target.closest('[data-del-item]'); if (!b) return;
-          const ledger = getTargetLedger(); const id = b.getAttribute('data-del-item');
-          if (ledger[activeDayKey]) ledger[activeDayKey].items = ledger[activeDayKey].items.filter(x => x.id !== id);
-          deleteReceiptImage(id); saveState(); renderDayItemsList(); renderApp(); toast('تم حذف المصروف وإرجاع المبلغ ↩️');
+          if (editBtn) { openExpenseEditor(editBtn.getAttribute('data-edit-item')); return; }
+          const b = e.target.closest('[data-del-item]');
+          if (b) confirmDeleteExpense(b.getAttribute('data-del-item'));
         });
 
         $('eeSrcCash').addEventListener('click', () => { eeSrc = 'cash'; $('eeSrcCash').classList.add('active'); $('eeSrcPost').classList.remove('active'); });

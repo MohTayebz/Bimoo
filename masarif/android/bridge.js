@@ -28,20 +28,22 @@
   };
   window.Notification = AppNotification;
 
-  // Phone back button: close the top window first, then leave the treasury screen.
+  // Phone back button: close the top window first; on a main screen ask before exiting.
   window.__back = function () {
-    var lock = document.getElementById('pinLockScreen');
-    if (!lock.classList.contains('hidden')) return false;
-    var open = Array.prototype.slice.call(document.querySelectorAll('.modal-backdrop.open'));
-    if (open.length) {
-      open.sort(function (a, b) { return (+getComputedStyle(a).zIndex) - (+getComputedStyle(b).zIndex); });
-      open[open.length - 1].classList.remove('open');
-      return true;
+    var $ = function (id) { return document.getElementById(id); };
+    var exit = $('exitConfirmModal');
+    if (!$('closedScreen').classList.contains('hidden')) { Android.closeApp(); return true; }
+    if (exit.classList.contains('open')) { exit.classList.remove('open'); return true; }
+    if ($('pinLockScreen').classList.contains('hidden')) {
+      var open = Array.prototype.slice.call(document.querySelectorAll('.modal-backdrop.open'));
+      if (open.length) {
+        open.sort(function (a, b) { return (+getComputedStyle(a).zIndex) - (+getComputedStyle(b).zIndex); });
+        open[open.length - 1].classList.remove('open');
+        return true;
+      }
+      if (!$('treasuryScreen').classList.contains('hidden')) { $('btnBackFromTreasury').click(); return true; }
     }
-    if (!document.getElementById('treasuryScreen').classList.contains('hidden')) {
-      document.getElementById('btnBackFromTreasury').click();
-      return true;
-    }
-    return false;
+    exit.classList.add('open');
+    return true;
   };
 })();
