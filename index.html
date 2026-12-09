@@ -2703,6 +2703,87 @@
           autoSaveSession(true);
         });
       });
+      attachRemarkSuggest();
+    }
+
+    // =========================================================================
+    // اقتراح الملاحظات بالحرف الأول (للأقسام التي لا تحتوي أي تقويم أو اختبار)
+    // =========================================================================
+    function remarkSuggestionsFor(prefix) {
+      const sObj = parsedSheets[currentSheetName];
+      const rules = appSettings.remarksByLang[appSettings.remarkLang] || [];
+      const pool = [];
+      rules.forEach(r => { if (r.text && !pool.includes(r.text)) pool.push(r.text); });
+      (sObj.students || []).forEach(st => { if (st.remark && !pool.includes(st.remark)) pool.push(st.remark); });
+      const p = (prefix || "").trim().toLowerCase();
+      return pool.filter(t => !p || t.toLowerCase().startsWith(p));
+    }
+
+    function hideRemarkSuggest() {
+      const b = document.getElementById("remarkSuggestBox");
+      if (b) b.style.display = "none";
+    }
+
+    function showRemarkSuggest(inp) {
+      const list = remarkSuggestionsFor(inp.value);
+      if (!list.length) { hideRemarkSuggest(); return; }
+      let b = document.getElementById("remarkSuggestBox");
+      if (!b) {
+        b = document.createElement("div");
+        b.id = "remarkSuggestBox";
+        b.style.cssText = "position:fixed;z-index:9000;background:#fff;color:#0a0a0a;border:2.5px solid #0a0a0a;border-radius:12px;box-shadow:4px 4px 0 #0a0a0a;max-height:220px;overflow:auto;direction:rtl;min-width:170px;";
+        document.body.appendChild(b);
+      }
+      const row = parseInt(inp.dataset.row, 10);
+      b.innerHTML = list.map((t, i) => `<button type="button" data-t="${escapeHtml(t)}" style="display:block;width:100%;text-align:start;padding:11px 14px;font-family:inherit;font-size:15px;font-weight:800;border:none;border-bottom:1px solid #e5e7eb;background:${i === 0 ? "#f1f5f9" : "#fff"};color:#0a0a0a;cursor:pointer;">${escapeHtml(t)}</button>`).join("");
+      const r = inp.getBoundingClientRect();
+      b.style.display = "block";
+      const below = window.innerHeight - r.bottom;
+      b.style.left = Math.max(6, Math.min(r.left, window.innerWidth - 200)) + "px";
+      if (below > 150 || below > r.top) { b.style.top = (r.bottom + 4) + "px"; b.style.bottom = "auto"; b.style.maxHeight = Math.max(110, below - 12) + "px"; }
+      else { b.style.bottom = (window.innerHeight - r.top + 4) + "px"; b.style.top = "auto"; b.style.maxHeight = Math.max(110, r.top - 12) + "px"; }
+      b.querySelectorAll("button").forEach(btn => {
+        btn.addEventListener("pointerdown", ev => { ev.preventDefault(); pickRemarkSuggestion(row, btn.getAttribute("data-t")); });
+      });
+    }
+
+    function pickRemarkSuggestion(row, text) {
+      const sObj = parsedSheets[currentSheetName];
+      const st = sObj.students[row];
+      if (!st) return;
+      st.remark = text;
+      const inp = document.querySelector(`.remark-input[data-row="${row}"]`);
+      if (inp) inp.value = text;
+      const rowEl = document.getElementById(`student-row-${row}`);
+      if (rowEl) rowEl.classList.add("completed-row");
+      lastStudentIdx = row;
+      hideRemarkSuggest();
+      autoSaveSession(true);
+      updateClassStats(); updateGlobalProgressBar();
+      const next = document.querySelector(`.remark-input[data-row="${row + 1}"]`);
+      if (next) {
+        next.focus();
+        next.scrollIntoView({ behavior: "smooth", block: "center" });
+      } else if (inp) { inp.blur(); showToast("✅ انتهت قائمة هذا القسم"); }
+    }
+
+    function attachRemarkSuggest() {
+      const sObj = parsedSheets[currentSheetName];
+      if (!sObj || (sObj.gradeCols || []).length) return;   // فقط الأقسام بلا تقويمات ولا اختبارات
+      document.querySelectorAll(".remark-input").forEach(inp => {
+        inp.setAttribute("autocomplete", "off");
+        inp.addEventListener("focus", () => showRemarkSuggest(inp));
+        inp.addEventListener("input", () => showRemarkSuggest(inp));
+        inp.addEventListener("blur", () => setTimeout(hideRemarkSuggest, 120));
+        inp.addEventListener("keydown", ev => {
+          if (ev.key === "Enter") {
+            const first = remarkSuggestionsFor(inp.value)[0];
+            ev.preventDefault();
+            if (first) pickRemarkSuggestion(parseInt(inp.dataset.row, 10), first);
+            else { const nx = document.querySelector(`.remark-input[data-row="${parseInt(inp.dataset.row, 10) + 1}"]`); if (nx) nx.focus(); }
+          }
+        });
+      });
     }
 
     function advanceCursorSmartly(rowIdx, currentField) {
