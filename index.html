@@ -437,30 +437,73 @@
       gap: 10px;
     }
     .method-card {
+      position: relative;
       display: flex;
-      flex-direction: column;
+      flex-direction: row;
       align-items: center;
-      justify-content: center;
-      gap: 5px;
-      padding: 16px 10px;
-      border-radius: 15px;
-      border: 2px solid var(--border);
-      background: var(--surface-elevated);
+      gap: 14px;
+      padding: 16px 16px;
+      border-radius: 18px;
+      border: 2.5px solid var(--border);
+      background: var(--surface);
       color: var(--text-main);
       font-family: inherit;
       cursor: pointer;
       transition: all 0.18s ease;
-      text-align: center;
+      text-align: right;
+      width: 100%;
     }
     .method-card:hover { border-color: var(--accent); transform: translateY(-2px); }
     .method-card.active {
       border-color: var(--accent);
       background: linear-gradient(135deg, rgba(2, 132, 199, 0.14), rgba(16, 185, 129, 0.12));
-      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.20);
+      box-shadow: 0 0 0 4px rgba(2, 132, 199, 0.20);
     }
-    .method-card .mi { font-size: 28px; }
-    .method-card b { font-size: 14px; font-weight: 900; }
-    .method-card small { font-size: 11px; font-weight: 700; color: var(--text-muted); }
+    .method-card .mnum {
+      flex: 0 0 auto; width: 34px; height: 34px; border-radius: 50%;
+      background: #0a0a0a; color: #fff; font-weight: 900; font-size: 16px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .method-card.active .mnum { background: var(--accent); }
+    .method-card .mi { font-size: 38px; flex: 0 0 auto; line-height: 1; }
+    .method-card .mtxt { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+    .method-card b { font-size: 17px; font-weight: 900; line-height: 1.35; }
+    .method-card small { font-size: 12.5px; font-weight: 700; color: var(--text-muted); line-height: 1.6; }
+    .methods-grid { grid-template-columns: 1fr !important; gap: 12px !important; }
+
+    .season-tools { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; }
+    .season-btn {
+      display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 12px 6px;
+      border-radius: 14px; border: 2px solid #0a0a0a; background: var(--surface); color: var(--text-main);
+      font-family: inherit; font-weight: 900; font-size: 12.5px; cursor: pointer; text-align: center;
+      box-shadow: 3px 3px 0 #0a0a0a; transition: transform .1s, box-shadow .1s;
+    }
+    .season-btn .si { font-size: 26px; }
+    .season-btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 #0a0a0a; }
+    [data-theme="dark"] .season-btn { border-color: #fff; box-shadow: 3px 3px 0 #fff; }
+    [data-theme="dark"] .method-card .mnum { background: #fff; color: #0a0a0a; }
+
+    .groups-panel { background: var(--surface); border: 2px solid var(--border); border-radius: 16px; padding: 12px; margin-bottom: 12px; }
+    .gp-top { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 12.5px; font-weight: 800; margin-bottom: 10px; }
+    .gp-top select, .gp-top button { font-family: inherit; font-weight: 800; font-size: 12.5px; padding: 6px 10px; border-radius: 10px; border: 1.5px solid var(--border); background: var(--surface-elevated); color: var(--text-main); cursor: pointer; }
+    .g-card { border: 2.5px solid var(--gcol, #64748b); border-radius: 14px; margin-bottom: 10px; overflow: hidden; background: var(--surface-elevated); }
+    .g-head { background: var(--gcol, #64748b); color: #fff; padding: 8px 12px; font-weight: 900; font-size: 14px; display: flex; justify-content: space-between; align-items: center; }
+    .g-body { padding: 10px; display: flex; flex-direction: column; gap: 8px; }
+    .g-fields { display: flex; flex-wrap: wrap; gap: 8px; }
+    .g-field { display: flex; flex-direction: column; gap: 3px; font-size: 11.5px; font-weight: 800; flex: 1 1 110px; min-width: 100px; }
+    .g-field input { font-family: inherit; font-size: 15px; font-weight: 800; padding: 8px; border-radius: 10px; border: 1.5px solid var(--border); background: var(--surface); color: var(--text-main); text-align: center; width: 100%; box-sizing: border-box; }
+    .g-students { display: flex; flex-wrap: wrap; gap: 6px; }
+    .gchip { display: inline-flex; align-items: center; gap: 4px; background: var(--surface); border: 1.5px solid var(--border); border-radius: 10px; padding: 3px 4px 3px 8px; font-size: 12px; font-weight: 700; }
+    .gchip select { font-family: inherit; font-size: 11px; border: none; background: rgba(100,116,139,0.15); border-radius: 7px; padding: 2px 3px; color: var(--text-main); max-width: 62px; }
+
+    .dyn-modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,.55); z-index: 9999; display: flex; align-items: center; justify-content: center; padding: 12px; }
+    .dyn-modal { background: #fff; color: #0f172a; border-radius: 16px; max-width: 480px; width: 100%; max-height: 88vh; display: flex; flex-direction: column; direction: rtl; font-family: inherit; }
+    [data-theme="dark"] .dyn-modal { background: #111827; color: #f1f5f9; }
+    .dyn-modal h3 { margin: 0; padding: 14px 16px; font-size: 16px; font-weight: 900; border-bottom: 1px solid rgba(100,116,139,.3); }
+    .dyn-body { padding: 12px 16px; overflow: auto; flex: 1; font-size: 13.5px; font-weight: 700; line-height: 1.8; }
+    .dyn-foot { padding: 12px 16px; display: flex; gap: 8px; flex-wrap: wrap; border-top: 1px solid rgba(100,116,139,.3); }
+    .arch-item { display: flex; gap: 8px; align-items: flex-start; padding: 8px; border: 1.5px solid rgba(100,116,139,.35); border-radius: 12px; margin-bottom: 8px; cursor: pointer; }
+    .arch-item input { margin-top: 5px; }
 
     .tools-card {
       background: var(--surface);
@@ -1067,15 +1110,28 @@
         </div>
         <div class="methods-grid">
           <button type="button" class="method-card" id="mManual" onclick="chooseInputMethod('manual')">
+            <span class="mnum">1</span>
             <span class="mi">⌨️</span>
-            <b>إدخال يدوي</b>
-            <small>كتابة ذكية مع انتقال تلقائي للمؤشر</small>
+            <span class="mtxt"><b>إدخال يدوي</b>
+            <small>اكتب نقاط كل تلميذ بنفسك، والمؤشر ينتقل تلقائياً للخانة التالية</small></span>
           </button>
           <button type="button" class="method-card" id="mExam" onclick="chooseInputMethod('exam')">
+            <span class="mnum">2</span>
             <span class="mi">🎯</span>
-            <b>نقطة الاختبار فقط</b>
-            <small>أدخل علامة الاختبار وتُولَّد نقاط التقويم قريبة منها</small>
+            <span class="mtxt"><b>إدخال علامة الاختبار</b>
+            <small>أدخل علامة الاختبار والبرنامج يدخل لك التقويمات والملاحظة، وتستطيع التعديل عليها</small></span>
           </button>
+          <button type="button" class="method-card" id="mGroups" onclick="chooseInputMethod('groups')">
+            <span class="mnum">3</span>
+            <span class="mi">👥</span>
+            <span class="mtxt"><b>المجموعات المتدرجة</b>
+            <small>قسّم القسم إلى مجموعات من الأحسن إلى الأضعف، ضع لكل مجموعة تقويمات وملاحظة وانقل أي تلميذ بين المجموعات</small></span>
+          </button>
+        </div>
+        <div class="season-tools">
+          <button type="button" class="season-btn" onclick="openBackupModal()"><span class="si">📦</span>نسخة احتياطية للفصل</button>
+          <button type="button" class="season-btn" onclick="openPasteModal()"><span class="si">📥</span>لصق نقاط محفوظة</button>
+          <button type="button" class="season-btn" onclick="exportStatsPDF()"><span class="si">📊</span>إحصائيات PDF</button>
         </div>
       </div>
     </section>
@@ -1158,6 +1214,8 @@
           </div>
         </div>
       </div>
+
+      <div id="groupsPanel" class="groups-panel hidden no-print"></div>
 
       <div id="examModeBar" class="tools-card hidden no-print" style="background:rgba(14,165,233,0.08); flex-direction:column; align-items:stretch; gap:8px;">
         <div id="examModeText" style="font-size:12.5px; font-weight:800; line-height:1.7;"></div>
@@ -1420,6 +1478,7 @@
         savedAt: Date.now()
       };
       safeSetStorage(SESSION_KEY, JSON.stringify(payload));
+      if (typeof scheduleAutoSnapshot === "function") scheduleAutoSnapshot();
       if (showBadge) {
         const badge = document.getElementById("autoSaveBadge");
         if (badge) badge.classList.remove("hidden");
@@ -2358,17 +2417,21 @@
       document.getElementById("step1Btn").textContent = hasFile ? "🔄 تغيير ملف Excel" : "📂 استيراد ملف Excel";
       document.getElementById("step2Status").textContent = !hasFile
         ? "استورد ملف Excel أولاً لفتح هذه الخطوة"
-        : (currentMethod === "exam" ? "الطريقة الحالية: نقطة الاختبار فقط — تُولَّد نقاط التقويم ويمكنك تعديل أي نقطة" : "الطريقة الحالية: إدخال يدوي — يمكنك التبديل في أي وقت");
+        : (currentMethod === "exam" ? "الطريقة الحالية: إدخال علامة الاختبار — تُولَّد التقويمات والملاحظة ويمكنك تعديلها" : currentMethod === "groups" ? "الطريقة الحالية: المجموعات المتدرجة — لكل مجموعة تقويمات وملاحظة" : "الطريقة الحالية: إدخال يدوي — يمكنك التبديل في أي وقت");
       document.getElementById("mManual").classList.toggle("active", hasFile && currentMethod === "manual");
       document.getElementById("mExam").classList.toggle("active", hasFile && currentMethod === "exam");
+      document.getElementById("mGroups").classList.toggle("active", hasFile && currentMethod === "groups");
       updateExamBar();
+      updateGroupsPanel();
     }
 
     function chooseInputMethod(method) {
       if (!sheetNamesList.length) { showToast("يرجى استيراد ملف Excel أولاً (الخطوة 1)"); return; }
       currentMethod = method;
       updateStepsUI();
-      if (method === "exam") {
+      if (method === "groups") {
+        document.getElementById("documentWrapper").scrollIntoView({ behavior: "smooth", block: "start" });
+      } else if (method === "exam") {
         const sObj = parsedSheets[currentSheetName];
         if (!examColOf(sObj) || !contColsOf(sObj).length) {
           showToast("هذا القسم لا يحتوي على خانة اختبار مع خانات تقويم؛ ستعمل الطريقة في الأقسام التي تحتويها");
@@ -2491,6 +2554,7 @@
       }
       renderTable(sheetObj);
       updateExamBar();
+      updateGroupsPanel();
       if (!(sheetObj.gradeCols || []).length && (sheetObj.candidateCols || []).length && !sheetObj._askedCols) {
         sheetObj._askedCols = true;
         setTimeout(openColumnsModal, 300);
@@ -3054,10 +3118,477 @@
       const sObj = parsedSheets[currentSheetName];
       const txt = document.getElementById("examModeText");
       if (sObj && examColOf(sObj) && contColsOf(sObj).length) {
-        txt.innerHTML = "🎯 أدخل <b>نقطة الاختبار</b> فقط، وتُملأ نقاط التقويم تلقائياً قريبة منها أو أعلى قليلاً (الخانات الزرقاء المتقطعة). يمكنك تعديل أي نقطة، والنقطة التي تكتبها بنفسك لا تتغيّر أبداً.";
+        txt.innerHTML = "🎯 أدخل <b>علامة الاختبار</b> والبرنامج يدخل لك <b>التقويمات والملاحظة</b> (الخانات الزرقاء المتقطعة). يمكنك تعديل أي نقطة، والنقطة التي تكتبها بنفسك لا تتغيّر أبداً.";
       } else {
         txt.textContent = "هذا القسم لا يحتوي على خانة اختبار مع خانات تقويم، فيُدخَل كما هو في الملف.";
       }
+    }
+
+
+    // =========================================================================
+    // أدوات عامة: نافذة ديناميكية + فتح صفحة الطباعة (blob ليعمل داخل التطبيق أيضاً)
+    // =========================================================================
+    function openPrintHtml(html) {
+      try {
+        const url = URL.createObjectURL(new Blob([html], { type: "text/html;charset=utf-8" }));
+        const win = window.open(url, "_blank");
+        if (!win) throw new Error("blocked");
+      } catch (e) {
+        const win2 = window.open("", "_blank");
+        if (win2) { win2.document.write(html); win2.document.close(); }
+        else showToast("يرجى السماح بفتح النوافذ المنبثقة لطباعة PDF");
+      }
+    }
+
+    function dynModal(title, bodyHtml, footHtml) {
+      let m = document.getElementById("dynModalBg");
+      if (!m) { m = document.createElement("div"); m.id = "dynModalBg"; m.className = "dyn-modal-bg"; document.body.appendChild(m); }
+      m.style.display = "flex";
+      m.innerHTML = `<div class="dyn-modal"><h3>${title}</h3><div class="dyn-body">${bodyHtml}</div><div class="dyn-foot">${footHtml}</div></div>`;
+    }
+    function closeDynModal() { const m = document.getElementById("dynModalBg"); if (m) m.style.display = "none"; }
+
+    function refreshAfterBulk() {
+      const sObj = parsedSheets[currentSheetName];
+      if (sObj) renderTable(sObj);
+      updateClassStats(); updateGlobalProgressBar(); autoSaveSession(true);
+    }
+
+    // =========================================================================
+    // 8-ج. الطريقة الثالثة: المجموعات المتدرجة (من الأحسن إلى الأضعف)
+    // =========================================================================
+    const GROUP_TIERS = {
+      2: ["الأحسن 🥇", "الأضعف"],
+      3: ["الأحسن 🥇", "المتوسط", "الأضعف"],
+      4: ["الأحسن 🥇", "جيد 🥈", "متوسط", "الأضعف"],
+      5: ["الأحسن 🥇", "جيد 🥈", "متوسط 🥉", "ضعيف", "الأضعف"],
+      6: ["الأحسن 🥇", "جيد جداً", "جيد 🥈", "متوسط 🥉", "ضعيف", "الأضعف"]
+    };
+    const GROUP_COLORS = ["#16a34a", "#65a30d", "#ca8a04", "#ea580c", "#dc2626", "#7f1d1d"];
+
+    function groupGradeCols(sObj) { return contColsOf(sObj); }
+
+    function studentRankScore(sObj, st) {
+      const ex = examColOf(sObj);
+      if (ex) { const v = getStudentGradeVal(st, ex.key); if (isValFilled(v)) return Number(v) / (ex.maxGrade || 10) * 10; }
+      let sum = 0, cnt = 0;
+      (sObj.gradeCols || []).forEach(c => { const v = getStudentGradeVal(st, c.key); if (isValFilled(v)) { sum += Number(v) / (c.maxGrade || 10) * 10; cnt++; } });
+      return cnt ? sum / cnt : -1;
+    }
+
+    function autoDistributeGroups(sObj) {
+      const g = sObj.groups, n = g.n, N = (sObj.students || []).length;
+      const order = (sObj.students || []).map((st, i) => ({ i, sc: studentRankScore(sObj, st) })).sort((a, b) => b.sc - a.sc || a.i - b.i);
+      g.assign = new Array(N).fill(0);
+      order.forEach((o, rank) => { g.assign[o.i] = Math.min(n - 1, Math.floor(rank * n / Math.max(1, N))); });
+    }
+
+    function ensureGroups(sObj, n) {
+      if (!sObj.groups || (n && sObj.groups.n !== n)) {
+        const old = sObj.groups;
+        n = n || 3;
+        sObj.groups = { n, assign: [], defs: [] };
+        for (let k = 0; k < n; k++) {
+          const prev = old && old.defs && old.defs[k];
+          sObj.groups.defs.push(prev ? { vals: prev.vals || {}, remark: prev.remark || "" } : { vals: {}, remark: "" });
+        }
+        autoDistributeGroups(sObj);
+      }
+      return sObj.groups;
+    }
+
+    function updateGroupsPanel() {
+      const p = document.getElementById("groupsPanel");
+      if (!p) return;
+      if (currentMethod !== "groups" || !parsedSheets[currentSheetName]) { p.classList.add("hidden"); return; }
+      p.classList.remove("hidden");
+      renderGroupsPanel();
+    }
+
+    function renderGroupsPanel() {
+      const p = document.getElementById("groupsPanel");
+      const sObj = parsedSheets[currentSheetName];
+      if (!sObj) return;
+      const cols = groupGradeCols(sObj);
+      if (!(sObj.students || []).length || (!cols.length && !sObj.remarkCol)) {
+        p.innerHTML = '<div style="font-weight:800;font-size:13px;">هذا القسم لا يحتوي على خانات تقويم أو ملاحظات لتوزيعها على مجموعات.</div>';
+        return;
+      }
+      const g = ensureGroups(sObj);
+      const tiers = GROUP_TIERS[g.n] || GROUP_TIERS[3];
+      let h = `<div class="gp-top">
+        <span>👥 عدد المجموعات:</span>
+        <select onchange="changeGroupsCount(this.value)">${[2,3,4,5,6].map(k => `<option value="${k}" ${k === g.n ? "selected" : ""}>${k}</option>`).join("")}</select>
+        <button type="button" onclick="redistributeGroups()">⚖️ إعادة التوزيع حسب المستوى</button>
+        <button type="button" onclick="applyGroupsNow(true)">✅ تطبيق الآن</button>
+      </div>
+      <div style="font-size:11.5px;font-weight:700;color:var(--text-muted);margin-bottom:10px;line-height:1.7;">
+        ${cols.length ? "اكتب لكل مجموعة نقاط التقويمات وملاحظتها، فتُطبَّق تلقائياً على ملف Excel لكل تلاميذ المجموعة. " : ""}الملاحظة الفارغة تُحسب تلقائياً من المعدل. انقل أي تلميذ بالقائمة بجانب اسمه.
+      </div>`;
+      for (let k = 0; k < g.n; k++) {
+        const d = g.defs[k];
+        const members = [];
+        (sObj.students || []).forEach((st, i) => { if (g.assign[i] === k) members.push(i); });
+        h += `<div class="g-card" style="--gcol:${GROUP_COLORS[Math.round(k * (GROUP_COLORS.length - 1) / Math.max(1, g.n - 1))]}">
+          <div class="g-head"><span>المجموعة ${k + 1} — ${tiers[k]}</span><span>${members.length} تلميذ</span></div>
+          <div class="g-body"><div class="g-fields">`;
+        cols.forEach(c => {
+          const v = d.vals[c.key];
+          h += `<label class="g-field">${escapeHtml(c.label)}<input type="number" inputmode="decimal" step="0.5" min="0" max="${c.maxGrade || 10}" value="${v === undefined || v === "" ? "" : v}" oninput="setGroupVal(${k}, '${c.key}', this.value)" /></label>`;
+        });
+        if (sObj.remarkCol) {
+          h += `<label class="g-field" style="flex-basis:160px;">${escapeHtml(sObj.remarkLabel || "الملاحظة")}<input type="text" value="${escapeHtml(d.remark || "")}" placeholder="تلقائية من المعدل" oninput="setGroupRemark(${k}, this.value)" /></label>`;
+        }
+        h += `</div><div class="g-students">`;
+        members.forEach(i => {
+          const st = sObj.students[i];
+          const nm = ((st.lastName || "") + " " + (st.firstName || "")).trim() || ("تلميذ " + (i + 1));
+          h += `<span class="gchip">${escapeHtml(nm)}<select onchange="moveStudentToGroup(${i}, this.value)">${
+            Array.from({ length: g.n }, (_, q) => `<option value="${q}" ${q === k ? "selected" : ""}>م${q + 1}</option>`).join("")}</select></span>`;
+        });
+        h += `</div></div></div>`;
+      }
+      p.innerHTML = h;
+    }
+
+    let groupsApplyTimer = null;
+    function scheduleGroupsApply() {
+      clearTimeout(groupsApplyTimer);
+      groupsApplyTimer = setTimeout(() => applyGroupsNow(false), 450);
+    }
+    function setGroupVal(k, key, raw) {
+      const sObj = parsedSheets[currentSheetName];
+      const c = (sObj.gradeCols || []).find(x => x.key === key);
+      let v = raw === "" ? "" : parseFloat(raw);
+      if (v !== "" && c && v > (c.maxGrade || 10)) v = c.maxGrade || 10;
+      if (v !== "" && v < 0) v = 0;
+      sObj.groups.defs[k].vals[key] = v;
+      scheduleGroupsApply();
+    }
+    function setGroupRemark(k, val) {
+      parsedSheets[currentSheetName].groups.defs[k].remark = val;
+      scheduleGroupsApply();
+    }
+    function changeGroupsCount(n) {
+      const sObj = parsedSheets[currentSheetName];
+      ensureGroups(sObj, Number(n));
+      renderGroupsPanel(); applyGroupsNow(false);
+    }
+    function redistributeGroups() {
+      const sObj = parsedSheets[currentSheetName];
+      autoDistributeGroups(sObj);
+      renderGroupsPanel(); applyGroupsNow(false);
+      showToast("تم توزيع التلاميذ حسب مستواهم");
+    }
+    function moveStudentToGroup(i, k) {
+      const sObj = parsedSheets[currentSheetName];
+      sObj.groups.assign[i] = Number(k);
+      renderGroupsPanel(); applyGroupsNow(false);
+    }
+    function applyGroupsToSheet(sObj) {
+      const g = sObj.groups;
+      if (!g) return 0;
+      const cols = groupGradeCols(sObj);
+      let n = 0;
+      (sObj.students || []).forEach((st, i) => {
+        const def = g.defs[g.assign[i]];
+        if (!def) return;
+        if (!st.grades) st.grades = {};
+        let changed = false;
+        cols.forEach(c => {
+          const v = def.vals[c.key];
+          if (isValFilled(v)) { st.grades[c.key] = Number(v); if (st.auto) delete st.auto[c.key]; changed = true; }
+        });
+        if (sObj.remarkCol) {
+          if (def.remark && def.remark.trim()) { st.remark = def.remark.trim(); changed = true; }
+          else {
+            const avg = computeStudentNormalizedAvg(st, (sObj.gradeCols || []).filter(c => !c.hidden));
+            if (avg !== null) { st.remark = getRemarkForAvg(avg); changed = true; }
+          }
+        }
+        if (changed) n++;
+      });
+      return n;
+    }
+    function applyGroupsNow(showMsg) {
+      clearTimeout(groupsApplyTimer);
+      const sObj = parsedSheets[currentSheetName];
+      if (!sObj || !sObj.groups) return;
+      const n = applyGroupsToSheet(sObj);
+      refreshAfterBulk();
+      if (showMsg) showToast(`✅ طُبِّقت المجموعات على ${n} تلميذ في ملف Excel`);
+    }
+
+
+    // =========================================================================
+    // 8-د. النسخ الاحتياطي لنتائج الفصل + لصق النقاط المحفوظة في ملف فصل آخر
+    // =========================================================================
+    const ARCH_KEY = "mohtayeb_archives_v1";
+    const AUTOSNAP_KEY = "mohtayeb_autosnap_v1";
+
+    function normLabel(t) {
+      return String(t || "").replace(/\/\s*\d+/g, "").replace(/[ً-ْـ]/g, "")
+        .replace(/[أإآ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه").replace(/[^؀-ۿa-zA-Z0-9]/g, "").toLowerCase();
+    }
+    function pupilKeys(st) {
+      const nm = normLabel((st.lastName || "") + (st.firstName || ""));
+      const keys = [];
+      if (st.id) keys.push("id:" + String(st.id).trim());
+      if (nm) { keys.push("nd:" + nm + "|" + String(st.dob || "").trim()); keys.push("n:" + nm); }
+      return keys;
+    }
+
+    function buildSnapshot(name) {
+      const snap = { id: "a" + Date.now(), name: name || "", date: Date.now(), fileName: originalFileName, sheets: {} };
+      sheetNamesList.forEach(sn => {
+        const sObj = parsedSheets[sn];
+        if (!sObj || !(sObj.students || []).length) return;
+        const cols = sObj.gradeCols || [];
+        snap.sheets[sn] = {
+          cols: cols.map(c => ({ label: c.label, isExam: !!c.isExam })),
+          students: sObj.students.map(st => ({
+            k: pupilKeys(st),
+            n: ((st.lastName || "") + " " + (st.firstName || "")).trim(),
+            g: cols.map(c => { const v = getStudentGradeVal(st, c.key); return isValFilled(v) ? Number(v) : ""; }),
+            r: st.remark || ""
+          }))
+        };
+      });
+      return snap;
+    }
+    function loadArchives() { try { return JSON.parse(safeGetStorage(ARCH_KEY) || "[]"); } catch (e) { return []; } }
+    function saveArchives(list) {
+      try { localStorage.setItem(ARCH_KEY, JSON.stringify(list)); return true; } catch (e) { return false; }
+    }
+    function loadAutoSnaps() { try { return JSON.parse(safeGetStorage(AUTOSNAP_KEY) || "{}"); } catch (e) { return {}; } }
+
+    // حفظ تلقائي لنتائج كل ملف (نسخة تلقائية متجددة، حتى 8 ملفات)
+    let autoSnapTimer = null;
+    function scheduleAutoSnapshot() {
+      clearTimeout(autoSnapTimer);
+      autoSnapTimer = setTimeout(() => {
+        if (!sheetNamesList.length) return;
+        try {
+          const all = loadAutoSnaps();
+          const snap = buildSnapshot("حفظ تلقائي — " + originalFileName);
+          snap.id = "auto:" + originalFileName; snap.auto = true;
+          let hasData = false;
+          Object.values(snap.sheets).forEach(sh => sh.students.forEach(x => { if (x.g.some(v => v !== "") || x.r) hasData = true; }));
+          if (!hasData) return;
+          all[originalFileName] = snap;
+          const names = Object.keys(all).sort((a, b) => all[b].date - all[a].date).slice(0, 8);
+          const trimmed = {}; names.forEach(n => trimmed[n] = all[n]);
+          safeSetStorage(AUTOSNAP_KEY, JSON.stringify(trimmed));
+        } catch (e) {}
+      }, 2500);
+    }
+
+    function downloadJson(obj, fileName) {
+      const blob = new Blob([JSON.stringify(obj)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob); a.download = fileName;
+      document.body.appendChild(a); a.click(); a.remove();
+    }
+    function snapStats(snap) {
+      let cells = 0, pupils = 0;
+      Object.values(snap.sheets || {}).forEach(sh => sh.students.forEach(x => { pupils++; x.g.forEach(v => { if (v !== "") cells++; }); }));
+      return { sheets: Object.keys(snap.sheets || {}).length, pupils, cells };
+    }
+
+    function openBackupModal() {
+      if (!sheetNamesList.length) { showToast("استورد ملف Excel أولاً"); return; }
+      const st = snapStats(buildSnapshot(""));
+      const list = loadArchives();
+      dynModal("📦 نسخة احتياطية لنتائج الفصل",
+        `سيحفظ البرنامج <b>كل نقاط وملاحظات ${st.sheets} قسم</b> (${st.pupils} تلميذ، ${st.cells} نقطة) داخل التطبيق، ويُنزّل نسخة ملف يمكنك الاحتفاظ بها.<br/><br/>
+         <label style="display:block;font-size:12px;">اسم النسخة:</label>
+         <input id="bkName" type="text" value="الفصل الأول — ${escapeHtml(originalFileName.replace(/\.[^.]+$/, ""))}" style="width:100%;box-sizing:border-box;font-family:inherit;font-size:14px;padding:9px;border-radius:10px;border:1.5px solid #94a3b8;" />
+         <div style="margin-top:10px;font-size:12px;color:#64748b;">النسخ المحفوظة حالياً في التطبيق: ${list.length}</div>`,
+        `<button type="button" class="btn btn-success" onclick="doBackup()">💾 حفظ النسخة</button>
+         <button type="button" class="btn btn-outline" onclick="closeDynModal()">إغلاق</button>`);
+    }
+    function doBackup() {
+      const nm = (document.getElementById("bkName").value || "").trim() || "نسخة احتياطية";
+      const snap = buildSnapshot(nm);
+      const list = loadArchives(); list.unshift(snap);
+      const ok = saveArchives(list.slice(0, 12));
+      downloadJson(snap, "نسخة_احتياطية_" + nm.replace(/[^؀-ۿa-zA-Z0-9 ._-]/g, "").trim().replace(/\s+/g, "_") + ".json");
+      closeDynModal();
+      showToast(ok ? "✅ حُفظت النسخة الاحتياطية (داخل التطبيق + ملف منزَّل)" : "نُزّل ملف النسخة؛ مساحة التطبيق ممتلئة فلم تُحفظ داخله");
+    }
+
+    let pasteSources = [];
+    function openPasteModal() {
+      if (!sheetNamesList.length) { showToast("استورد ملف Excel أولاً"); return; }
+      const arch = loadArchives();
+      const autos = Object.values(loadAutoSnaps()).filter(a => a.fileName !== originalFileName || true);
+      pasteSources = arch.concat(autos);
+      renderPasteModal();
+    }
+    function renderPasteModal() {
+      const items = pasteSources.length ? pasteSources.map((a, i) => {
+        const stt = snapStats(a);
+        return `<label class="arch-item"><input type="radio" name="pasteSrc" value="${i}" ${i === 0 ? "checked" : ""} />
+          <span><b>${escapeHtml(a.name)}</b><br/><span style="font-size:11.5px;color:#64748b;">${new Date(a.date).toLocaleDateString("ar-DZ")} • ${stt.sheets} قسم • ${stt.cells} نقطة${a.auto ? " • تلقائية" : ""}</span></span></label>`;
+      }).join("") : '<div style="color:#64748b;">لا توجد نسخ محفوظة بعد. احفظ نسخة من الفصل الأول أولاً، أو استورد ملف نسخة.</div>';
+      dynModal("📥 لصق نقاط محفوظة في هذا الملف",
+        `${items}
+         <div style="margin:8px 0;"><button type="button" class="btn btn-outline" onclick="document.getElementById('archFileIn').click()">📂 استيراد ملف نسخة (.json)</button>
+         <input id="archFileIn" type="file" accept=".json,application/json" style="display:none" onchange="importArchiveFile(this)" /></div>
+         <div style="border-top:1px solid rgba(100,116,139,.3);padding-top:8px;font-size:13px;">
+           <label style="display:block;"><input type="checkbox" id="pcCont" checked /> لصق التقويمات (الخانات غير الاختبار)</label>
+           <label style="display:block;"><input type="checkbox" id="pcExam" /> لصق علامة الاختبار أيضاً</label>
+           <label style="display:block;"><input type="checkbox" id="pcRem" checked /> لصق الملاحظات</label>
+           <label style="display:block;"><input type="checkbox" id="pcOver" /> استبدال النقاط الموجودة (وإلا تُملأ الخانات الفارغة فقط)</label>
+         </div>`,
+        `<button type="button" class="btn btn-success" onclick="doPaste()">📥 لصق بلمسة واحدة</button>
+         <button type="button" class="btn btn-outline" onclick="closeDynModal()">إغلاق</button>`);
+    }
+    function importArchiveFile(inp) {
+      const f = inp.files && inp.files[0]; if (!f) return;
+      const rd = new FileReader();
+      rd.onload = () => {
+        try {
+          const snap = JSON.parse(rd.result);
+          if (!snap || !snap.sheets) throw new Error("bad");
+          snap.id = "a" + Date.now();
+          const list = loadArchives(); list.unshift(snap); saveArchives(list.slice(0, 12));
+          pasteSources = loadArchives().concat(Object.values(loadAutoSnaps()));
+          renderPasteModal(); showToast("تم استيراد النسخة");
+        } catch (e) { showToast("ملف النسخة غير صالح"); }
+      };
+      rd.readAsText(f);
+    }
+
+    function doPaste() {
+      const sel = document.querySelector('input[name="pasteSrc"]:checked');
+      if (!sel) { showToast("اختر نسخة أولاً"); return; }
+      const src = pasteSources[Number(sel.value)];
+      const opt = {
+        cont: document.getElementById("pcCont").checked, exam: document.getElementById("pcExam").checked,
+        rem: document.getElementById("pcRem").checked, over: document.getElementById("pcOver").checked
+      };
+      const r = pasteSnapshot(src, opt);
+      closeDynModal();
+      refreshAfterBulk();
+      showToast(r.cells || r.rems ? `✅ لُصقت ${r.cells} نقطة و${r.rems} ملاحظة في ${r.sheets} قسم` : "لم يتطابق أي تلميذ أو خانة مع هذه النسخة");
+    }
+
+    function pasteSnapshot(src, opt) {
+      const res = { cells: 0, rems: 0, sheets: 0 };
+      const srcNames = Object.keys(src.sheets || {});
+      sheetNamesList.forEach((sn, si) => {
+        const sObj = parsedSheets[sn];
+        if (!sObj || !(sObj.students || []).length) return;
+        let aSheetName = srcNames.find(x => x === sn) || srcNames.find(x => normLabel(x) === normLabel(sn));
+        if (!aSheetName && srcNames.length === sheetNamesList.length) aSheetName = srcNames[si];
+        const A = aSheetName && src.sheets[aSheetName];
+        if (!A) return;
+        // مطابقة التلاميذ
+        const map = {};
+        A.students.forEach((x, i) => (x.k || []).forEach(k => { if (!(k in map)) map[k] = i; }));
+        // مطابقة الأعمدة
+        const aCont = A.cols.map((c, i) => ({ c, i })).filter(o => !o.c.isExam);
+        const aExam = A.cols.findIndex(c => c.isExam);
+        let contSeen = 0;
+        const colMap = [];
+        (sObj.gradeCols || []).forEach(c => {
+          let ai = A.cols.findIndex(x => normLabel(x.label) === normLabel(c.label));
+          if (ai < 0) { ai = c.isExam ? aExam : (aCont[contSeen] ? aCont[contSeen].i : -1); }
+          if (!c.isExam) contSeen++;
+          if (ai >= 0 && ((c.isExam && opt.exam) || (!c.isExam && opt.cont))) colMap.push({ c, ai });
+        });
+        let touched = false;
+        sObj.students.forEach(st => {
+          let idx;
+          for (const k of pupilKeys(st)) { if (k in map) { idx = map[k]; break; } }
+          if (idx === undefined) return;
+          const a = A.students[idx];
+          if (!st.grades) st.grades = {};
+          colMap.forEach(({ c, ai }) => {
+            const v = a.g[ai];
+            if (v === "" || v === undefined) return;
+            const cur = getStudentGradeVal(st, c.key);
+            if (opt.over || !isValFilled(cur)) { st.grades[c.key] = Number(v) * ((c.maxGrade || 10) / (((A.cols[ai].label || "").match(/\/\s*(\d+)/) || [0, 10])[1] || 10)); res.cells++; touched = true; if (st.auto) delete st.auto[c.key]; }
+          });
+          if (opt.rem && sObj.remarkCol && a.r && (opt.over || !st.remark)) { st.remark = a.r; res.rems++; touched = true; }
+        });
+        if (touched) res.sheets++;
+      });
+      return res;
+    }
+
+    // =========================================================================
+    // 8-هـ. إحصائيات PDF
+    // =========================================================================
+    function sheetStats(sObj) {
+      const cols = sObj.gradeCols || [];
+      const sts = sObj.students || [];
+      const avgs = [];
+      const colAvg = cols.map(c => {
+        let sum = 0, cnt = 0;
+        sts.forEach(st => { const v = getStudentGradeVal(st, c.key); if (isValFilled(v)) { sum += Number(v) / (c.maxGrade || 10) * 10; cnt++; } });
+        return { label: c.label, avg: cnt ? sum / cnt : null, cnt };
+      });
+      let totalCells = sts.length * cols.length, filled = 0;
+      const rows = sts.map(st => {
+        let sum = 0, cnt = 0;
+        cols.forEach(c => { const v = getStudentGradeVal(st, c.key); if (isValFilled(v)) { sum += Number(v) / (c.maxGrade || 10) * 10; cnt++; filled++; } });
+        const avg = cnt ? sum / cnt : null;
+        if (avg !== null) avgs.push(avg);
+        return { name: ((st.lastName || "") + " " + (st.firstName || "")).trim(), avg };
+      });
+      const bands = [0, 0, 0, 0];
+      avgs.forEach(a => { if (a < 5) bands[0]++; else if (a < 8) bands[1]++; else if (a < 9) bands[2]++; else bands[3]++; });
+      const sorted = rows.filter(r => r.avg !== null).sort((a, b) => b.avg - a.avg);
+      return {
+        n: sts.length, filled, totalCells, colAvg, bands, count: avgs.length,
+        mean: avgs.length ? avgs.reduce((a, b) => a + b, 0) / avgs.length : null,
+        pass: avgs.filter(a => a >= 5).length,
+        top: sorted.slice(0, 3), low: sorted.slice(-3).reverse()
+      };
+    }
+
+    function exportStatsPDF() {
+      if (!sheetNamesList.length) { showToast("استورد ملف Excel أولاً"); return; }
+      const f1 = v => v === null || v === undefined ? "—" : (Math.round(v * 100) / 100).toFixed(2);
+      const pct = (a, b) => b ? Math.round(a / b * 100) + "%" : "—";
+      const all = sheetNamesList.map(sn => ({ sn, s: sheetStats(parsedSheets[sn]) })).filter(x => x.s.n > 0 && x.s.filled > 0 && (parsedSheets[x.sn].gradeCols || []).length);
+      if (!all.length) { showToast("أدخل بعض النقاط أولاً لعرض الإحصائيات"); return; }
+      const summary = all.map(({ sn, s }) => `<tr><td style="text-align:right;font-weight:800;">${escapeHtml(sn)}</td><td>${s.n}</td><td>${pct(s.filled, s.totalCells)}</td><td>${f1(s.mean)}</td><td>${pct(s.pass, s.count)}</td><td>${s.bands[0]}</td><td>${s.bands[1]}</td><td>${s.bands[2]}</td><td>${s.bands[3]}</td></tr>`).join("");
+      const bandNames = ["أقل من 5", "من 5 إلى 7.99", "من 8 إلى 8.99", "من 9 إلى 10"];
+      const bandCols = ["#dc2626", "#ea580c", "#65a30d", "#16a34a"];
+      const cards = all.map(({ sn, s }) => {
+        const mx = Math.max(1, ...s.bands);
+        const bars = s.bands.map((b, i) => `<div class="br"><span class="bl">${bandNames[i]}</span><div class="bt"><div class="bf" style="width:${b / mx * 100}%;background:${bandCols[i]};"></div></div><b>${b}</b></div>`).join("");
+        const cb = s.colAvg.map(c => `<div class="br"><span class="bl" style="flex-basis:150px;">${escapeHtml(c.label)}</span><div class="bt"><div class="bf" style="width:${(c.avg || 0) * 10}%;background:#0a0a0a;"></div></div><b>${f1(c.avg)}</b></div>`).join("");
+        const li = arr => arr.length ? arr.map(r => `${escapeHtml(r.name)} (${f1(r.avg)})`).join(" • ") : "—";
+        return `<div class="card"><h3>${escapeHtml(sn)} — ${s.n} تلميذ</h3>
+          <div class="kv"><span>معدل القسم: <b>${f1(s.mean)}</b></span><span>نسبة النجاح (≥5): <b>${pct(s.pass, s.count)}</b></span><span>اكتمال النقاط: <b>${pct(s.filled, s.totalCells)}</b></span></div>
+          <div class="two"><div><h4>توزيع المعدلات</h4>${bars}</div><div><h4>متوسط كل خانة (/10)</h4>${cb}</div></div>
+          <div class="ls"><b>الأوائل:</b> ${li(s.top)}</div><div class="ls"><b>الأضعف:</b> ${li(s.low)}</div></div>`;
+      }).join("");
+      const html = `<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8" /><title>إحصائيات — ${escapeHtml(originalFileName)}</title>
+        <style>
+          @page { size: A4 portrait; margin: 9mm; }
+          body { font-family: 'Segoe UI', Tahoma, Arial, sans-serif; direction: rtl; margin: 0; color: #0a0a0a; }
+          h1 { font-size: 18px; margin: 0 0 4px; } .sub { font-size: 11px; color: #555; margin-bottom: 10px; }
+          table { width: 100%; border-collapse: collapse; margin-bottom: 12px; }
+          th, td { border: 1.5px solid #0a0a0a; padding: 4px 5px; text-align: center; font-size: 11px; }
+          th { background: #0a0a0a; color: #fff; font-weight: 800; }
+          .card { border: 2px solid #0a0a0a; border-radius: 10px; padding: 8px 10px; margin-bottom: 10px; page-break-inside: avoid; }
+          .card h3 { margin: 0 0 6px; font-size: 14px; } h4 { margin: 4px 0; font-size: 11.5px; }
+          .kv { display: flex; gap: 14px; flex-wrap: wrap; font-size: 11.5px; margin-bottom: 6px; }
+          .two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+          .br { display: flex; align-items: center; gap: 6px; font-size: 10.5px; margin: 3px 0; }
+          .bl { flex: 0 0 90px; } .bt { flex: 1; height: 9px; background: #e5e7eb; border-radius: 6px; overflow: hidden; } .bf { height: 100%; }
+          .ls { font-size: 11px; margin-top: 4px; }
+        </style></head><body>
+        <h1>📊 إحصائيات نتائج التلاميذ</h1><div class="sub">${escapeHtml(originalFileName)} • ${new Date().toLocaleDateString("ar-DZ")}</div>
+        <table><thead><tr><th>القسم</th><th>العدد</th><th>الاكتمال</th><th>المعدل</th><th>النجاح</th><th>&lt;5</th><th>5–7.99</th><th>8–8.99</th><th>9–10</th></tr></thead><tbody>${summary}</tbody></table>
+        ${cards}
+        <script>window.onload=function(){setTimeout(function(){window.print();},300);};<\/script></body></html>`;
+      openPrintHtml(html);
     }
 
     // =========================================================================
@@ -3224,9 +3755,7 @@
           .hdr td { font-weight: 800; font-size: 12px; }
         </style></head><body>${pagesHtml}<script>window.onload=function(){setTimeout(function(){window.print();},250);};<\/script></body></html>`;
 
-      const win = window.open("", "_blank");
-      if (win) { win.document.write(html); win.document.close(); }
-      else { showToast("يرجى السماح بفتح النوافذ المنبثقة لطباعة PDF"); }
+      openPrintHtml(html);
     }
 
     // =========================================================================
