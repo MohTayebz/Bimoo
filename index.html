@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>حجز نقاط الرقمنة</title>
+  <meta name="theme-color" content="#0a0a0a" />
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="icon" href="icons/icon-32.png" />
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
-  <meta name="theme-color" content="#0a2a60" />
+  <title>حجز نقاط الرقمنة</title>
   <style>
     /* =========================================================================
        1. المتغيرات اللونية والسمات (100% أوفلاين - أبيض افتراضي / داكن)
@@ -736,7 +736,6 @@
       color: var(--name-active-text);
     }
     .grades-table tr.completed-row td.remark-cell { background-color: var(--completed-bg); }
-    .grades-table tr.voice-row td { background-color: rgba(16, 185, 129, 0.18); }
 
     .cell-wrapper { position: relative; display: inline-flex; align-items: center; justify-content: center; }
     .floating-col-badge {
@@ -880,58 +879,23 @@
       font-weight: 900;
     }
 
-    .voice-orb {
-      width: 74px;
-      height: 74px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 32px;
-      background: #e2e8f0;
-      margin: 0 auto;
-    }
-    .voice-orb.listen { background: #10b981; animation: voicePulse 1.2s ease-in-out infinite; }
-    .voice-orb.speak  { background: #0ea5e9; }
-    .voice-orb.pause  { background: #94a3b8; }
-    .voice-orb.keypad { background: #f59e0b; }
-    @keyframes voicePulse {
-      0%   { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55); }
-      70%  { box-shadow: 0 0 0 22px rgba(16, 185, 129, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
-    }
 
-    .voice-grades-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-      margin: 12px 0;
+    /* ===== أشرطة التمرير والأزرار العائمة: ستايل أسود وأبيض إبداعي ===== */
+    :root, [data-theme="light"] { --sb-thumb:#0a0a0a; --sb-track:#ffffff; --sb-edge:#0a0a0a; --fab-bg:#0a0a0a; --fab-fg:#ffffff; --fab-ring:#ffffff; }
+    [data-theme="dark"] { --sb-thumb:#ffffff; --sb-track:#0a0a0a; --sb-edge:#ffffff; --fab-bg:#ffffff; --fab-fg:#0a0a0a; --fab-ring:#0a0a0a; }
+    * { scrollbar-width: thin; scrollbar-color: var(--sb-thumb) var(--sb-track); }
+    ::-webkit-scrollbar { width: 12px; height: 12px; }
+    ::-webkit-scrollbar-track {
+      background: repeating-linear-gradient(45deg, var(--sb-track) 0 4px, transparent 4px 8px), var(--sb-track);
+      border: 1.5px solid var(--sb-edge); border-radius: 999px;
     }
-    @media (min-width: 480px) {
-      .voice-grades-grid { grid-template-columns: repeat(auto-fit, minmax(90px, 1fr)); }
+    ::-webkit-scrollbar-thumb {
+      background: var(--sb-thumb); border: 2.5px solid var(--sb-track); border-radius: 999px;
     }
-    .voice-grade-btn {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding: 8px 4px;
-      border-radius: 12px;
-      border: 2px solid var(--border-strong);
-      background: var(--surface-elevated);
-      color: var(--text-main);
-      font-family: inherit;
-    }
-    .voice-grade-btn.active { border-color: #0ea5e9; box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.25); }
-    .voice-grade-btn.filled b { color: var(--success); }
-    .voice-grade-btn.pending b { color: var(--warning); }
+    ::-webkit-scrollbar-thumb:hover { background: linear-gradient(135deg, var(--sb-thumb), #6b7280); }
+    ::-webkit-scrollbar-corner { background: var(--sb-track); }
 
-    .voice-keypad {
-      display: none;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-      margin-bottom: 10px;
-    }
-    .voice-keypad.open { display: grid; }
+    .grade-input.auto-gen { background: rgba(14, 165, 233, 0.16) !important; border-style: dashed !important; }
 
     .toast {
       position: fixed;
@@ -952,32 +916,6 @@
     }
     .toast.show { transform: translateX(-50%) translateY(0); }
 
-    /* ===== ترتيب المراحل والأزرار الكبيرة ===== */
-    .stage { margin-top: 16px; }
-    .stage .step-box { margin: 0; }
-    .big-btn { width: 100%; min-height: 56px; font-size: 16px; border-radius: 15px; white-space: normal; }
-    .methods-grid .method-card { min-height: 130px; }
-    .method-card b { font-size: 16px; }
-    .actions-panel { background: var(--surface); border: 1.5px solid var(--border); border-radius: 18px; padding: 14px; margin-top: 16px; box-shadow: var(--shadow-sm); }
-    .btn-raqmana { width: 100%; min-height: 78px; font-size: 20px; font-weight: 900; border-radius: 18px; white-space: normal;
-      color: #fff; background: linear-gradient(135deg, #059669, #047857); box-shadow: 0 8px 22px rgba(5, 150, 105, 0.40); }
-    .actions-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
-    .actions-grid .btn { min-height: 54px; font-size: 14px; border-radius: 14px; white-space: normal; }
-    @media (min-width: 768px) { .actions-grid { grid-template-columns: repeat(4, 1fr); } }
-    .remarks-card { background: var(--surface); border: 2px solid var(--success); border-radius: 18px; padding: 14px; margin-top: 10px; text-align: center; }
-    .remarks-title { margin: 0 0 10px; font-size: 20px; font-weight: 900; color: var(--success); }
-    .remarks-row { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px; margin-top: 10px; font-size: 12.5px; font-weight: 800; }
-    .remarks-card .lang-option-btn { min-height: 40px; font-size: 13px; }
-    .phrase-chip { display: inline-flex; align-items: center; gap: 6px; background: var(--surface-elevated); border: 1px solid var(--border-strong); border-radius: 999px; padding: 5px 11px; }
-    .phrase-chip button { border: none; background: transparent; color: var(--danger); font-weight: 900; cursor: pointer; padding: 0 2px; }
-    .add-chip { border: 1px dashed var(--success); background: rgba(16,185,129,0.12); color: var(--success); border-radius: 10px; padding: 7px 14px; font-family: inherit; font-size: 12.5px; font-weight: 800; cursor: pointer; }
-    .remarks-only .grades-table { min-width: 100%; }
-    .remarks-only .student-name-cell { min-width: 120px; white-space: normal; }
-    .remarks-only .remark-input { min-width: 170px; height: 40px; font-size: 14px; border-color: var(--border-strong); }
-    .remark-suggest { position: fixed; z-index: 200; background: var(--surface); color: var(--text-main); border: 2px solid var(--accent); border-radius: 14px; box-shadow: var(--shadow-lg); overflow-y: auto; padding: 5px; }
-    .remark-suggest button { display: block; width: 100%; min-height: 42px; border: none; border-bottom: 1px solid var(--border); background: transparent; color: inherit; font-family: inherit; font-size: 15px; font-weight: 800; padding: 8px 12px; cursor: pointer; text-align: start; }
-    .remark-suggest button.sel { background: var(--row-active); }
-
     @media print {
       body { background: #ffffff; color: #000000; padding: 0; }
       .no-print { display: none !important; }
@@ -997,7 +935,6 @@
       <div class="trial-badge-box">نسخة تجريبية قيد التطوير</div>
 
       <div class="sadaqah-box">
-        <div class="sadaqah-title">هذا البرنامج صدقة جارية — نسألكم الدعاء</div>
         <div style="font-size:11.5px; font-weight:700; color:var(--text-muted); margin-top:5px;" dir="ltr">
           Created By MohTayeb • mohtay2021@gmail.com
         </div>
@@ -1052,7 +989,7 @@
     <div class="brand-glow-1"></div>
     <div class="brand-glow-2"></div>
     <div class="header-inner">
-      <div class="top-badge">صدقة جارية • نسخة تجريبية • 100% Offline</div>
+      <div class="top-badge">نسخة تجريبية • 100% Offline</div>
       <h1 class="brand-creator" dir="ltr">Created By MohTayeb</h1>
       <p class="brand-subtitle">برنامج مخصص لحجز نقاط التلاميذ بطريقة أسهل وأسرع</p>
       <div class="compat-badge">✅ يتكيف تلقائياً مع كل ملفات Excel • متوافق 100% مع الرقمنة (taqiim.education.dz)</div>
@@ -1064,120 +1001,131 @@
     </div>
   </header>
 
-  <!-- ==================== 4. المراحل ==================== -->
-  <div class="container no-print">
+  <!-- ==================== 4. شريط الأدوات الرئيسي ==================== -->
+  <nav class="toolbar no-print" aria-label="شريط الأدوات">
     <input type="file" id="excelFileInput" accept=".xlsx,.csv" style="display:none" />
 
-    <div style="display:flex; justify-content:center; margin-top:12px;">
-      <div class="theme-switcher" role="group" aria-label="المظهر">
-        <button type="button" class="theme-btn active" id="btnThemeLight" onclick="setTheme('light')">☀️ أبيض</button>
-        <button type="button" class="theme-btn" id="btnThemeDark" onclick="setTheme('dark')">🌙 داكن</button>
-      </div>
+    <button type="button" class="btn btn-primary" onclick="document.getElementById('excelFileInput').click()">
+      📂 استيراد Excel
+    </button>
+
+    <button type="button" class="btn btn-danger" id="btnDeleteFile" onclick="openDeleteModal()" disabled>
+      🗑️ حذف الملف
+    </button>
+
+    <div class="theme-switcher" role="group" aria-label="المظهر">
+      <button type="button" class="theme-btn active" id="btnThemeLight" onclick="setTheme('light')">☀️ أبيض</button>
+      <button type="button" class="theme-btn" id="btnThemeDark" onclick="setTheme('dark')">🌙 داكن</button>
     </div>
 
-    <!-- المرحلة 1 -->
-    <section class="stage">
+    <button type="button" class="btn btn-outline" id="btnContinuousMode" onclick="toggleContinuousMode()" disabled>
+      🎯 التقويم فقط: مغلق
+    </button>
+
+    <button type="button" class="btn btn-outline" id="btnColumns" onclick="openColumnsModal()">
+      🧭 أعمدة القسم
+    </button>
+
+    <button type="button" class="btn btn-danger" id="btnUndo" onclick="undoLastAction()" disabled>
+      ↩️ تراجع
+    </button>
+
+    <button type="button" class="btn btn-success" id="btnExportExcel" onclick="checkMissingBeforeExportExcel()" disabled>
+      💾 حفظ الملف Excel
+    </button>
+
+    <button type="button" class="btn btn-dark" id="btnExportPDF" onclick="exportAllSheetsToPDF()" disabled>
+      📄 حفظ PDF (كل الأقسام)
+    </button>
+  </nav>
+
+  <!-- ==================== 5. خطوات العمل (إدخال يدوي + إدخال بالصوت فقط) ==================== -->
+  <div class="container no-print">
+    <section class="steps-grid" id="stepsPanel">
       <div class="step-box" id="step1Box">
         <div class="step-head">
           <span class="step-num" id="step1Num">1</span>
           <div>
-            <div class="step-title">الخطوة 1: ملف الرقمنة</div>
-            <div class="step-sub" id="step1Status">ملف Excel (.xlsx أو .csv)</div>
+            <div class="step-title">الخطوة 1: استيراد ملف الرقمنة (Excel)</div>
+            <div class="step-sub" id="step1Status">استورد ملف Excel الخاص بك (.xlsx أو .csv)</div>
           </div>
         </div>
-        <button type="button" class="btn btn-primary big-btn" id="step1Btn" onclick="document.getElementById('excelFileInput').click()">📂 استيراد ملف Excel</button>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary" id="step1Btn" style="flex:1;" onclick="document.getElementById('excelFileInput').click()">
+            📂 استيراد ملف Excel
+          </button>
+        </div>
       </div>
-    </section>
 
-    <!-- المرحلة 2 -->
-    <section class="stage">
       <div class="step-box locked" id="step2Box">
         <div class="step-head">
           <span class="step-num" id="step2Num">2</span>
           <div>
-            <div class="step-title">الخطوة 2: طريقة الإدخال</div>
-            <div class="step-sub" id="step2Status">تُفتح بعد الخطوة 1</div>
+            <div class="step-title">الخطوة 2: اختر طريقة حجز النقاط</div>
+            <div class="step-sub" id="step2Status">استورد ملف Excel أولاً لفتح هذه الخطوة</div>
           </div>
         </div>
         <div class="methods-grid">
           <button type="button" class="method-card" id="mManual" onclick="chooseInputMethod('manual')">
             <span class="mi">⌨️</span>
             <b>إدخال يدوي</b>
-            <small>انتقال تلقائي للمؤشر</small>
+            <small>كتابة ذكية مع انتقال تلقائي للمؤشر</small>
           </button>
-          <button type="button" class="method-card" id="mVoice" onclick="chooseInputMethod('voice')">
-            <span class="mi">🎤</span>
-            <b>إدخال بالصوت</b>
-            <small>الأداة تنطق الاسم وأنت تقرأ النقاط</small>
-            <small style="color:var(--warning); font-weight:900;">📶 يحتاج إلى إنترنت</small>
+          <button type="button" class="method-card" id="mExam" onclick="chooseInputMethod('exam')">
+            <span class="mi">🎯</span>
+            <b>نقطة الاختبار فقط</b>
+            <small>أدخل علامة الاختبار وتُولَّد نقاط التقويم قريبة منها</small>
           </button>
         </div>
       </div>
     </section>
 
-    <!-- أدوات الملف (تظهر بعد الاستيراد) -->
-    <nav class="actions-panel hidden" id="actionsPanel" aria-label="أدوات الملف">
-      <button type="button" class="btn btn-raqmana" id="btnExportExcel" onclick="checkMissingBeforeExportExcel()" disabled>💾 حفظ الملف لرفعه للرقمنة</button>
-      <div class="actions-grid">
-        <button type="button" class="btn btn-danger" id="btnDeleteFile" onclick="openDeleteModal()" disabled>🗑️ حذف الملف</button>
-        <button type="button" class="btn btn-outline" id="btnUndo" onclick="undoLastAction()" disabled>↩️ تراجع خطوة للخلف</button>
-        <button type="button" class="btn btn-dark" id="btnExportPDF" onclick="exportAllSheetsToPDF()" disabled>🖨️ طبع الملف PDF</button>
-        <button type="button" class="btn btn-indigo" id="btnColumns" onclick="openColumnsModal()">🧭 قائمة أعمدة القسم</button>
+    <!-- لغة الملاحظات الآلية -->
+    <div class="tools-card">
+      <span style="font-size:12px; font-weight:800; color:var(--text-muted);">🌐 لغة الملاحظات الآلية:</span>
+      <button type="button" class="lang-option-btn active" id="btnLangEn" onclick="selectRemarkLanguage('en')">الإنجليزية</button>
+      <button type="button" class="lang-option-btn" id="btnLangAr" onclick="selectRemarkLanguage('ar')">العربية</button>
+      <button type="button" class="lang-option-btn" id="btnLangFr" onclick="selectRemarkLanguage('fr')">الفرنسية</button>
+    </div>
+
+    <!-- سرعة المؤشر وتعديل الملاحظات -->
+    <div class="tools-card" style="background:var(--surface-elevated);">
+      <div style="display:inline-flex; align-items:center; gap:8px; font-size:12px; font-weight:800;">
+        <span>⏱️ سرعة المؤشر:</span>
+        <input type="range" id="inlineDelayRange" min="200" max="3000" step="100" value="1000" style="width:105px; cursor:pointer;" oninput="onInlineDelayChange(this.value)" />
+        <span id="inlineDelayValue" style="color:var(--accent-dark); font-weight:900;">1.0ث</span>
       </div>
-    </nav>
+
+      <div style="display:inline-flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:6px; font-size:12px; font-weight:800;">
+        <span>✏️ الملاحظات:</span>
+        <div id="inlineRemarksChips" style="display:inline-flex; flex-wrap:wrap; gap:5px; align-items:center;"></div>
+        <button type="button" onclick="addInlineRemark()" style="border:1px dashed var(--success); background:rgba(16,185,129,0.12); color:var(--success); border-radius:8px; padding:3px 9px; font-family:inherit; font-size:11.5px; font-weight:800; cursor:pointer;">+ إضافة</button>
+      </div>
+    </div>
+
+    <!-- شريط الأقسام -->
+    <div id="sheetsBar" class="sheets-bar hidden"></div>
 
     <!-- شاشة الترحيب -->
     <section id="welcomeScreen" class="welcome-card">
-      <div style="font-size:40px;">📊</div>
-      <h2 style="margin:6px 0; font-size:17px; font-weight:900;">حجز نقاط التلاميذ — يعمل بدون إنترنت</h2>
-      <p style="margin:0; font-size:13px; color:var(--text-muted); font-weight:700;">يتكيف مع أعمدة ملف الرقمنة (taqiim.education.dz) ويحفظه بنفس التنسيق.</p>
+      <div style="font-size:44px; margin-bottom:10px;">📊</div>
+      <h2 style="margin:0 0 8px; font-size:19px; font-weight:900;">حجز نقاط التلاميذ — متكيف مع كل ملفات الرقمنة (100% أوفلاين)</h2>
+      <p style="margin:0; font-size:13.5px; color:var(--text-muted); font-weight:600;">
+        استورد أي ملف كشف نقاط مستخرج من موقع الرقمنة (taqiim.education.dz) بصيغة .xlsx، سيتكيف البرنامج تلقائياً مع أعمدته الأصلية فقط دون إضافة أي خانة، ويحفظه بنفس التنسيق والشكل حرفياً.
+      </p>
+      <div class="features-grid">
+        <div class="feature-item">🧩 تكيف تلقائي مع كل ملف Excel بدون زيادة</div>
+        <div class="feature-item">💾 حفظ تلقائي فوري وعودة لآخر قسم</div>
+        <div class="feature-item">⌨️ إدخال يدوي ذكي + 🎤 إدخال بالصوت</div>
+        <div class="feature-item">✅ حفظ Excel بنفس التنسيق والشكل حرفياً</div>
+      </div>
+      <div style="display:flex; justify-content:center; gap:8px; flex-wrap:wrap;">
+        <button type="button" class="btn btn-primary" onclick="document.getElementById('excelFileInput').click()">📂 استيراد ملف Excel</button>
+      </div>
     </section>
 
-    <!-- المرحلة 3 -->
+    <!-- لوحة الإحصائيات والجدول -->
     <main id="documentWrapper" class="hidden">
-      <section class="stage">
-        <div class="step-head" style="margin:0;">
-          <span class="step-num">3</span>
-          <div>
-            <div class="step-title">الخطوة 3: النقاط والملاحظات</div>
-            <div class="step-sub">اختر القسم ثم أدخل وعدّل</div>
-          </div>
-        </div>
-      </section>
-
-      <div id="sheetsBar" class="sheets-bar hidden"></div>
-
-      <section class="remarks-card">
-        <h2 class="remarks-title">✏️ الملاحظات قابلة للتعديل</h2>
-        <div class="remarks-row">
-          <span>🌐 اللغة:</span>
-          <button type="button" class="lang-option-btn active" id="btnLangEn" onclick="selectRemarkLanguage('en')">الإنجليزية</button>
-          <button type="button" class="lang-option-btn" id="btnLangAr" onclick="selectRemarkLanguage('ar')">العربية</button>
-          <button type="button" class="lang-option-btn" id="btnLangFr" onclick="selectRemarkLanguage('fr')">الفرنسية</button>
-        </div>
-        <div id="scoreRemarksBox">
-          <div class="remarks-row"><span>ملاحظات آلية حسب المعدل:</span></div>
-          <div class="remarks-row">
-            <div id="inlineRemarksChips" style="display:inline-flex; flex-wrap:wrap; justify-content:center; gap:5px;"></div>
-            <button type="button" class="add-chip" onclick="addInlineRemark()">+ إضافة</button>
-          </div>
-        </div>
-        <div class="remarks-row"><span>قائمة الاختيار السريع (اكتب أول حرف في خانة الملاحظة):</span></div>
-        <div class="remarks-row">
-          <div id="phraseChips" style="display:inline-flex; flex-wrap:wrap; justify-content:center; gap:5px;"></div>
-          <button type="button" class="add-chip" onclick="addPhrase()">+ إضافة ملاحظة</button>
-        </div>
-      </section>
-
-      <div class="tools-card" id="gradeTools">
-        <button type="button" class="btn btn-outline" id="btnContinuousMode" onclick="toggleContinuousMode()" disabled>🎯 التقويم فقط: مغلق</button>
-        <div style="display:inline-flex; align-items:center; gap:8px; font-size:12px; font-weight:800;">
-          <span>⏱️ سرعة المؤشر:</span>
-          <input type="range" id="inlineDelayRange" min="200" max="3000" step="100" value="1000" style="width:105px; cursor:pointer;" oninput="onInlineDelayChange(this.value)" />
-          <span id="inlineDelayValue" style="color:var(--accent-dark); font-weight:900;">1.0ث</span>
-        </div>
-      </div>
-
       <div class="stats-card">
         <div class="stats-grid">
           <div class="stat-box">
@@ -1211,6 +1159,14 @@
         </div>
       </div>
 
+      <div id="examModeBar" class="tools-card hidden no-print" style="background:rgba(14,165,233,0.08); flex-direction:column; align-items:stretch; gap:8px;">
+        <div id="examModeText" style="font-size:12.5px; font-weight:800; line-height:1.7;"></div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <button type="button" class="btn btn-success" onclick="generateAllFromExam()">🎲 توليد نقاط التقويم للجميع</button>
+          <button type="button" class="btn btn-outline" onclick="clearGeneratedGrades()">🧹 مسح النقاط المولَّدة</button>
+        </div>
+      </div>
+
       <div class="sheet-card">
         <table id="officialHeaderTable" class="official-header-table"></table>
         <div class="table-scroll-container" id="tableScrollContainer">
@@ -1221,151 +1177,6 @@
         </div>
       </div>
     </main>
-  </div>
-
-  <!-- ==================== 6. نافذة الإدخال بالصوت ==================== -->
-  <div class="modal-backdrop no-print" id="voiceModal" data-voice>
-    <div class="modal-card">
-      <button type="button" onclick="closeVoicePanel()" aria-label="إغلاق"
-        style="position:absolute; top:12px; left:12px; width:34px; height:34px; border-radius:50%; border:none; background:rgba(148,163,184,0.22); color:var(--text-main); font-weight:900; cursor:pointer;">✕</button>
-
-      <!-- الإعداد -->
-      <div id="voiceSetup">
-        <h3 style="margin:0 0 6px; font-size:18px; font-weight:900;">🎤 إدخال النقاط بالصوت</h3>
-        <p style="margin:0 0 12px; font-size:12.5px; color:var(--text-muted); font-weight:700;">
-          تنطق الأداة اسم التلميذ، ثم تقرأ أنت نقاطه بالترتيب حسب أعمدة الملف.
-        </p>
-
-        <div style="margin:0 0 12px; padding:10px 12px; border-radius:12px; background:rgba(245,158,11,0.16); border:1.5px solid #f59e0b; font-size:13px; font-weight:900;">
-          📶 ملاحظة: الإدخال بالصوت يحتاج إلى إنترنت.<br>
-          <span style="font-weight:700;">قل مثلاً «خمسة ونصف» فتُكتب 5.5، و«تسعة ونص» فتُكتب 9.5. بدون إنترنت استعمل الإدخال اليدوي.</span>
-        </div>
-
-        <label style="display:block; font-size:12px; font-weight:800; margin:8px 0 4px;">القسم</label>
-        <select id="voiceSheetSelect" onchange="onVoiceSheetChange()" class="search-input" style="width:100%;"></select>
-
-        <label style="display:block; font-size:12px; font-weight:800; margin:10px 0 4px;">النقاط المطلوبة (حسب أعمدة الملف الأصلي)</label>
-        <div id="voiceFieldsContainer" style="display:grid; grid-template-columns:1fr 1fr; gap:6px; font-size:12px; font-weight:800;"></div>
-
-        <label style="display:block; font-size:12px; font-weight:800; margin:10px 0 4px;">طريقة القراءة</label>
-        <select id="voiceMode" class="search-input" style="width:100%;">
-          <option value="all">كل نقاط التلميذ دفعة واحدة (أسرع)</option>
-          <option value="field">نقطة نقطة: الأداة تذكر اسم كل خانة</option>
-        </select>
-
-        <label style="display:block; font-size:12px; font-weight:800; margin:10px 0 4px;">البدء من التلميذ</label>
-        <select id="voiceStart" class="search-input" style="width:100%;"></select>
-
-        <details style="margin-top:10px; border:1px dashed var(--border-strong); border-radius:12px; padding:8px 10px;">
-          <summary style="cursor:pointer; font-size:12.5px; font-weight:800;">⚙️ إعدادات إضافية</summary>
-          <div style="margin-top:8px; display:flex; flex-direction:column; gap:8px; font-size:12px; font-weight:700;">
-            <div>
-              <label style="display:block; margin-bottom:4px;">لغة قراءة النقاط</label>
-              <select id="voiceLang" class="search-input" style="width:100%;">
-                <option value="ar-DZ">العربية - الجزائر</option>
-                <option value="ar-SA">العربية - الفصحى</option>
-                <option value="fr-FR">الفرنسية</option>
-                <option value="en-US">الإنجليزية</option>
-              </select>
-            </div>
-            <label style="display:flex; justify-content:space-between; align-items:center;">
-              <span>سرعة نطق الأسماء</span>
-              <input type="range" id="voiceRate" min="0.6" max="1.6" step="0.1" value="1" />
-            </label>
-            <label style="display:flex; align-items:center; gap:6px;"><input type="checkbox" id="voiceSkip" checked /> تجاوز التلاميذ الذين لديهم نقاط كاملة</label>
-            <label style="display:flex; align-items:center; gap:6px;"><input type="checkbox" id="voiceSpeakNames" checked /> نطق اسم التلميذ بصوت مسموع</label>
-            <label style="display:flex; align-items:center; gap:6px;"><input type="checkbox" id="voiceReadBack" /> إعادة النقاط بصوت مسموع للتأكيد</label>
-          </div>
-        </details>
-
-        <div id="voiceSupport" style="margin-top:10px; padding:8px 10px; border-radius:10px; background:rgba(2,132,199,0.09); font-size:12px; font-weight:700;"></div>
-
-        <button type="button" onclick="voiceMicTest()" class="btn btn-outline" style="width:100%; margin-top:8px;">🎙️ اختبار الميكروفون (جرّبه أولاً)</button>
-        <div id="voiceTestOut" style="text-align:center; font-size:12px; font-weight:700; color:var(--text-muted); margin-top:4px; min-height:16px;"></div>
-
-        <details style="margin-top:8px; border:1px dashed var(--border-strong); border-radius:12px; padding:8px 10px;">
-          <summary style="cursor:pointer; font-size:12.5px; font-weight:800;">🗣️ الأوامر الصوتية</summary>
-          <ul style="margin:6px 0 0; padding-right:18px; font-size:12px; font-weight:600; line-height:1.8;">
-            <li><b>«التالي»</b> أو <b>«تجاوز»</b>: الانتقال للتلميذ التالي</li>
-            <li><b>«رجوع»</b> أو <b>«السابق»</b>: العودة للتلميذ السابق</li>
-            <li><b>«أعد»</b> أو <b>«كرر»</b>: إعادة نطق الاسم</li>
-            <li><b>«غائب»</b>: تسجيله غائباً والانتقال</li>
-            <li><b>«امسح»</b>: مسح نقاط التلميذ الحالي</li>
-            <li><b>«كلها عشرة»</b>: نفس النقطة لكل الخانات</li>
-            <li><b>«توقف»</b> و <b>«خلاص»</b>: إيقاف مؤقت / إنهاء</li>
-            <li>الكسور: «ونص» (.5)، «وربع» (.25)، «إلا ربع» (-0.25)، «فاصلة»</li>
-          </ul>
-        </details>
-
-        <button type="button" onclick="startVoiceSession()" class="btn btn-primary" style="width:100%; margin-top:14px; padding:13px; font-size:15px;">
-          🎤 ابدأ الإدخال بالصوت
-        </button>
-      </div>
-
-      <!-- الجلسة النشطة -->
-      <div id="voiceSession" class="hidden">
-        <div class="progress-track" style="margin-top:22px;"><div id="voiceProgressBar" class="progress-fill"></div></div>
-        <div id="voiceProgressText" style="text-align:center; font-size:12px; font-weight:800; color:var(--text-muted); margin:6px 0 10px;"></div>
-
-        <div style="text-align:center; padding:14px 10px; border-radius:16px; background:linear-gradient(135deg, rgba(14,165,233,0.13), rgba(16,185,129,0.13));">
-          <div id="voiceStudentNum" style="font-size:13px; font-weight:900; color:var(--accent-dark);"></div>
-          <div id="voiceStudentName" style="font-size:26px; font-weight:900; margin:4px 0;"></div>
-          <div id="voiceStudentMeta" style="font-size:12px; font-weight:700; color:var(--text-muted);"></div>
-        </div>
-
-        <div id="voiceGrades" class="voice-grades-grid"></div>
-
-        <div style="text-align:center; margin:8px 0;">
-          <div id="voiceOrb" class="voice-orb"><span>🎤</span></div>
-          <div id="voiceOrbLabel" style="font-size:12.5px; font-weight:800; margin-top:6px;"></div>
-        </div>
-
-        <div id="voiceHeard" style="text-align:center; font-size:14px; font-weight:800; color:var(--success); min-height:22px;"></div>
-        <div id="voiceDiag" style="text-align:center; font-size:12px; font-weight:700; color:var(--text-muted); min-height:18px; margin-bottom:8px;"></div>
-
-        <button type="button" onclick="voicePushToTalk()" class="btn btn-success" style="width:100%; padding:13px; font-size:15px; margin-bottom:10px;">
-          🎤 اضغط وتكلم
-        </button>
-
-        <div id="voiceKeypad" class="voice-keypad">
-          <div id="voiceKeyBuf" style="grid-column:1/-1; text-align:center; font-size:24px; font-weight:900; padding:4px; background:var(--surface-elevated); border-radius:10px;">—</div>
-          <button type="button" class="btn btn-outline" onclick="voiceKey('7')">7</button>
-          <button type="button" class="btn btn-outline" onclick="voiceKey('8')">8</button>
-          <button type="button" class="btn btn-outline" onclick="voiceKey('9')">9</button>
-          <button type="button" class="btn btn-outline" onclick="voiceKey('4')">4</button>
-          <button type="button" class="btn btn-outline" onclick="voiceKey('5')">5</button>
-          <button type="button" class="btn btn-outline" onclick="voiceKey('6')">6</button>
-          <button type="button" class="btn btn-outline" onclick="voiceKey('1')">1</button>
-          <button type="button" class="btn btn-outline" onclick="voiceKey('2')">2</button>
-          <button type="button" class="btn btn-outline" onclick="voiceKey('3')">3</button>
-          <button type="button" class="btn btn-outline" onclick="voiceKey('0')">0</button>
-          <button type="button" class="btn btn-outline" onclick="voiceKey('half')">½</button>
-          <button type="button" class="btn btn-outline" onclick="voiceKey('del')">⌫</button>
-          <button type="button" class="btn btn-success" style="grid-column:1/-1;" onclick="voiceKey('ok')">✔ إدخال</button>
-        </div>
-
-        <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:6px;">
-          <button type="button" class="btn btn-outline" style="padding:8px 2px; font-size:11.5px;" onclick="voiceCommand('back')">⏮ السابق</button>
-          <button type="button" class="btn btn-outline" style="padding:8px 2px; font-size:11.5px;" onclick="voiceCommand('repeat')">🔁 أعد</button>
-          <button type="button" class="btn btn-outline" style="padding:8px 2px; font-size:11.5px;" id="voicePauseBtn" onclick="voicePause(!VS.paused)">⏸ إيقاف</button>
-          <button type="button" class="btn btn-outline" style="padding:8px 2px; font-size:11.5px;" onclick="voiceCommand('next')">⏭ تجاوز</button>
-          <button type="button" class="btn btn-outline" style="padding:8px 2px; font-size:11.5px;" onclick="voiceCommand('absent')">🚫 غائب</button>
-          <button type="button" class="btn btn-outline" style="padding:8px 2px; font-size:11.5px;" onclick="voiceToggleKeypad()">⌨️ أرقام</button>
-          <button type="button" class="btn btn-primary" style="grid-column:span 2; padding:8px 2px; font-size:12px;" onclick="voiceFinish()">✅ إنهاء</button>
-        </div>
-      </div>
-
-      <!-- نهاية الجلسة -->
-      <div id="voiceEnd" class="hidden" style="text-align:center; padding:16px 0;">
-        <div style="font-size:48px; margin-bottom:8px;">🎉</div>
-        <h3 style="margin:0 0 8px; font-size:18px; font-weight:900;">اكتملت الجلسة الصوتية</h3>
-        <p id="voiceEndText" style="font-size:13.5px; font-weight:700; color:var(--text-muted); margin-bottom:16px;"></p>
-        <div style="display:flex; flex-direction:column; gap:8px;">
-          <button type="button" class="btn btn-primary" onclick="closeVoicePanel()">📋 عرض الجدول</button>
-          <button type="button" class="btn btn-outline" onclick="openVoicePanel()">🎤 قسم آخر</button>
-        </div>
-      </div>
-    </div>
   </div>
 
   <!-- ==================== 7. نوافذ التصدير، النقص، الاستئناف والحذف ==================== -->
@@ -1385,7 +1196,7 @@
   <div class="modal-backdrop no-print" id="missingCellsModal">
     <div class="modal-card">
       <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border); padding-bottom:10px; margin-bottom:12px;">
-        <h3 style="margin:0; font-size:15.5px; font-weight:900; color:var(--danger);">⚠️ تنبيه: توجد خانات فارغة!</h3>
+        <h3 style="margin:0; font-size:15.5px; font-weight:900; color:var(--danger);">⚠️ تنبيه: توجد خانات نقاط فارغة!</h3>
         <button type="button" class="btn btn-outline" style="padding:4px 10px; min-height:auto;" onclick="closeMissingModal()">✕</button>
       </div>
       <p style="font-size:12.5px; font-weight:700; margin:0 0 10px;">تم اكتشاف خانات غير محجوزة في الأقسام التالية:</p>
@@ -1429,9 +1240,8 @@
     // 1. الحالة العامة والتخزين الآمن (Safe localStorage + IndexedDB)
     // =========================================================================
     const SETTINGS_KEY = "mohtayeb_grades_settings_v5";
-    const SESSION_KEY = "rakmana_session_v1";
-    const VOICE_SET_KEY = "mohtayeb_voice_settings_v5";
-    const IDB_NAME = "Rakmana_DB_v1";
+    const SESSION_KEY = "mohtayeb_grades_session_v5";
+    const IDB_NAME = "MohTayeb_Raqmana_DB_v2";
     const IDB_STORE = "orig_excel";
 
     const LANG_NAMES = { en: "الإنجليزية", ar: "العربية", fr: "الفرنسية" };
@@ -1440,11 +1250,6 @@
       theme: "light",
       delayMs: 1000,
       remarkLang: "en",
-      phrasesByLang: {
-        en: ["excellent", "very good", "good", "fairly good", "average", "satisfactory", "needs improvement", "keep it up", "active pupil", "participates well"],
-        ar: ["ممتاز", "جيد جداً", "جيد", "حسن", "متوسط", "مقبول", "مكتسب", "في طريق الاكتساب", "غير مكتسب", "نتائج مرضية", "واصل", "يحتاج إلى تحسين", "يحتاج إلى دعم"],
-        fr: ["Excellent", "Très bien", "Bien", "Assez bien", "Moyen", "Passable", "Satisfaisant", "Peut mieux faire", "Doit fournir des efforts", "Bon travail"]
-      },
       remarksByLang: {
         en: [
           { min: 9.0, text: "excellent" },
@@ -1481,11 +1286,6 @@
         appSettings.theme = savedSet.theme || "light";
         appSettings.delayMs = savedSet.delayMs || 1000;
         appSettings.remarkLang = savedSet.remarkLang || "en";
-        if (savedSet.phrasesByLang) {
-          ["en", "ar", "fr"].forEach(l => {
-            if (Array.isArray(savedSet.phrasesByLang[l])) appSettings.phrasesByLang[l] = savedSet.phrasesByLang[l];
-          });
-        }
         if (savedSet.remarksByLang) {
           ["en", "ar", "fr"].forEach(l => {
             if (Array.isArray(savedSet.remarksByLang[l]) && savedSet.remarksByLang[l].length) {
@@ -1528,25 +1328,6 @@
 
     function isValFilled(v) {
       return v !== "" && v !== null && v !== undefined && !isNaN(v);
-    }
-
-    function isRemarkOnly(sheetObj) {
-      return !!(sheetObj && sheetObj.remarkCol && !(sheetObj.gradeCols || []).length);
-    }
-    // الخانات المطلوبة لكل تلميذ: خانات النقاط، أو الملاحظة في أقسام الملاحظات فقط
-    function studentSlots(sheetObj, st) {
-      if (isRemarkOnly(sheetObj)) return [{ key: null, ok: !!String(st.remark || "").trim() }];
-      return getActiveGradeCols(sheetObj).map(c => ({ key: c.key, ok: isValFilled(getStudentGradeVal(st, c.key)) }));
-    }
-    function slotInput(rowIdx, key) {
-      return document.querySelector(key
-        ? `.grade-input[data-row="${rowIdx}"][data-field="${key}"]`
-        : `.remark-input[data-row="${rowIdx}"]`);
-    }
-    function focusInput(inp) {
-      if (!inp) return;
-      inp.focus();
-      inp.scrollIntoView({ behavior: "smooth", block: "center", inline: "nearest" });
     }
 
     function computeStudentNormalizedAvg(st, cols) {
@@ -1672,10 +1453,12 @@
 
       sheetNamesList.forEach(sName => {
         const sObj = parsedSheets[sName];
+        const cols = getActiveGradeCols(sObj);
         const students = (sObj && sObj.students) || [];
         students.forEach(st => {
-          studentSlots(sObj, st).forEach(({ ok }) => {
+          cols.forEach(c => {
             totalAll++;
+            const ok = isValFilled(getStudentGradeVal(st, c.key));
             if (ok) filledAll++;
             if (sName === currentSheetName) {
               totalCur++;
@@ -1921,7 +1704,7 @@
                  t.includes("المعدل الفصلي") || t.includes("معدل المادة");
         };
 
-        const isRemarkLike = (t) => t.includes("الملاحظات") || t.includes("ملاحظات") || t.includes("ملاحظة") || t.includes("التقدير") || t.includes("التقديرات") || /remark|appreciation|observation/i.test(t);
+        const isRemarkLike = (t) => t.includes("الملاحظات") || t.includes("ملاحظات") || t.includes("ملاحظة") || t.includes("التقدير") || t.includes("التقديرات") || /remark|appreciation|observation/i.test(t) || /^obs$/i.test(t);
         // عمود الملاحظات: الذي يحمل كلمة «ملاحظ» وإلا آخر عمود شبيه به؛ البقية تُعامل كخانات عادية
         const remarkCands = [];
         for (let c = 1; c <= maxCol; c++) {
@@ -1939,18 +1722,18 @@
           if (c === chosenRemark) {
             remarkCol = c;
             remarkLabel = txt;
-          } else if (idCol === null && (txt.includes("رقم التعريف") || txt.includes("الرقم الوطني") || /^id$/i.test(txt))) {
+          } else if (idCol === null && (txt.includes("رقم التعريف") || txt.includes("الرقم الوطني") || /^(id|matricule)$/i.test(txt))) {
             idCol = c;
           } else if (fullNameCol === null && txt.includes("اللقب") && txt.includes("الاسم")) {
             fullNameCol = c;
-          } else if (lastCol === null && txt.includes("اللقب") && !txt.includes("الاسم")) {
+          } else if (lastCol === null && (/^nom$/i.test(txt) || (txt.includes("اللقب") && !txt.includes("الاسم")))) {
             lastCol = c;
-          } else if (firstCol === null && txt.includes("الاسم") && !txt.includes("اللقب")) {
+          } else if (firstCol === null && (/^prenom$/i.test(txt) || (txt.includes("الاسم") && !txt.includes("اللقب")))) {
             firstCol = c;
-          } else if (dobCol === null && (txt.includes("تاريخ الميلاد") || txt.includes("تاريخ الازدياد") || txt.includes("الميلاد"))) {
+          } else if (dobCol === null && (/^date_?n/i.test(txt) || txt.includes("تاريخ الميلاد") || txt.includes("تاريخ الازدياد") || txt.includes("الميلاد"))) {
             dobCol = c;
           } else if (!isIgnoredInfoCol(txt) && !(formulaColsSet && formulaColsSet.has(c))) {
-            const isExam = /اختبار|الاختبار|امتحان|الامتحان|exam/i.test(txt);
+            const isExam = /[اإأآ]ختبار|[اإأآ]متحان|exam/i.test(txt);
             const maxGrade = /\/\s*20|على\s*20|\(20\)/.test(txt) ? 20 : 10;
             gradeCols.push({ key: "g_" + c, col: c, label: txt, isExam, maxGrade });
           }
@@ -2031,13 +1814,27 @@
           const joined = parts.join(" ").trim();
           if (!joined) continue;
 
-          if (headerRowIdx === -1 && (joined.includes("رقم التعريف") || (joined.includes("اللقب") && joined.includes("الاسم")) ||
+          if (headerRowIdx === -1 && (/matricule/i.test(joined) && /\bnom\b/i.test(joined) || joined.includes("رقم التعريف") || (joined.includes("اللقب") && joined.includes("الاسم")) ||
               (parts.length >= 3 && /اسم التلميذ|التلميذ|الاسم|اللقب|اسم و لقب|الإسم/.test(joined)))) {
             headerRowIdx = r;
             break;
           }
           if (!headerLines.includes(joined)) headerLines.push(joined);
         }
+
+        // سطر تقني لاتيني (matricule nom prenom ...) يليه صف العناوين العربية: نعتمد العربي للأسماء ونتجاهل الأكواد
+        let techRowIdx = -1;
+        if (headerRowIdx !== -1) {
+          const joinRow = (r) => Object.values(grid[r] || {}).join(" ");
+          if (/matricule/i.test(joinRow(headerRowIdx))) {
+            for (let r = headerRowIdx + 1; r <= Math.min(maxRow, headerRowIdx + 3); r++) {
+              const j = joinRow(r);
+              if (/رقم التعريف|اللقب|الاسم/.test(j)) { techRowIdx = headerRowIdx; headerRowIdx = r; break; }
+            }
+          }
+        }
+        // لا نعرض أسطر الأكواد التقنية في ترويسة الوثيقة
+        headerLines = headerLines.filter(l => !/matricule/i.test(l) && !/^[\d\s]+$/.test(l));
 
         if (headerRowIdx === -1) {
           return { headerLines, students: [], idCol: null, lastCol: null, firstCol: null, fullNameCol: null, dobCol: null, remarkCol: null, remarkLabel: "الملاحظات", gradeCols: [] };
@@ -2047,11 +1844,12 @@
         const keyCols = [];
         for (let c = 1; c <= maxCol; c++) {
           const t = textAt(headerRowIdx, c);
-          if (t && (t.includes("رقم التعريف") || t.includes("اللقب") || t.includes("الاسم") || t.includes("التلميذ") || /^id$/i.test(t))) keyCols.push(c);
+          if (t && (t.includes("رقم التعريف") || t.includes("اللقب") || t.includes("الاسم") || t.includes("التلميذ") || /^(id|matricule|nom|prenom)$/i.test(t))) keyCols.push(c);
         }
         let firstDataRow = maxRow + 1;
         for (let r = headerRowIdx + 1; r <= maxRow; r++) {
-          if (keyCols.some(c => grid[r] && grid[r][c])) { firstDataRow = r; break; }
+          const isHdrLike = keyCols.every(c => !(grid[r] && grid[r][c]) || /اللقب|الاسم|رقم التعريف|التلميذ|matricule|^nom$|prenom/i.test(grid[r][c]));
+          if (keyCols.some(c => grid[r] && grid[r][c]) && !isHdrLike) { firstDataRow = r; break; }
         }
         const subRows = [];
         for (let r = headerRowIdx + 1; r < firstDataRow; r++) {
@@ -2118,32 +1916,32 @@
           candidateCols.push({ col: c, letter: colToLetter(c), label, num, txt, empty, samples, isFormula, looksGrade });
         }
         const beforeRemark = (c) => !schema.remarkCol || c < schema.remarkCol || true;
-        if (!schema.gradeCols.length && !schema.remarkCol) {
+        if (!schema.gradeCols.length) {
           // لم تُعرف أي خانة بالعنوان: نفتح كل عمود يبدو خانة نقطة (غير معادلة، غير نصي) كما هو في الملف
           const lastIdent = Math.min(...[...identityCols].filter(c => c !== schema.remarkCol), 99);
-          candidateCols.filter(cc => cc.looksGrade && (cc.label || cc.num > 0 || cc.empty > 0)).forEach(cc => {
+          candidateCols.filter(cc => cc.looksGrade && (cc.label || cc.num > 0)).forEach(cc => {
             const label = cc.label || ("عمود " + cc.letter);
             schema.gradeCols.push({
               key: "g_" + cc.col, col: cc.col, label,
-              isExam: /اختبار|الاختبار|امتحان|الامتحان|exam/i.test(label),
+              isExam: /[اإأآ]ختبار|[اإأآ]متحان|exam/i.test(label),
               maxGrade: /\/\s*20|على\s*20|\(20\)/.test(label) ? 20 : 10
             });
           });
         }
-        if (!schema.gradeCols.length && !schema.remarkCol) {
+        if (!schema.gradeCols.length) {
           // مرحلة أخيرة: لا يوجد شيء يبدو كخانة نقطة، نفتح كل عمود غير هوية/ملاحظات كما هو في الملف
           candidateCols.filter(cc => cc.label || cc.num > 0 || cc.txt > 0).forEach(cc => {
             const label = cc.label || ("عمود " + cc.letter);
             schema.gradeCols.push({
               key: "g_" + cc.col, col: cc.col, label,
-              isExam: /اختبار|الاختبار|امتحان|الامتحان|exam/i.test(label),
+              isExam: /[اإأآ]ختبار|[اإأآ]متحان|exam/i.test(label),
               maxGrade: /\/\s*20|على\s*20|\(20\)/.test(label) ? 20 : 10
             });
           });
         }
         schema.candidateCols = candidateCols;
 
-        for (let r = headerRowIdx + 1; r <= maxRow; r++) {
+        for (let r = firstDataRow; r <= maxRow; r++) {
           const rowMap = grid[r] || {};
           const idVal = schema.idCol ? (rowMap[schema.idCol] || "") : "";
           const lastName = schema.lastCol ? (rowMap[schema.lastCol] || "") : (schema.fullNameCol ? (rowMap[schema.fullNameCol] || "") : "");
@@ -2556,33 +2354,40 @@
       document.getElementById("step1Num").textContent = hasFile ? "✓" : "1";
       document.getElementById("step1Status").textContent = hasFile
         ? `تم: ${originalFileName} — ${sheetNamesList.length} قسم`
-        : "ملف Excel (.xlsx أو .csv)";
-      document.getElementById("step1Btn").textContent = hasFile ? "🔄 تغيير الملف" : "📂 استيراد ملف Excel";
+        : "استورد ملف Excel الخاص بك (.xlsx أو .csv)";
+      document.getElementById("step1Btn").textContent = hasFile ? "🔄 تغيير ملف Excel" : "📂 استيراد ملف Excel";
       document.getElementById("step2Status").textContent = !hasFile
-        ? "تُفتح بعد الخطوة 1"
-        : (currentMethod === "voice" ? "الطريقة الحالية: إدخال بالصوت" : "الطريقة الحالية: إدخال يدوي — يمكنك التبديل في أي وقت");
+        ? "استورد ملف Excel أولاً لفتح هذه الخطوة"
+        : (currentMethod === "exam" ? "الطريقة الحالية: نقطة الاختبار فقط — تُولَّد نقاط التقويم ويمكنك تعديل أي نقطة" : "الطريقة الحالية: إدخال يدوي — يمكنك التبديل في أي وقت");
       document.getElementById("mManual").classList.toggle("active", hasFile && currentMethod === "manual");
-      document.getElementById("mVoice").classList.toggle("active", hasFile && currentMethod === "voice");
+      document.getElementById("mExam").classList.toggle("active", hasFile && currentMethod === "exam");
+      updateExamBar();
     }
 
     function chooseInputMethod(method) {
-      if (method === "voice" && sheetNamesList.length && !sheetNamesList.some(n => (parsedSheets[n].gradeCols || []).length)) {
-        showToast("الإدخال بالصوت خاص بالنقاط — أقسام الملاحظات تُملأ يدوياً");
-        return;
-      }
       if (!sheetNamesList.length) { showToast("يرجى استيراد ملف Excel أولاً (الخطوة 1)"); return; }
       currentMethod = method;
       updateStepsUI();
-      if (method === "voice") {
-        openVoicePanel();
+      if (method === "exam") {
+        const sObj = parsedSheets[currentSheetName];
+        if (!examColOf(sObj) || !contColsOf(sObj).length) {
+          showToast("هذا القسم لا يحتوي على خانة اختبار مع خانات تقويم؛ ستعمل الطريقة في الأقسام التي تحتويها");
+        }
+        document.getElementById("documentWrapper").scrollIntoView({ behavior: "smooth", block: "start" });
+        setTimeout(() => {
+          const ex = examColOf(parsedSheets[currentSheetName]);
+          if (!ex) return;
+          const sts = parsedSheets[currentSheetName].students || [];
+          let idx = sts.findIndex(st => !isValFilled(getStudentGradeVal(st, ex.key)));
+          if (idx < 0) idx = 0;
+          const inp = document.querySelector(`.grade-input[data-row="${idx}"][data-field="${ex.key}"]`);
+          if (inp) { inp.focus(); inp.scrollIntoView({ behavior: "smooth", block: "center", inline: "center" }); }
+        }, 250);
       } else {
         document.getElementById("documentWrapper").scrollIntoView({ behavior: "smooth", block: "start" });
         setTimeout(() => {
           const cols = getActiveGradeCols(parsedSheets[currentSheetName]);
-          if (isRemarkOnly(parsedSheets[currentSheetName])) {
-            const r = slotInput(lastStudentIdx || 0, null);
-            if (r) r.focus();
-          } else if (cols.length) {
+          if (cols.length) {
             const first = document.querySelector(`.grade-input[data-row="${lastStudentIdx || 0}"][data-field="${cols[0].key}"]`);
             if (first) first.focus();
           }
@@ -2619,7 +2424,7 @@
         activateLoadedWorkbook(0, 0);
         autoSaveSession();
         const firstColsCount = (parsedSheets[sheetNamesList[0]].gradeCols || []).length;
-        showToast(`تم الاستيراد (${sheetNamesList.length} قسم • ${firstColsCount ? firstColsCount + " خانة نقاط" : "ملاحظات فقط"}) ✓`);
+        showToast(`تم الاستيراد والتكيف تلقائياً (${sheetNamesList.length} قسم • ${firstColsCount} خانة نقاط) ✓`);
       } catch (err) {
         console.error(err);
         showToast("⚠️ تعذر قراءة الملف. تأكد أنه بصيغة .xlsx أو .csv");
@@ -2631,7 +2436,6 @@
       currentMethod = "manual";
       document.getElementById("welcomeScreen").classList.add("hidden");
       document.getElementById("documentWrapper").classList.remove("hidden");
-      document.getElementById("actionsPanel").classList.remove("hidden");
       document.getElementById("btnDeleteFile").disabled = false;
       document.getElementById("btnContinuousMode").disabled = false;
       document.getElementById("btnExportExcel").disabled = false;
@@ -2686,7 +2490,8 @@
         hdr.innerHTML = "";
       }
       renderTable(sheetObj);
-      if (!sheetObj.remarkCol && !(sheetObj.gradeCols || []).length && (sheetObj.candidateCols || []).length && !sheetObj._askedCols) {
+      updateExamBar();
+      if (!(sheetObj.gradeCols || []).length && (sheetObj.candidateCols || []).length && !sheetObj._askedCols) {
         sheetObj._askedCols = true;
         setTimeout(openColumnsModal, 300);
       }
@@ -2701,11 +2506,6 @@
       const isAr = appSettings.remarkLang === "ar";
       const gCols = sheetObj.gradeCols || [];
       const students = sheetObj.students || [];
-      const remOnly = isRemarkOnly(sheetObj);
-      closeSuggest();
-      document.getElementById("documentWrapper").classList.toggle("remarks-only", remOnly);
-      document.getElementById("scoreRemarksBox").classList.toggle("hidden", remOnly);
-      document.getElementById("gradeTools").classList.toggle("hidden", remOnly);
 
       let thHtml = `<th class="student-name-cell">اللقب والاسم</th>`;
       gCols.forEach(gc => {
@@ -2720,7 +2520,6 @@
       students.forEach((st, idx) => {
         const tr = document.createElement("tr");
         tr.id = `student-row-${idx}`;
-        if (remOnly && String(st.remark || "").trim()) tr.className = "completed-row";
         const fullName = [st.lastName, st.firstName].filter(Boolean).join(" ").trim() || `تلميذ ${idx + 1}`;
         const escName = escapeHtml(fullName);
 
@@ -2732,7 +2531,7 @@
               <div class="cell-wrapper">
                 <span class="floating-student-side-tag">👤 ${escName}</span>
                 <span class="floating-col-badge">${escapeHtml(gc.label)}</span>
-                <input type="text" inputmode="decimal" class="grade-input ${val !== "" ? "filled" : ""}" data-row="${idx}" data-field="${gc.key}" data-max="${gc.maxGrade || 10}" value="${val}" />
+                <input type="text" inputmode="decimal" class="grade-input ${val !== "" ? "filled" : ""}${st.auto && st.auto[gc.key] ? " auto-gen" : ""}" data-row="${idx}" data-field="${gc.key}" data-max="${gc.maxGrade || 10}" value="${val}" />
               </div>
             </td>`;
         });
@@ -2740,7 +2539,7 @@
         if (sheetObj.remarkCol) {
           tds += `
             <td class="remark-cell">
-              <input type="text" class="remark-input" style="direction:${isAr ? "rtl" : "ltr"}; text-align:${isAr ? "right" : "left"};" data-row="${idx}" value="${escapeHtml(st.remark)}" autocomplete="off" placeholder="${remOnly ? "اكتب أول حرف..." : "..."}" />
+              <input type="text" class="remark-input" style="direction:${isAr ? "rtl" : "ltr"}; text-align:${isAr ? "right" : "left"};" data-row="${idx}" value="${escapeHtml(st.remark)}" placeholder="..." />
             </td>`;
         }
         if (sheetObj.dobCol) {
@@ -2764,10 +2563,10 @@
       clearTimeout(autoAdvanceTimer);
       resetTimerBar();
       lastStudentIdx = rowIdx;
-      const sheetObj = parsedSheets[currentSheetName];
-      const cols = getActiveGradeCols(sheetObj);
-      if (cols.length) focusInput(slotInput(rowIdx, cols[0].key));
-      else if (isRemarkOnly(sheetObj)) focusInput(slotInput(rowIdx, null));
+      const cols = getActiveGradeCols(parsedSheets[currentSheetName]);
+      if (!cols.length) return;
+      const inp = document.querySelector(`.grade-input[data-row="${rowIdx}"][data-field="${cols[0].key}"]`);
+      if (inp) { inp.focus(); inp.scrollIntoView({ behavior: "smooth", block: "center", inline: "center" }); }
     }
 
     function attachInputListeners() {
@@ -2811,6 +2610,12 @@
 
           st.grades[field] = raw === "" ? "" : parseFloat(raw);
           this.classList.toggle("filled", raw !== "");
+          if (st.auto && st.auto[field]) { delete st.auto[field]; this.classList.remove("auto-gen"); }
+          if (currentMethod === "exam") {
+            const shObj = parsedSheets[currentSheetName];
+            const ex = examColOf(shObj);
+            if (ex && ex.key === field) fillContinuousFromExam(shObj, st, rowIdx);
+          }
           evaluateStudentRemark(rowIdx);
           updateClassStats();
           updateGlobalProgressBar();
@@ -2827,186 +2632,26 @@
       });
 
       document.querySelectorAll(".remark-input").forEach(rInput => {
-        rInput.addEventListener("focus", function () {
+        rInput.addEventListener("change", function () {
           const rowIdx = parseInt(this.dataset.row, 10);
           lastStudentIdx = rowIdx;
-          document.querySelectorAll("#gradesBody tr").forEach(r => r.classList.remove("active-student-row"));
-          const rowEl = document.getElementById(`student-row-${rowIdx}`);
-          if (rowEl) rowEl.classList.add("active-student-row");
-          clearTimeout(autoAdvanceTimer);
-          resetTimerBar();
-          this.select();
+          parsedSheets[currentSheetName].students[rowIdx].remark = this.value.trim();
+          autoSaveSession(true);
         });
-        rInput.addEventListener("input", function () { showSuggest(this); });
-        rInput.addEventListener("keydown", onSuggestKey);
-        rInput.addEventListener("blur", () => closeSuggest());
-        rInput.addEventListener("change", function () { commitRemark(this); });
       });
-    }
-
-    // =========================================================================
-    // اقتراح الملاحظات بالحرف الأول
-    // =========================================================================
-    let suggestBox = null, suggestFor = null, suggestSel = 0;
-
-    function commitRemark(inp) {
-      const rowIdx = parseInt(inp.dataset.row, 10);
-      const sheetObj = parsedSheets[currentSheetName];
-      const st = sheetObj && sheetObj.students[rowIdx];
-      if (!st) return;
-      const val = inp.value.trim();
-      lastStudentIdx = rowIdx;
-      if (val === String(st.remark || "")) return;
-      undoStack.push({ sheet: currentSheetName, rowIdx, field: null, oldRemark: st.remark });
-      updateUndoButton();
-      st.remark = val;
-      if (isRemarkOnly(sheetObj)) {
-        inp.closest("tr").classList.toggle("completed-row", !!val);
-        updateClassStats();
-        updateGlobalProgressBar();
-      }
-      autoSaveSession(true);
-    }
-
-    function normPhrase(t) {
-      return String(t || "").trim().toLowerCase()
-        .normalize("NFD").replace(/[\u0300-\u036f\u064B-\u065F\u0640]/g, "")
-        .replace(/ٱ/g, "ا");
-    }
-
-    function getSuggestions(prefix) {
-      const lang = appSettings.remarkLang;
-      const langs = [lang, ...["ar", "en", "fr"].filter(l => l !== lang)];
-      const all = [];
-      langs.forEach(l => {
-        all.push(...(appSettings.phrasesByLang[l] || []));
-        all.push(...(appSettings.remarksByLang[l] || []).map(r => r.text));
-      });
-      const sheetObj = parsedSheets[currentSheetName];
-      // ملاحظات سبق استعمالها في هذا القسم (أكثر من حرفين)
-      ((sheetObj && sheetObj.students) || []).forEach(st => { if (String(st.remark || "").length > 2) all.push(st.remark); });
-      const p = normPhrase(prefix);
-      const seen = new Set();
-      return all.filter(t => {
-        const n = normPhrase(t);
-        if (!n || !n.startsWith(p) || seen.has(n)) return false;
-        seen.add(n);
-        return true;
-      });
-    }
-
-    function closeSuggest() {
-      if (suggestBox) suggestBox.remove();
-      suggestBox = null;
-      suggestFor = null;
-    }
-
-    function showSuggest(inp) {
-      closeSuggest();
-      const q = inp.value.trim();
-      if (!q) return;
-      const items = getSuggestions(q);
-      if (!items.length) return;
-      const box = document.createElement("div");
-      box.className = "remark-suggest no-print";
-      box.dir = "auto";
-      items.forEach(text => {
-        const b = document.createElement("button");
-        b.type = "button";
-        b.dir = "auto";
-        b.textContent = text;
-        b.addEventListener("click", () => pickSuggestion(inp, text));
-        box.appendChild(b);
-      });
-      // يمنع فقدان التركيز قبل تسجيل الاختيار
-      box.addEventListener("mousedown", e => e.preventDefault());
-      document.body.appendChild(box);
-      suggestBox = box;
-      suggestFor = inp;
-      suggestSel = 0;
-      box.firstChild.classList.add("sel");
-      placeSuggest();
-    }
-
-    function placeSuggest() {
-      if (!suggestBox || !suggestFor) return;
-      const r = suggestFor.getBoundingClientRect();
-      const vh = window.visualViewport ? window.visualViewport.height : window.innerHeight;
-      const w = Math.min(Math.max(r.width, 230), window.innerWidth - 16);
-      const below = vh - r.bottom - 8, above = r.top - 8;
-      const down = below >= 180 || below >= above;
-      const h = Math.max(90, Math.min(260, down ? below : above));
-      suggestBox.style.width = w + "px";
-      suggestBox.style.maxHeight = h + "px";
-      suggestBox.style.left = Math.max(8, Math.min(r.left, window.innerWidth - w - 8)) + "px";
-      suggestBox.style.top = (down ? r.bottom + 4 : r.top - Math.min(h, suggestBox.offsetHeight) - 4) + "px";
-    }
-    window.addEventListener("scroll", placeSuggest, true);
-    window.addEventListener("resize", placeSuggest);
-    if (window.visualViewport) window.visualViewport.addEventListener("resize", placeSuggest);
-
-    function onSuggestKey(e) {
-      if (!suggestBox || suggestFor !== e.target) {
-        if (e.key === "Enter") { e.preventDefault(); commitRemark(e.target); focusNextRemark(e.target); }
-        return;
-      }
-      const btns = suggestBox.children;
-      if (e.key === "ArrowDown" || e.key === "ArrowUp") {
-        e.preventDefault();
-        btns[suggestSel].classList.remove("sel");
-        suggestSel = (suggestSel + (e.key === "ArrowDown" ? 1 : btns.length - 1)) % btns.length;
-        btns[suggestSel].classList.add("sel");
-        btns[suggestSel].scrollIntoView({ block: "nearest" });
-      } else if (e.key === "Enter") {
-        e.preventDefault();
-        pickSuggestion(e.target, btns[suggestSel].textContent);
-      } else if (e.key === "Escape") closeSuggest();
-    }
-
-    function pickSuggestion(inp, text) {
-      inp.value = text;
-      closeSuggest();
-      commitRemark(inp);
-      focusNextRemark(inp);
-    }
-
-    function focusNextRemark(inp) {
-      const all = [...document.querySelectorAll(".remark-input")].filter(x => x === inp || x.closest("tr").style.display !== "none");
-      const next = all[all.indexOf(inp) + 1];
-      if (next) focusInput(next);
-      else { inp.blur(); showToast("🎉 وصلت إلى آخر تلميذ في القائمة"); }
-    }
-
-    // قائمة الاختيار السريع القابلة للتعديل
-    function renderPhraseChips() {
-      const list = appSettings.phrasesByLang[appSettings.remarkLang] || [];
-      document.getElementById("phraseChips").innerHTML = list.map((t, i) =>
-        `<span class="phrase-chip"><span dir="auto" onclick="editPhrase(${i})" style="cursor:pointer;">${escapeHtml(t)}</span><button type="button" onclick="deletePhrase(${i})" aria-label="حذف">✕</button></span>`).join("");
-    }
-    function savePhrases() {
-      safeSetStorage(SETTINGS_KEY, JSON.stringify(appSettings));
-      renderPhraseChips();
-    }
-    function addPhrase() {
-      const t = (window.prompt("اكتب الملاحظة الجديدة:") || "").trim();
-      if (!t) return;
-      appSettings.phrasesByLang[appSettings.remarkLang].push(t);
-      savePhrases();
-    }
-    function editPhrase(i) {
-      const list = appSettings.phrasesByLang[appSettings.remarkLang];
-      const t = (window.prompt("تعديل الملاحظة:", list[i]) || "").trim();
-      if (!t) return;
-      list[i] = t;
-      savePhrases();
-    }
-    function deletePhrase(i) {
-      appSettings.phrasesByLang[appSettings.remarkLang].splice(i, 1);
-      savePhrases();
     }
 
     function advanceCursorSmartly(rowIdx, currentField) {
       const sheetObj = parsedSheets[currentSheetName];
+      if (currentMethod === "exam") {
+        const ex = examColOf(sheetObj);
+        if (ex) {
+          if (currentField !== ex.key) return;
+          const ni = document.querySelector(`.grade-input[data-row="${rowIdx + 1}"][data-field="${ex.key}"]`);
+          if (ni) { ni.focus(); ni.scrollIntoView({ behavior: "smooth", block: "center", inline: "center" }); }
+          return;
+        }
+      }
       const order = getActiveGradeCols(sheetObj).map(c => c.key);
       if (!order.length) return;
       const pos = order.indexOf(currentField);
@@ -3030,14 +2675,15 @@
       if (!sheetObj) return;
       const students = sheetObj.students || [];
       const cols = getActiveGradeCols(sheetObj);
-      const totalCells = students.reduce((n, st) => n + studentSlots(sheetObj, st).length, 0);
+      const totalCells = students.length * cols.length;
       let filled = 0, missing = 0, avgSum = 0, avgCnt = 0;
 
       students.forEach(st => {
         let allFilled = cols.length > 0;
         let stSum = 0;
-        studentSlots(sheetObj, st).forEach(({ key, ok }) => {
-          if (ok) { filled++; if (key) stSum += Number(getStudentGradeVal(st, key)); }
+        cols.forEach(c => {
+          const v = getStudentGradeVal(st, c.key);
+          if (isValFilled(v)) { filled++; stSum += Number(v); }
           else { missing++; allFilled = false; }
         });
         if (allFilled) {
@@ -3067,13 +2713,14 @@
       const sheetObj = parsedSheets[currentSheetName];
       if (!sheetObj) return;
       const students = sheetObj.students || [];
+      const cols = getActiveGradeCols(sheetObj);
 
       students.forEach((st, idx) => {
         const rowEl = document.getElementById(`student-row-${idx}`);
         if (!rowEl) return;
         const nameStr = `${st.lastName} ${st.firstName} ${st.id}`.toLowerCase();
         const matchesSearch = !q || nameStr.includes(q);
-        const hasMissing = studentSlots(sheetObj, st).some(x => !x.ok);
+        const hasMissing = cols.some(c => !isValFilled(getStudentGradeVal(st, c.key)));
         let matchesFilter = true;
         if (studentFilterMode === "missing") matchesFilter = hasMissing;
         else if (studentFilterMode === "complete") matchesFilter = !hasMissing;
@@ -3085,10 +2732,14 @@
       const sheetObj = parsedSheets[currentSheetName];
       if (!sheetObj) return;
       const students = sheetObj.students || [];
+      const cols = getActiveGradeCols(sheetObj);
       for (let i = 0; i < students.length; i++) {
-        const empty = studentSlots(sheetObj, students[i]).find(x => !x.ok);
-        const inp = empty && slotInput(i, empty.key);
-        if (inp) { focusInput(inp); return; }
+        for (const c of cols) {
+          if (!isValFilled(getStudentGradeVal(students[i], c.key))) {
+            const inp = document.querySelector(`.grade-input[data-row="${i}"][data-field="${c.key}"]`);
+            if (inp) { inp.focus(); inp.scrollIntoView({ behavior: "smooth", block: "center", inline: "center" }); return; }
+          }
+        }
       }
       showToast("✅ جميع الخانات في هذا القسم مكتملة!");
     }
@@ -3097,7 +2748,6 @@
     // 8. الملاحظات الآلية، التراجع، وضع التقويم فقط
     // =========================================================================
     function syncInlineControlsUI() {
-      renderPhraseChips();
       const lang = appSettings.remarkLang || "en";
       const isAr = lang === "ar";
       document.getElementById("inlineDelayRange").value = appSettings.delayMs || 1000;
@@ -3246,7 +2896,7 @@
       const cols = cands.filter(cc => picked.includes(cc.col)).map(cc => {
         const label = cc.label || ("عمود " + cc.letter);
         return { key: "g_" + cc.col, col: cc.col, label,
-          isExam: /اختبار|الاختبار|امتحان|الامتحان|exam/i.test(label),
+          isExam: /[اإأآ]ختبار|[اإأآ]متحان|exam/i.test(label),
           maxGrade: /\/\s*20|على\s*20|\(20\)/.test(label) ? 20 : 10 };
       });
       sObj.gradeCols = cols;
@@ -3287,9 +2937,8 @@
       if (last.sheet !== currentSheetName) switchSheet(last.sheet, false);
       const st = parsedSheets[last.sheet].students[last.rowIdx];
       if (!st.grades) st.grades = {};
-      if (last.field) st.grades[last.field] = last.oldVal;
+      st.grades[last.field] = last.oldVal;
       st.remark = last.oldRemark;
-      renderSheetsTabs();
       renderTable(parsedSheets[last.sheet]);
       updateClassStats();
       updateGlobalProgressBar();
@@ -3315,475 +2964,100 @@
       bar.style.width = "0%";
     }
 
+
     // =========================================================================
-    // 9. محرك الإدخال بالصوت (متكيف تلقائياً مع أعمدة الملف)
+    // 8-ب. طريقة «نقطة الاختبار فقط»: توليد نقاط التقويم قريبة من نقطة الاختبار
     // =========================================================================
-    let voiceSettings = { lang: "ar-DZ", mode: "all", skipGraded: true, readBack: false, rate: 1, speakNames: true };
-    try { Object.assign(voiceSettings, JSON.parse(safeGetStorage(VOICE_SET_KEY) || "{}")); } catch (e) {}
-    let VS = null;
-    let voiceTtsVoice = null;
+    function examColOf(sheetObj) { return ((sheetObj && sheetObj.gradeCols) || []).find(c => c.isExam) || null; }
+    function contColsOf(sheetObj) { return ((sheetObj && sheetObj.gradeCols) || []).filter(c => !c.isExam); }
 
-    const VOICE_NUM_WORDS = {
-      "صفر": 0, "زيرو": 0, "zero": 0,
-      "واحد": 1, "واحده": 1, "وحده": 1, "un": 1, "one": 1,
-      "اثنين": 2, "اثنان": 2, "اتنين": 2, "زوج": 2, "جوج": 2, "deux": 2, "two": 2,
-      "ثلاثه": 3, "ثلاث": 3, "تلاته": 3, "تلاثه": 3, "trois": 3, "three": 3,
-      "اربعه": 4, "اربع": 4, "ربعه": 4, "quatre": 4, "four": 4,
-      "خمسه": 5, "خمس": 5, "cinq": 5, "five": 5,
-      "سته": 6, "ست": 6, "six": 6,
-      "سبعه": 7, "سبع": 7, "sept": 7, "seven": 7,
-      "ثمانيه": 8, "ثماني": 8, "ثمان": 8, "تمنيه": 8, "تمانيه": 8, "huit": 8, "eight": 8,
-      "تسعه": 9, "تسع": 9, "neuf": 9, "nine": 9,
-      "عشره": 10, "عشر": 10, "dix": 10, "ten": 10,
-      "احدعش": 11, "حداش": 11, "onze": 11, "eleven": 11,
-      "اثناعش": 12, "طناش": 12, "douze": 12, "twelve": 12,
-      "ثلاثطعش": 13, "تلطاش": 13, "treize": 13, "thirteen": 13,
-      "اربعطعش": 14, "ربعطاش": 14, "quatorze": 14, "fourteen": 14,
-      "خمسطعش": 15, "خمسطاش": 15, "quinze": 15, "fifteen": 15,
-      "ستطعش": 16, "سطاش": 16, "seize": 16, "sixteen": 16,
-      "سبعطعش": 17, "سبعطاش": 17, "seventeen": 17,
-      "ثمانطعش": 18, "تمنطاش": 18, "eighteen": 18,
-      "تسعطعش": 19, "تسعطاش": 19, "nineteen": 19,
-      "عشرين": 20, "عشرون": 20, "vingt": 20, "twenty": 20
-    };
-    const VOICE_HALF = new Set(["نص", "نصف", "النص", "النصف", "ونص", "ونصف", "demi", "half"]);
-    const VOICE_QUARTER = new Set(["ربع", "الربع", "وربع", "quart", "quarter"]);
-    const VOICE_POINT = new Set(["فاصله", "فاصل", "virgule", "point", "dot"]);
-    const VOICE_MINUS = new Set(["الا", "غير", "moins"]);
-
-    function voiceNorm(t) {
-      return String(t || "").normalize("NFKC")
-        .replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d))
-        .replace(/[ً-ْـ]/g, "").replace(/[أإآٱ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي")
-        .toLowerCase()
-        // أشكال «النصف» و«الربع» التي قد يكتبها محرك التعرف
-        .replace(/(\d)\s*(?:و\s*)?1\s*[\/\u2044]\s*2/g, "$1 ونص ")
-        .replace(/(\d)\s*(?:و\s*)?1\s*[\/\u2044]\s*4/g, "$1 وربع ")
-        .replace(/(\d{1,2}):30(?!\d)/g, "$1 ونص ")
-        .replace(/(\d{1,2}):15(?!\d)/g, "$1 وربع ")
-        .replace(/(\d)(?=و?(?:نص|ربع))/g, "$1 ")
-        .replace(/(واحد|اثنين|اتنين|زوج|جوج|ثلاثه|تلاته|اربعه|ربعه|خمسه|سته|سبعه|ثمانيه|تمنيه|تسعه|عشره)(?=و(?:نص|ربع))/g, "$1 ")
-        .replace(/(\d),(\d)/g, "$1.$2").replace(/[،,;:!?؟"'«»()\[\]\-–]/g, " ")
-        .replace(/\s+/g, " ").trim();
-    }
-
-    function voiceWordVal(w) {
-      if (VOICE_NUM_WORDS[w] !== undefined) return VOICE_NUM_WORDS[w];
-      if (/^و/.test(w) && VOICE_NUM_WORDS[w.slice(1)] !== undefined) return VOICE_NUM_WORDS[w.slice(1)];
-      if (/^\d+(\.\d+)?$/.test(w)) return Number(w);
-      return null;
-    }
-
-    function parseSpokenGrades(text, maxG = 20) {
-      const n = voiceNorm(text);
-      const tokens = n.split(" ").filter(Boolean);
-      const vals = [];
-      let i = 0;
-      const isAll = /(^| )(الكل|كلها|كلهم|جميع|tout|all)( |$)/.test(n);
-      while (i < tokens.length) {
-        const v = voiceWordVal(tokens[i]);
-        if (v === null) { i++; continue; }
-        i++;
-        let frac = 0;
-        const t1 = tokens[i], t2 = tokens[i + 1];
-        const isAnd = x => x === "و" || x === "et" || x === "and";
-        if (t1 && VOICE_HALF.has(t1)) { frac = 0.5; i += 1; }
-        else if (t1 && isAnd(t1) && t2 && VOICE_HALF.has(t2)) { frac = 0.5; i += 2; }
-        else if (t1 && VOICE_QUARTER.has(t1)) { frac = 0.25; i += 1; }
-        else if (t1 && isAnd(t1) && t2 && VOICE_QUARTER.has(t2)) { frac = 0.25; i += 2; }
-        else if (t1 && VOICE_MINUS.has(t1) && t2 && VOICE_QUARTER.has(t2)) { frac = -0.25; i += 2; }
-        else if (t1 && VOICE_POINT.has(t1) && t2) {
-          const d = voiceWordVal(t2);
-          if (d !== null) { frac = d >= 10 ? d / 100 : d / 10; i += 2; } else i += 1;
-        }
-        const total = Math.round((v + frac) * 100) / 100;
-        if (total >= 0 && total <= maxG) vals.push(total);
+    function nearExamValue(examVal, examMax, colMax) {
+      // القاعدة (على سلم /10): أقل من 5 ← 5 دائماً، من 8 فأكثر ← نفس علامة الاختبار تماماً،
+      // وما بين 5 و8 ← نفس العلامة أو أعلى قليلاً دون تجاوز 8
+      const e10 = Number(examVal) / examMax * 10;
+      let v10;
+      if (e10 < 5) v10 = 5;
+      else if (e10 >= 8) v10 = e10;
+      else {
+        const steps = [0, 0, 0.5, 0.5, 1];
+        v10 = Math.min(e10 + steps[Math.floor(Math.random() * steps.length)], 8);
       }
-      return { values: vals, all: isAll };
+      v10 = Math.min(10, Math.round(v10 * 2) / 2);
+      return Math.max(0, Math.min(colMax, Math.round(v10 * colMax / 10 * 2) / 2));
     }
 
-    function parseVoiceCommand(text) {
-      const n = voiceNorm(text);
-      if (/(^| )(التالي|تالي|تجاوز|تخطي|next|skip|suivant)( |$)/.test(n)) return "next";
-      if (/(^| )(السابق|سابق|رجوع|ارجع|back|previous)( |$)/.test(n)) return "back";
-      if (/(^| )(اعد|اعيد|عاود|كرر|repeat)( |$)/.test(n)) return "repeat";
-      if (/(^| )(غائب|غايب|غائبه|absent)( |$)/.test(n)) return "absent";
-      if (/(^| )(امسح|احذف|مسح|خطا|clear)( |$)/.test(n)) return "clear";
-      if (/(^| )(توقف|قف|وقف|pause|stop)( |$)/.test(n)) return "pause";
-      if (/(^| )(انهاء|خلاص|انتهي|finish|done)( |$)/.test(n)) return "finish";
-      return null;
+    function setGradeInputDom(rowIdx, key, val, isAuto) {
+      const inp = document.querySelector(`.grade-input[data-row="${rowIdx}"][data-field="${key}"]`);
+      if (!inp) return;
+      inp.value = val === "" ? "" : String(val);
+      inp.classList.toggle("filled", val !== "");
+      inp.classList.toggle("auto-gen", !!isAuto && val !== "");
     }
 
-    function voiceSRClass() { return window.SpeechRecognition || window.webkitSpeechRecognition || null; }
-
-    function pickTtsVoice() {
-      if (!("speechSynthesis" in window)) return null;
-      const vs = speechSynthesis.getVoices() || [];
-      voiceTtsVoice = vs.find(v => /^ar[-_]DZ/i.test(v.lang)) || vs.find(v => /^ar/i.test(v.lang)) || null;
-      return voiceTtsVoice;
-    }
-    if ("speechSynthesis" in window) { pickTtsVoice(); speechSynthesis.onvoiceschanged = pickTtsVoice; }
-
-    function speakText(text) {
-      return new Promise(resolve => {
-        if (!("speechSynthesis" in window) || !voiceSettings.speakNames) return resolve(false);
-        if (!voiceTtsVoice) pickTtsVoice();
-        try { speechSynthesis.cancel(); } catch (e) {}
-        const u = new SpeechSynthesisUtterance(text);
-        u.lang = voiceTtsVoice ? voiceTtsVoice.lang : "ar-SA";
-        if (voiceTtsVoice) u.voice = voiceTtsVoice;
-        u.rate = Number(voiceSettings.rate) || 1;
-        let done = false;
-        const fin = () => { if (!done) { done = true; resolve(true); } };
-        u.onend = fin; u.onerror = fin;
-        setTimeout(fin, 1400 + text.length * 140);
-        speechSynthesis.speak(u);
-      });
-    }
-
-    function openVoicePanel() {
-      if (!sheetNamesList.length) { showToast("يرجى استيراد ملف Excel أولاً"); return; }
-      window.alert(navigator.onLine
-        ? "📶 تنبيه: طريقة الإدخال بالصوت تحتاج إلى إنترنت."
-        : "📶 لا يوجد اتصال بالإنترنت الآن.\nطريقة الإدخال بالصوت تحتاج إلى إنترنت.");
-      const sel = document.getElementById("voiceSheetSelect");
-      sel.innerHTML = sheetNamesList.map(n => `<option value="${escapeHtml(n)}" ${n === currentSheetName ? "selected" : ""}>${escapeHtml(n)} (${(parsedSheets[n].students || []).length} تلميذ)</option>`).join("");
-      document.getElementById("voiceLang").value = voiceSettings.lang;
-      document.getElementById("voiceMode").value = voiceSettings.mode;
-      document.getElementById("voiceSkip").checked = !!voiceSettings.skipGraded;
-      document.getElementById("voiceReadBack").checked = !!voiceSettings.readBack;
-      document.getElementById("voiceSpeakNames").checked = voiceSettings.speakNames !== false;
-      document.getElementById("voiceRate").value = voiceSettings.rate;
-      onVoiceSheetChange();
-
-      const SR = voiceSRClass();
-      document.getElementById("voiceSupport").textContent = SR
-        ? "✅ التعرف على الصوت متاح في هذا المتصفح — يمكنك أيضاً استعمال لوحة الأرقام كبديل سريع."
-        : "⚠️ هذا المتصفح لا يدعم التعرف على الصوت؛ يمكنك استخدام نطق الأسماء + لوحة الأرقام المدمجة.";
-
-      document.getElementById("voiceSetup").classList.remove("hidden");
-      document.getElementById("voiceSession").classList.add("hidden");
-      document.getElementById("voiceEnd").classList.add("hidden");
-      document.getElementById("voiceModal").classList.add("open");
-    }
-
-    function onVoiceSheetChange() {
-      const sName = document.getElementById("voiceSheetSelect").value;
-      const sObj = parsedSheets[sName];
-      const list = (sObj && sObj.students) || [];
-      document.getElementById("voiceStart").innerHTML = list.map((st, i) => `<option value="${i}">${i + 1}. ${escapeHtml(st.lastName)} ${escapeHtml(st.firstName)}</option>`).join("");
-
-      const box = document.getElementById("voiceFieldsContainer");
-      const gCols = (sObj && sObj.gradeCols) || [];
-      box.innerHTML = gCols.map(gc => {
-        const checked = !(continuousOnlyMode && gc.isExam);
-        return `<label style="display:flex; align-items:center; gap:6px; padding:7px; border-radius:10px; background:var(--surface-elevated);">
-          <input type="checkbox" class="voice-field-cb" value="${gc.key}" ${checked ? "checked" : ""} />
-          <span>${escapeHtml(gc.label)}</span>
-        </label>`;
-      }).join("");
-    }
-
-    function startVoiceSession() {
-      voiceSettings.lang = document.getElementById("voiceLang").value;
-      voiceSettings.mode = document.getElementById("voiceMode").value;
-      voiceSettings.skipGraded = document.getElementById("voiceSkip").checked;
-      voiceSettings.readBack = document.getElementById("voiceReadBack").checked;
-      voiceSettings.speakNames = document.getElementById("voiceSpeakNames").checked;
-      voiceSettings.rate = Number(document.getElementById("voiceRate").value) || 1;
-      safeSetStorage(VOICE_SET_KEY, JSON.stringify(voiceSettings));
-
-      const sheet = document.getElementById("voiceSheetSelect").value;
-      const sObj = parsedSheets[sheet];
-      const selectedKeys = Array.from(document.querySelectorAll(".voice-field-cb:checked")).map(cb => cb.value);
-      const selectedCols = (sObj.gradeCols || []).filter(gc => selectedKeys.includes(gc.key));
-      if (!selectedCols.length) { showToast("اختر خانة واحدة على الأقل"); return; }
-      if (sheet !== currentSheetName) switchSheet(sheet, true);
-
-      VS = {
-        sheet, cols: selectedCols, mode: voiceSettings.mode, skipGraded: voiceSettings.skipGraded,
-        idx: parseInt(document.getElementById("voiceStart").value, 10) || 0,
-        pending: [], fieldPos: 0, done: new Set(), rec: null, paused: false, finished: false, keyBuf: ""
-      };
-      document.getElementById("voiceSetup").classList.add("hidden");
-      document.getElementById("voiceSession").classList.remove("hidden");
-      document.getElementById("voiceKeypad").classList.remove("open");
-
-      if (!voiceSRClass()) {
-        document.getElementById("voiceKeypad").classList.add("open");
-        voiceSetOrb("keypad", "⌨️ أدخل النقاط بلوحة الأرقام");
-      }
-      voiceGoto(VS.idx);
-    }
-
-    function voiceStudents() { return (parsedSheets[VS.sheet] && parsedSheets[VS.sheet].students) || []; }
-    function voiceHasAll(st) { return VS.cols.every(c => isValFilled(getStudentGradeVal(st, c.key))); }
-    function voiceNextIdx(from, dir) {
-      const list = voiceStudents();
-      let i = from;
-      while (true) {
-        i += dir;
-        if (i < 0 || i >= list.length) return -1;
-        if (dir < 0 || !VS.skipGraded || !voiceHasAll(list[i])) return i;
-      }
-    }
-
-    function voiceSetOrb(cls, label) {
-      const orb = document.getElementById("voiceOrb");
-      if (orb) orb.className = "voice-orb " + cls;
-      document.getElementById("voiceOrbLabel").textContent = label || "";
-    }
-
-    async function voiceGoto(idx) {
-      if (!VS) return;
-      const list = voiceStudents();
-      if (idx < 0 || idx >= list.length) { voiceFinish(); return; }
-      voiceStopListening();
-      VS.idx = idx; VS.pending = []; VS.fieldPos = 0;
-      lastStudentIdx = idx;
-      voiceRender();
-      const st = list[idx];
-      voiceSetOrb("speak", "🔊 أنطق الاسم...");
-      let txt = `${st.lastName} ${st.firstName}`;
-      if (VS.mode === "field") txt += "، " + VS.cols[VS.fieldPos].label;
-      await speakText(txt);
-      if (!VS || VS.paused || VS.finished) return;
-      voiceStartListening();
-    }
-
-    function voiceStartListening() {
-      if (!VS || VS.paused || VS.finished) return;
-      const SR = voiceSRClass();
-      if (!SR) return;
-      voiceStopListening();
-      const rec = new SR();
-      rec.lang = voiceSettings.lang || "ar-DZ";
-      rec.interimResults = true;
-      rec.continuous = false;
-      let handled = false;
-      rec.onstart = () => voiceSetOrb("listen", "🎤 أستمع... اقرأ النقاط");
-      rec.onresult = ev => {
-        if (handled || !VS) return;
-        let finalTxt = "", interimTxt = "";
-        for (let i = 0; i < ev.results.length; i++) {
-          if (ev.results[i].isFinal) finalTxt += " " + ev.results[i][0].transcript;
-          else interimTxt += " " + ev.results[i][0].transcript;
-        }
-        const shown = (finalTxt || interimTxt).trim();
-        document.getElementById("voiceHeard").textContent = shown ? `«${shown}»` : "";
-        if (finalTxt.trim()) { handled = true; voiceProcessText(finalTxt.trim()); }
-      };
-      rec.onerror = ev => {
-        document.getElementById("voiceDiag").textContent = ev.error === "not-allowed" ? "⚠️ يرجى السماح بالميكروفون أو استخدام لوحة الأرقام" : (ev.error === "network" ? "📶 لا يوجد إنترنت: الإدخال بالصوت يحتاج إلى إنترنت" : "");
-      };
-      rec.onend = () => {
-        VS.rec = null;
-        if (VS && !VS.paused && !VS.finished && !handled) {
-          setTimeout(() => { if (VS && !VS.paused && !VS.finished && !VS.rec) voiceStartListening(); }, 350);
-        }
-      };
-      VS.rec = rec;
-      try { rec.start(); } catch (e) {}
-    }
-
-    function voiceStopListening() {
-      if (VS && VS.rec) { const r = VS.rec; VS.rec = null; try { r.abort(); } catch (e) {} }
-    }
-
-    function voicePushToTalk() { if (!VS) return; VS.paused = false; voiceStartListening(); }
-
-    async function voiceMicTest() {
-      const out = document.getElementById("voiceTestOut");
-      const SR = voiceSRClass();
-      if (!SR) { out.textContent = "⚠️ هذا المتصفح لا يدعم التعرف على الصوت. استعمل Google Chrome."; return; }
-      out.textContent = "⏳ جاري طلب إذن الميكروفون...";
-      try {
-        if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
-          const st = await navigator.mediaDevices.getUserMedia({ audio: true });
-          st.getTracks().forEach(t => t.stop());
-        }
-      } catch (e) {
-        out.textContent = "⚠️ لم يُسمح بالميكروفون. اسمح للمتصفح بالميكروفون وأعد المحاولة.";
-        return;
-      }
-      const rec = new SR();
-      rec.lang = document.getElementById("voiceLang").value || "ar-DZ";
-      rec.interimResults = true;
-      let heard = "";
-      rec.onstart = () => { out.textContent = "🟢 تكلم الآن: قل مثلاً «عشرة، سبعة ونص، ثمانية»"; };
-      rec.onresult = ev => {
-        heard = Array.from(ev.results).map(r => r[0].transcript).join(" ");
-        out.textContent = "سمعت: «" + heard + "»";
-      };
-      rec.onerror = ev => { out.textContent = "⚠️ خطأ في الميكروفون: " + ev.error; };
-      rec.onend = () => {
-        if (!heard) return;
-        const p = parseSpokenGrades(heard, 20);
-        out.textContent = `سمعت: «${heard}» ← النقاط: ${p.values.length ? p.values.join(" | ") : "لا أرقام"} ${p.values.length ? "✅" : "❌"}`;
-      };
-      try { rec.start(); } catch (e) { out.textContent = "⚠️ " + e.message; }
-    }
-
-    function voiceProcessText(text) {
-      if (!VS || VS.finished) return;
-      const cmd = parseVoiceCommand(text);
-      const maxG = Math.max(...VS.cols.map(c => c.maxGrade || 10));
-      const parsed = parseSpokenGrades(text, maxG);
-      if (!parsed.values.length && cmd) { voiceCommand(cmd); return; }
-      if (!parsed.values.length) {
-        document.getElementById("voiceDiag").textContent = "لم أسمع رقماً واضحاً، أعد القراءة أو استعمل لوحة الأرقام";
-        voiceStartListening();
-        return;
-      }
-      document.getElementById("voiceDiag").textContent = "";
-      const need = VS.mode === "field" ? 1 : (VS.cols.length - VS.pending.length);
-      const vals = parsed.all ? new Array(need).fill(parsed.values[0]) : parsed.values.slice(0, need);
-      voiceAcceptValues(vals);
-    }
-
-    async function voiceAcceptValues(vals) {
-      if (VS.mode === "field") {
-        const col = VS.cols[VS.fieldPos];
-        const v = Math.min(col.maxGrade || 10, vals[0]);
-        voiceWriteGrades(VS.idx, { [col.key]: v });
-        VS.fieldPos++;
-        voiceRender();
-        if (VS.fieldPos >= VS.cols.length) return voiceAfterStudent();
-        voiceStopListening();
-        voiceSetOrb("speak", "🔊 " + VS.cols[VS.fieldPos].label);
-        await speakText(VS.cols[VS.fieldPos].label);
-        voiceStartListening();
-        return;
-      }
-      VS.pending.push(...vals);
-      voiceRender();
-      if (VS.pending.length < VS.cols.length) { voiceStartListening(); return; }
-      const obj = {};
-      VS.cols.forEach((c, i) => { obj[c.key] = Math.min(c.maxGrade || 10, VS.pending[i]); });
-      voiceWriteGrades(VS.idx, obj);
-      voiceAfterStudent();
-    }
-
-    async function voiceAfterStudent() {
-      voiceStopListening();
-      VS.done.add(VS.idx);
-      voiceRender();
-      if (voiceSettings.readBack) {
-        const st = voiceStudents()[VS.idx];
-        await speakText(VS.cols.map(c => getStudentGradeVal(st, c.key)).join("، "));
-      }
-      if (!VS || VS.paused) return;
-      const nx = voiceNextIdx(VS.idx, 1);
-      if (nx < 0) voiceFinish(); else voiceGoto(nx);
-    }
-
-    function voiceWriteGrades(idx, obj) {
-      const sheetObj = parsedSheets[VS.sheet];
-      const st = voiceStudents()[idx];
-      if (!st) return;
+    function fillContinuousFromExam(sheetObj, st, rowIdx) {
+      const ex = examColOf(sheetObj);
+      if (!ex) return;
+      const conts = contColsOf(sheetObj);
       if (!st.grades) st.grades = {};
-      lastStudentIdx = idx;
-      Object.entries(obj).forEach(([k, v]) => {
-        undoStack.push({ sheet: VS.sheet, rowIdx: idx, field: k, oldVal: getStudentGradeVal(st, k), oldRemark: st.remark });
-        st.grades[k] = v;
-      });
-      if (sheetObj.remarkCol) {
-        const avg10 = computeStudentNormalizedAvg(st, getActiveGradeCols(sheetObj));
-        if (avg10 !== null) st.remark = getRemarkForAvg(avg10);
-      }
-      updateUndoButton();
-      if (currentSheetName === VS.sheet) {
-        renderTable(sheetObj);
-        updateClassStats();
-      }
-      updateGlobalProgressBar();
-      autoSaveSession(true);
-    }
-
-    function voiceCommand(c) {
-      if (!VS) return;
-      if (c === "next") { const nx = voiceNextIdx(VS.idx, 1); nx < 0 ? voiceFinish() : voiceGoto(nx); }
-      else if (c === "back") { const pv = voiceNextIdx(VS.idx, -1); if (pv >= 0) voiceGoto(pv); }
-      else if (c === "repeat") { voiceGoto(VS.idx); }
-      else if (c === "absent") {
-        const sheetObj = parsedSheets[VS.sheet];
-        const st = voiceStudents()[VS.idx];
-        if (st && sheetObj.remarkCol) {
-          st.remark = appSettings.remarkLang === "ar" ? "غائب" : "absent";
-          renderTable(sheetObj);
-          autoSaveSession(true);
+      const ev = getStudentGradeVal(st, ex.key);
+      const onScreen = sheetObj === parsedSheets[currentSheetName];
+      conts.forEach(c => {
+        const isAuto = !!(st.auto && st.auto[c.key]);
+        const cur = getStudentGradeVal(st, c.key);
+        if (!isValFilled(ev)) {
+          if (isAuto) {
+            st.grades[c.key] = "";
+            delete st.auto[c.key];
+            if (onScreen) setGradeInputDom(rowIdx, c.key, "", false);
+          }
+          return;
         }
-        showToast("تم تسجيل غائب ✓");
-        const nx = voiceNextIdx(VS.idx, 1); nx < 0 ? voiceFinish() : voiceGoto(nx);
+        if (isValFilled(cur) && !isAuto) return;   // نقطة أدخلها الأستاذ يدوياً: لا تُمسّ
+        const v = nearExamValue(ev, ex.maxGrade || 10, c.maxGrade || 10);
+        st.grades[c.key] = v;
+        if (!st.auto) st.auto = {};
+        st.auto[c.key] = true;
+        if (onScreen) setGradeInputDom(rowIdx, c.key, v, true);
+      });
+    }
+
+    function generateAllFromExam() {
+      const sObj = parsedSheets[currentSheetName];
+      const ex = examColOf(sObj);
+      if (!ex || !contColsOf(sObj).length) { showToast("هذا القسم لا يحتوي على خانة اختبار مع خانات تقويم"); return; }
+      let n = 0;
+      (sObj.students || []).forEach((st, i) => {
+        if (isValFilled(getStudentGradeVal(st, ex.key))) { fillContinuousFromExam(sObj, st, i); evaluateStudentRemark(i); n++; }
+      });
+      updateClassStats(); updateGlobalProgressBar(); applyTableFilters(); autoSaveSession(true);
+      showToast(n ? `✅ تم توليد نقاط التقويم لـ ${n} تلميذ — يمكنك تعديل أي نقطة` : "أدخل نقاط الاختبار أولاً");
+    }
+
+    function clearGeneratedGrades() {
+      const sObj = parsedSheets[currentSheetName];
+      let n = 0;
+      (sObj.students || []).forEach((st, i) => {
+        if (!st.auto) return;
+        Object.keys(st.auto).forEach(k => { st.grades[k] = ""; setGradeInputDom(i, k, "", false); n++; });
+        st.auto = {};
+        evaluateStudentRemark(i);
+      });
+      updateClassStats(); updateGlobalProgressBar(); applyTableFilters(); autoSaveSession(true);
+      showToast(n ? "تم مسح النقاط المولَّدة (النقاط التي أدخلتها يدوياً بقيت)" : "لا توجد نقاط مولَّدة");
+    }
+
+    function updateExamBar() {
+      const bar = document.getElementById("examModeBar");
+      if (!bar) return;
+      if (currentMethod !== "exam") { bar.classList.add("hidden"); return; }
+      bar.classList.remove("hidden");
+      const sObj = parsedSheets[currentSheetName];
+      const txt = document.getElementById("examModeText");
+      if (sObj && examColOf(sObj) && contColsOf(sObj).length) {
+        txt.innerHTML = "🎯 أدخل <b>نقطة الاختبار</b> فقط، وتُملأ نقاط التقويم تلقائياً قريبة منها أو أعلى قليلاً (الخانات الزرقاء المتقطعة). يمكنك تعديل أي نقطة، والنقطة التي تكتبها بنفسك لا تتغيّر أبداً.";
+      } else {
+        txt.textContent = "هذا القسم لا يحتوي على خانة اختبار مع خانات تقويم، فيُدخَل كما هو في الملف.";
       }
-      else if (c === "clear") {
-        const obj = {}; VS.cols.forEach(col => { obj[col.key] = ""; });
-        voiceWriteGrades(VS.idx, obj);
-        voiceGoto(VS.idx);
-      }
-      else if (c === "pause") voicePause(true);
-      else if (c === "finish") voiceFinish();
-    }
-
-    function voicePause(on) {
-      if (!VS) return;
-      VS.paused = on;
-      if (on) { voiceStopListening(); voiceSetOrb("pause", "⏸ متوقف مؤقتاً"); }
-      else { voiceGoto(VS.idx); }
-      voiceRender();
-    }
-
-    function voiceToggleKeypad() { document.getElementById("voiceKeypad").classList.toggle("open"); }
-
-    function voiceKey(k) {
-      if (!VS) return;
-      const curCol = VS.mode === "field" ? VS.cols[VS.fieldPos] : VS.cols[Math.min(VS.pending.length, VS.cols.length - 1)];
-      const maxG = (curCol && curCol.maxGrade) || 10;
-      if (k === "del") VS.keyBuf = VS.keyBuf.slice(0, -1);
-      else if (k === "half") VS.keyBuf = (VS.keyBuf || "0").replace(/\..*$/, "") + ".5";
-      else if (k === "ok") {
-        const v = parseFloat(VS.keyBuf);
-        VS.keyBuf = "";
-        if (!isNaN(v) && v >= 0 && v <= maxG) voiceAcceptValues([v]);
-      } else if (VS.keyBuf.length < 4) VS.keyBuf += k;
-      document.getElementById("voiceKeyBuf").textContent = VS.keyBuf || "—";
-    }
-
-    function voiceRender() {
-      if (!VS) return;
-      const list = voiceStudents(), st = list[VS.idx];
-      if (!st) return;
-      document.getElementById("voiceProgressText").textContent = `التلميذ ${VS.idx + 1} / ${list.length} — سُجّل ${VS.done.size}`;
-      document.getElementById("voiceProgressBar").style.width = `${Math.round(((VS.idx + 1) / list.length) * 100)}%`;
-      document.getElementById("voiceStudentNum").textContent = `#${VS.idx + 1}`;
-      document.getElementById("voiceStudentName").textContent = `${st.lastName} ${st.firstName}`;
-      document.getElementById("voiceStudentMeta").textContent = st.dob ? `تاريخ الميلاد: ${st.dob}` : "";
-      document.getElementById("voiceGrades").innerHTML = VS.cols.map((c, i) => {
-        let v = getStudentGradeVal(st, c.key), cls = "";
-        if (VS.mode === "all" && i < VS.pending.length) { v = VS.pending[i]; cls = "pending"; }
-        const active = VS.mode === "field" ? i === VS.fieldPos : i === VS.pending.length;
-        const shown = (v === "" || v === undefined || v === null) ? "—" : v;
-        return `<div class="voice-grade-btn ${cls} ${active && !VS.paused ? "active" : ""} ${shown !== "—" ? "filled" : ""}"><small style="text-align:center;">${escapeHtml(c.label)}</small><b style="font-size:20px;">${shown}</b></div>`;
-      }).join("");
-      document.getElementById("voicePauseBtn").textContent = VS.paused ? "▶️ متابعة" : "⏸ إيقاف";
-    }
-
-    function voiceFinish() {
-      if (!VS) return;
-      VS.finished = true;
-      voiceStopListening();
-      autoSaveSession(true);
-      const remain = voiceStudents().filter(st => !voiceHasAll(st)).length;
-      document.getElementById("voiceSession").classList.add("hidden");
-      document.getElementById("voiceEnd").classList.remove("hidden");
-      document.getElementById("voiceEndText").textContent = `القسم ${VS.sheet}: تم تسجيل نقاط ${VS.done.size} تلميذ. المتبقي بدون نقاط كاملة: ${remain}.`;
-    }
-
-    function closeVoicePanel() {
-      if (VS) { VS.finished = true; voiceStopListening(); autoSaveSession(true); }
-      try { speechSynthesis.cancel(); } catch (e) {}
-      VS = null;
-      document.getElementById("voiceModal").classList.remove("open");
     }
 
     // =========================================================================
@@ -3798,10 +3072,11 @@
 
       sheetNamesList.forEach(sName => {
         const sObj = parsedSheets[sName];
+        const cols = getActiveGradeCols(sObj);
         const students = sObj.students || [];
         let cnt = 0, samples = [];
         students.forEach((st, idx) => {
-          const empty = studentSlots(sObj, st).filter(x => !x.ok);
+          const empty = cols.filter(c => !isValFilled(getStudentGradeVal(st, c.key)));
           if (empty.length) {
             cnt += empty.length;
             if (samples.length < 4) samples.push(`${st.lastName} ${st.firstName}`);
@@ -3828,7 +3103,8 @@
       if (!firstMissingTarget) return;
       if (firstMissingTarget.sheetName !== currentSheetName) switchSheet(firstMissingTarget.sheetName, true);
       setTimeout(() => {
-        focusInput(slotInput(firstMissingTarget.rowIdx, firstMissingTarget.field));
+        const inp = document.querySelector(`.grade-input[data-row="${firstMissingTarget.rowIdx}"][data-field="${firstMissingTarget.field}"]`);
+        if (inp) { inp.focus(); inp.scrollIntoView({ behavior: "smooth", block: "center", inline: "center" }); }
       }, 120);
     }
 
@@ -3948,11 +3224,6 @@
           .hdr td { font-weight: 800; font-size: 12px; }
         </style></head><body>${pagesHtml}<script>window.onload=function(){setTimeout(function(){window.print();},250);};<\/script></body></html>`;
 
-      if (window.__NOQATI_APP__) {
-        const page = html.replace(/<script>[\s\S]*<\/script>/, "");
-        window.open(URL.createObjectURL(new Blob([page], { type: "text/html" })));
-        return;
-      }
       const win = window.open("", "_blank");
       if (win) { win.document.write(html); win.document.close(); }
       else { showToast("يرجى السماح بفتح النوافذ المنبثقة لطباعة PDF"); }
@@ -3981,8 +3252,6 @@
       safeRemoveStorage(SESSION_KEY);
       await clearOriginalBinaryFromIDB();
       document.getElementById("documentWrapper").classList.add("hidden");
-      document.getElementById("actionsPanel").classList.add("hidden");
-      closeSuggest();
       document.getElementById("sheetsBar").classList.add("hidden");
       document.getElementById("welcomeScreen").classList.remove("hidden");
       document.getElementById("autoSaveBadge").classList.add("hidden");
@@ -4043,22 +3312,10 @@
         pendingResumeData = saved;
       }
     } catch (e) {}
-
-    // ===== داخل تطبيق Android: تنبيه التحديث =====
-    if (window.__NOQATI_APP__) {
-      if (window.APP_BUILD && navigator.onLine) {
-        fetch("https://api.github.com/repos/MohTayebz/bimoo/releases/latest")
-          .then(r => r.ok ? r.json() : null)
-          .then(rel => {
-            const latest = rel && parseInt(String(rel.tag_name).split(".").pop(), 10);
-            if (latest > window.APP_BUILD && window.confirm("يوجد تحديث جديد للتطبيق. هل تريد تنزيله الآن؟")) {
-              window.location.href = "https://github.com/MohTayebz/bimoo/releases/latest/download/Noqati.apk";
-            }
-          })
-          .catch(() => {});
-      }
-    } else if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
-      window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+  </script>
+  <script>
+    if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
+      window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(e => console.warn("SW:", e)));
     }
   </script>
 </body>
