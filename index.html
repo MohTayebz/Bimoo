@@ -407,6 +407,14 @@
     .step-box.done { border-color: var(--success); }
     .step-box.locked { opacity: 0.55; pointer-events: none; }
 
+    .step-box.locked { filter: grayscale(0.7); }
+    .big-step { margin-top: 14px; }
+    .step3-tools { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+    .save-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    .save-big { display: flex !important; flex-direction: column; align-items: center; gap: 3px; padding: 16px !important; font-size: 17px !important; font-weight: 900 !important; border-radius: 16px !important; width: 100%; }
+    .save-big small { font-size: 11.5px; font-weight: 700; opacity: .85; }
+    .step-box.locked .step-num { background: #64748b; }
+
     .step-head {
       display: flex;
       align-items: center;
@@ -1048,10 +1056,6 @@
   <nav class="toolbar no-print" aria-label="شريط الأدوات">
     <input type="file" id="excelFileInput" accept=".xlsx,.csv" style="display:none" />
 
-    <button type="button" class="btn btn-primary" onclick="document.getElementById('excelFileInput').click()">
-      📂 استيراد Excel
-    </button>
-
     <button type="button" class="btn btn-danger" id="btnDeleteFile" onclick="openDeleteModal()" disabled>
       🗑️ حذف الملف
     </button>
@@ -1060,26 +1064,6 @@
       <button type="button" class="theme-btn active" id="btnThemeLight" onclick="setTheme('light')">☀️ أبيض</button>
       <button type="button" class="theme-btn" id="btnThemeDark" onclick="setTheme('dark')">🌙 داكن</button>
     </div>
-
-    <button type="button" class="btn btn-outline" id="btnContinuousMode" onclick="toggleContinuousMode()" disabled>
-      🎯 التقويم فقط: مغلق
-    </button>
-
-    <button type="button" class="btn btn-outline" id="btnColumns" onclick="openColumnsModal()">
-      🧭 أعمدة القسم
-    </button>
-
-    <button type="button" class="btn btn-danger" id="btnUndo" onclick="undoLastAction()" disabled>
-      ↩️ تراجع
-    </button>
-
-    <button type="button" class="btn btn-success" id="btnExportExcel" onclick="checkMissingBeforeExportExcel()" disabled>
-      💾 حفظ الملف Excel
-    </button>
-
-    <button type="button" class="btn btn-dark" id="btnExportPDF" onclick="exportAllSheetsToPDF()" disabled>
-      📄 حفظ PDF (كل الأقسام)
-    </button>
   </nav>
 
   <!-- ==================== 5. خطوات العمل (إدخال يدوي + إدخال بالصوت فقط) ==================== -->
@@ -1136,6 +1120,38 @@
       </div>
     </section>
 
+    <!-- شاشة الترحيب -->
+    <section id="welcomeScreen" class="welcome-card">
+      <div style="font-size:44px; margin-bottom:10px;">📊</div>
+      <h2 style="margin:0 0 8px; font-size:19px; font-weight:900;">حجز نقاط التلاميذ — متكيف مع كل ملفات الرقمنة (100% أوفلاين)</h2>
+      <p style="margin:0; font-size:13.5px; color:var(--text-muted); font-weight:600;">
+        استورد أي ملف كشف نقاط مستخرج من موقع الرقمنة (taqiim.education.dz) بصيغة .xlsx، سيتكيف البرنامج تلقائياً مع أعمدته الأصلية فقط دون إضافة أي خانة، ويحفظه بنفس التنسيق والشكل حرفياً.
+      </p>
+      <div class="features-grid">
+        <div class="feature-item">🧩 تكيف تلقائي مع كل ملف Excel بدون زيادة</div>
+        <div class="feature-item">💾 حفظ تلقائي فوري وعودة لآخر قسم</div>
+        <div class="feature-item">⌨️ 3 طرق إدخال سهلة ومرقمة بالخطوات</div>
+        <div class="feature-item">✅ حفظ Excel بنفس التنسيق والشكل حرفياً</div>
+      </div>
+      <div style="display:flex; justify-content:center; gap:8px; flex-wrap:wrap;">
+        <button type="button" class="btn btn-primary" onclick="document.getElementById('excelFileInput').click()">📂 استيراد ملف Excel</button>
+      </div>
+    </section>
+
+    <!-- ==================== الخطوة 3 ==================== -->
+    <section class="step-box locked big-step" id="step3Box">
+      <div class="step-head">
+        <span class="step-num" id="step3Num">3</span>
+        <div>
+          <div class="step-title">الخطوة 3: أدخل النقاط والملاحظات</div>
+          <div class="step-sub" id="step3Status">🔒 أكمل الخطوتين 1 و 2 أولاً</div>
+        </div>
+      </div>
+      <div class="step3-tools">
+        <button type="button" class="btn btn-danger" id="btnUndo" onclick="undoLastAction()" disabled>↩️ تراجع</button>
+        <button type="button" class="btn btn-outline" id="btnColumns" onclick="openColumnsModal()">🧭 أعمدة القسم</button>
+        <button type="button" class="btn btn-outline" id="btnContinuousMode" onclick="toggleContinuousMode()" disabled>🎯 التقويم فقط: مغلق</button>
+      </div>
     <!-- لغة الملاحظات الآلية -->
     <div class="tools-card">
       <span style="font-size:12px; font-weight:800; color:var(--text-muted);">🌐 لغة الملاحظات الآلية:</span>
@@ -1161,24 +1177,6 @@
 
     <!-- شريط الأقسام -->
     <div id="sheetsBar" class="sheets-bar hidden"></div>
-
-    <!-- شاشة الترحيب -->
-    <section id="welcomeScreen" class="welcome-card">
-      <div style="font-size:44px; margin-bottom:10px;">📊</div>
-      <h2 style="margin:0 0 8px; font-size:19px; font-weight:900;">حجز نقاط التلاميذ — متكيف مع كل ملفات الرقمنة (100% أوفلاين)</h2>
-      <p style="margin:0; font-size:13.5px; color:var(--text-muted); font-weight:600;">
-        استورد أي ملف كشف نقاط مستخرج من موقع الرقمنة (taqiim.education.dz) بصيغة .xlsx، سيتكيف البرنامج تلقائياً مع أعمدته الأصلية فقط دون إضافة أي خانة، ويحفظه بنفس التنسيق والشكل حرفياً.
-      </p>
-      <div class="features-grid">
-        <div class="feature-item">🧩 تكيف تلقائي مع كل ملف Excel بدون زيادة</div>
-        <div class="feature-item">💾 حفظ تلقائي فوري وعودة لآخر قسم</div>
-        <div class="feature-item">⌨️ إدخال يدوي ذكي + 🎤 إدخال بالصوت</div>
-        <div class="feature-item">✅ حفظ Excel بنفس التنسيق والشكل حرفياً</div>
-      </div>
-      <div style="display:flex; justify-content:center; gap:8px; flex-wrap:wrap;">
-        <button type="button" class="btn btn-primary" onclick="document.getElementById('excelFileInput').click()">📂 استيراد ملف Excel</button>
-      </div>
-    </section>
 
     <!-- لوحة الإحصائيات والجدول -->
     <main id="documentWrapper" class="hidden">
@@ -1235,6 +1233,23 @@
         </div>
       </div>
     </main>
+    </section>
+
+    <!-- ==================== الخطوة 4 ==================== -->
+    <section class="step-box locked big-step" id="step4Box">
+      <div class="step-head">
+        <span class="step-num" id="step4Num">4</span>
+        <div>
+          <div class="step-title">الخطوة 4: احفظ الملف لرفعه إلى الرقمنة</div>
+          <div class="step-sub" id="step4Status">🔒 أدخل بعض النقاط أولاً</div>
+        </div>
+      </div>
+      <div class="save-grid">
+        <button type="button" class="btn btn-success save-big" id="btnExportExcel" onclick="checkMissingBeforeExportExcel()" disabled>💾 حفظ ملف Excel<small>بنفس تنسيق الرقمنة حرفياً</small></button>
+        <button type="button" class="btn btn-dark save-big" id="btnExportPDF" onclick="exportAllSheetsToPDF()" disabled>📄 حفظ PDF<small>كل الأقسام</small></button>
+      </div>
+    </section>
+
   </div>
 
   <!-- ==================== 7. نوافذ التصدير، النقص، الاستئناف والحذف ==================== -->
@@ -1492,6 +1507,7 @@
     });
 
     function updateGlobalProgressBar() {
+      try { updateStepLocks(); } catch (e) {}
       const pctEl = document.getElementById("gpPctText");
       const fillEl = document.getElementById("gpLineFill");
       const cellsEl = document.getElementById("gpCellsCount");
@@ -2409,7 +2425,6 @@
     function updateStepsUI() {
       const hasFile = sheetNamesList.length > 0;
       document.getElementById("step1Box").classList.toggle("done", hasFile);
-      document.getElementById("step2Box").classList.toggle("locked", !hasFile);
       document.getElementById("step1Num").textContent = hasFile ? "✓" : "1";
       document.getElementById("step1Status").textContent = hasFile
         ? `تم: ${originalFileName} — ${sheetNamesList.length} قسم`
@@ -2417,12 +2432,44 @@
       document.getElementById("step1Btn").textContent = hasFile ? "🔄 تغيير ملف Excel" : "📂 استيراد ملف Excel";
       document.getElementById("step2Status").textContent = !hasFile
         ? "استورد ملف Excel أولاً لفتح هذه الخطوة"
-        : (currentMethod === "exam" ? "الطريقة الحالية: إدخال علامة الاختبار — تُولَّد التقويمات والملاحظة ويمكنك تعديلها" : currentMethod === "groups" ? "الطريقة الحالية: المجموعات المتدرجة — لكل مجموعة تقويمات وملاحظة" : "الطريقة الحالية: إدخال يدوي — يمكنك التبديل في أي وقت");
+        : (currentMethod === "exam" ? "الطريقة الحالية: إدخال علامة الاختبار — تُولَّد التقويمات والملاحظة ويمكنك تعديلها" : currentMethod === "groups" ? "الطريقة الحالية: المجموعات المتدرجة — لكل مجموعة تقويمات وملاحظة" : currentMethod === "manual" ? "الطريقة الحالية: إدخال يدوي — يمكنك التبديل في أي وقت" : "👇 اختر إحدى الطرق الثلاث لتنتقل إلى الخطوة 3");
       document.getElementById("mManual").classList.toggle("active", hasFile && currentMethod === "manual");
       document.getElementById("mExam").classList.toggle("active", hasFile && currentMethod === "exam");
       document.getElementById("mGroups").classList.toggle("active", hasFile && currentMethod === "groups");
       updateExamBar();
       updateGroupsPanel();
+      updateStepLocks();
+    }
+
+    // أقفال الخطوات: لا يمكن تخطي أي خطوة
+    function stepCounts() {
+      let total = 0, filled = 0, remarks = 0;
+      sheetNamesList.forEach(sn => {
+        const sObj = parsedSheets[sn];
+        if (!sObj) return;
+        const cols = getActiveGradeCols(sObj);
+        (sObj.students || []).forEach(st => {
+          cols.forEach(c => { total++; if (isValFilled(getStudentGradeVal(st, c.key))) filled++; });
+          if (sObj.remarkCol) { total += cols.length ? 0 : 1; if (st.remark && String(st.remark).trim()) { remarks++; if (!cols.length) filled++; } }
+        });
+      });
+      return { total, filled, remarks };
+    }
+    function updateStepLocks() {
+      const hasFile = sheetNamesList.length > 0;
+      const hasMethod = hasFile && !!currentMethod;
+      const c = stepCounts();
+      const hasData = hasFile && (c.filled > 0 || c.remarks > 0);
+      const set = (id, locked, done) => { const el = document.getElementById(id); if (el) { el.classList.toggle("locked", locked); el.classList.toggle("done", !locked && done); } };
+      set("step2Box", !hasFile, hasMethod);
+      set("step3Box", !hasMethod, hasMethod && c.total > 0 && c.filled >= c.total);
+      set("step4Box", !hasData, false);
+      const pct = c.total ? Math.round(c.filled / c.total * 100) : 0;
+      const s3 = document.getElementById("step3Status"), s4 = document.getElementById("step4Status");
+      if (s3) s3.textContent = !hasFile ? "🔒 أكمل الخطوتين 1 و 2 أولاً" : !hasMethod ? "🔒 اختر طريقة الإدخال في الخطوة 2" : (pct >= 100 ? "✅ اكتملت كل النقاط" : `أدخل النقاط والملاحظات — اكتمل ${pct}%`);
+      if (s4) s4.textContent = !hasData ? "🔒 أدخل بعض النقاط أولاً" : "جاهز: احفظ ملف Excel ثم PDF إن أردت";
+      document.getElementById("step3Num").textContent = (hasMethod && c.total > 0 && c.filled >= c.total) ? "✓" : "3";
+      ["btnExportExcel", "btnExportPDF"].forEach(id => { const b = document.getElementById(id); if (b) b.disabled = !hasData; });
     }
 
     function chooseInputMethod(method) {
@@ -2464,6 +2511,7 @@
     document.getElementById("excelFileInput").addEventListener("change", async function (e) {
       const file = e.target.files && e.target.files[0];
       if (!file) return;
+      currentMethod = "";
       try {
         originalFileName = file.name;
         let res;
@@ -2496,13 +2544,10 @@
     });
 
     function activateLoadedWorkbook(targetSheetIdx = 0, scrollStudentIdx = 0) {
-      currentMethod = "manual";
       document.getElementById("welcomeScreen").classList.add("hidden");
       document.getElementById("documentWrapper").classList.remove("hidden");
       document.getElementById("btnDeleteFile").disabled = false;
       document.getElementById("btnContinuousMode").disabled = false;
-      document.getElementById("btnExportExcel").disabled = false;
-      document.getElementById("btnExportPDF").disabled = false;
       renderSheetsTabs();
       const safeIdx = Math.max(0, Math.min(sheetNamesList.length - 1, targetSheetIdx));
       switchSheet(sheetNamesList[safeIdx], false);
@@ -2773,7 +2818,13 @@
       document.querySelectorAll(".remark-input").forEach(inp => {
         inp.setAttribute("autocomplete", "off");
         inp.addEventListener("focus", () => showRemarkSuggest(inp));
-        inp.addEventListener("input", () => showRemarkSuggest(inp));
+        inp.addEventListener("input", () => {
+          if (inp.value.length === 1) {
+            const first = remarkSuggestionsFor(inp.value)[0];
+            if (first) { pickRemarkSuggestion(parseInt(inp.dataset.row, 10), first); return; }
+          }
+          showRemarkSuggest(inp);
+        });
         inp.addEventListener("blur", () => setTimeout(hideRemarkSuggest, 120));
         inp.addEventListener("keydown", ev => {
           if (ev.key === "Enter") {
@@ -3894,6 +3945,7 @@
         document.getElementById("gradesTable").classList.add("hide-exam");
       }
 
+      currentMethod = currentMethod || "manual";
       activateLoadedWorkbook(activeSheetIdx, lastStudentIdx);
       pendingResumeData = null;
       showToast(`تم استئناف العمل في قسم (${currentSheetName}) ✓`);
