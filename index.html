@@ -415,6 +415,19 @@
     .save-big small { font-size: 11.5px; font-weight: 700; opacity: .85; }
     .step-box.locked .step-num { background: #64748b; }
 
+    .remark-input.remark-big { height: 40px; font-size: 15px; border: 2px dashed var(--border); background: var(--surface-elevated); min-width: 160px; }
+    .remark-who { font-size: 14px; font-weight: 900; margin: 0 0 4px; color: var(--text-main); text-align: right; }
+    .floating-save {
+      position: fixed; right: 12px; bottom: 14px; z-index: 300;
+      display: flex; align-items: center; gap: 8px;
+      padding: 12px 18px; border-radius: 18px; border: 2.5px solid #0a0a0a;
+      background: #10b981; color: #fff; font-family: inherit; font-size: 15px; font-weight: 900;
+      box-shadow: 4px 4px 0 #0a0a0a; cursor: pointer;
+    }
+    .floating-save:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 #0a0a0a; }
+    .floating-save.off { background: #94a3b8; }
+    [data-theme="dark"] .floating-save { border-color: #fff; box-shadow: 4px 4px 0 #fff; }
+
     .step-head {
       display: flex;
       align-items: center;
@@ -2469,6 +2482,7 @@
       if (s3) s3.textContent = !hasFile ? "🔒 أكمل الخطوتين 1 و 2 أولاً" : !hasMethod ? "🔒 اختر طريقة الإدخال في الخطوة 2" : (pct >= 100 ? "✅ اكتملت كل النقاط" : `أدخل النقاط والملاحظات — اكتمل ${pct}%`);
       if (s4) s4.textContent = !hasData ? "🔒 أدخل بعض النقاط أولاً" : "جاهز: احفظ ملف Excel ثم PDF إن أردت";
       document.getElementById("step3Num").textContent = (hasMethod && c.total > 0 && c.filled >= c.total) ? "✓" : "3";
+      const fs = document.getElementById("floatingSave"); if (fs) fs.classList.toggle("off", !hasData);
       ["btnExportExcel", "btnExportPDF"].forEach(id => { const b = document.getElementById(id); if (b) b.disabled = !hasData; });
     }
 
@@ -2648,7 +2662,8 @@
         if (sheetObj.remarkCol) {
           tds += `
             <td class="remark-cell">
-              <input type="text" class="remark-input" style="direction:${isAr ? "rtl" : "ltr"}; text-align:${isAr ? "right" : "left"};" data-row="${idx}" value="${escapeHtml(st.remark)}" placeholder="..." />
+              ${(sheetObj.gradeCols || []).length ? "" : `<div class="remark-who">${escapeHtml(((st.lastName || "") + " " + (st.firstName || "")).trim() || ("تلميذ " + (idx + 1)))}</div>`}
+              <input type="text" class="remark-input${(sheetObj.gradeCols || []).length ? "" : " remark-big"}" style="direction:${isAr ? "rtl" : "ltr"}; text-align:${isAr ? "right" : "left"};" data-row="${idx}" value="${escapeHtml(st.remark)}" placeholder="..." />
             </td>`;
         }
         if (sheetObj.dobCol) {
@@ -3978,6 +3993,15 @@
   <script>
     if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
       window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(e => console.warn("SW:", e)));
+    }
+  </script>
+  <button type="button" class="floating-save off no-print" id="floatingSave" onclick="floatingSaveClick()">💾 حفظ Excel</button>
+  <script>
+    function floatingSaveClick() {
+      if (!sheetNamesList.length) { showToast("الخطوة 1: استورد ملف Excel أولاً"); return; }
+      const b = document.getElementById("btnExportExcel");
+      if (b && b.disabled) { showToast("أدخل بعض النقاط أولاً ثم احفظ الملف"); return; }
+      checkMissingBeforeExportExcel();
     }
   </script>
 </body>
