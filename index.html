@@ -1230,10 +1230,11 @@
 
       <div id="examModeBar" class="tools-card hidden no-print" style="background:rgba(14,165,233,0.08); flex-direction:column; align-items:stretch; gap:8px;">
         <div id="examModeText" style="font-size:12.5px; font-weight:800; line-height:1.7;"></div>
-        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+        <div id="examGenButtons" style="display:flex; flex-wrap:wrap; gap:8px;">
           <button type="button" class="btn btn-success" onclick="generateAllFromExam()">🎲 توليد نقاط التقويم للجميع</button>
           <button type="button" class="btn btn-outline" onclick="clearGeneratedGrades()">🧹 مسح النقاط المولَّدة</button>
         </div>
+        <button type="button" id="examRevealBtn" class="btn btn-success hidden" onclick="revealContinuousColumns()" style="font-size:14px; font-weight:900;">📂 إظهار كل التقويمات</button>
       </div>
 
       <div class="sheet-card">
@@ -2496,6 +2497,8 @@
         const sObj = parsedSheets[currentSheetName];
         if (!examColOf(sObj) || !contColsOf(sObj).length) {
           showToast("هذا القسم لا يحتوي على خانة اختبار مع خانات تقويم؛ ستعمل الطريقة في الأقسام التي تحتويها");
+        } else {
+          renderTable(sObj);
         }
         document.getElementById("documentWrapper").scrollIntoView({ behavior: "smooth", block: "start" });
         setTimeout(() => {
@@ -2611,6 +2614,7 @@
         hdr.style.display = "none";
         hdr.innerHTML = "";
       }
+      if (sheetObj.examFocusRevealed === undefined) sheetObj.examFocusRevealed = false;
       renderTable(sheetObj);
       updateExamBar();
       updateGroupsPanel();
@@ -2623,20 +2627,25 @@
       if (save) autoSaveSession();
     }
 
+    function examFocusActive(sheetObj) {
+      return currentMethod === "exam" && !!examColOf(sheetObj) && contColsOf(sheetObj).length > 0 && !sheetObj.examFocusRevealed;
+    }
+
     function renderTable(sheetObj) {
       const thead = document.getElementById("gradesHead");
       const tbody = document.getElementById("gradesBody");
       const isAr = appSettings.remarkLang === "ar";
-      const gCols = sheetObj.gradeCols || [];
+      const focus = examFocusActive(sheetObj);
+      const gCols = focus ? (sheetObj.gradeCols || []).filter(c => c.isExam) : (sheetObj.gradeCols || []);
       const students = sheetObj.students || [];
 
       let thHtml = `<th class="student-name-cell">اللقب والاسم</th>`;
       gCols.forEach(gc => {
         thHtml += `<th class="${gc.isExam ? "exam-col" : ""}">${escapeHtml(gc.label)}</th>`;
       });
-      if (sheetObj.remarkCol) thHtml += `<th>${escapeHtml(sheetObj.remarkLabel || "الملاحظات")}</th>`;
-      if (sheetObj.dobCol) thHtml += `<th>تاريخ الميلاد</th>`;
-      if (sheetObj.idCol) thHtml += `<th>رقم التعريف</th>`;
+      if (sheetObj.remarkCol && !focus) thHtml += `<th>${escapeHtml(sheetObj.remarkLabel || "الملاحظات")}</th>`;
+      if (sheetObj.dobCol && !focus) thHtml += `<th>تاريخ الميلاد</th>`;
+      if (sheetObj.idCol && !focus) thHtml += `<th>رقم التعريف</th>`;
       thead.innerHTML = `<tr>${thHtml}</tr>`;
 
       const frag = document.createDocumentFragment();
@@ -2659,17 +2668,17 @@
             </td>`;
         });
 
-        if (sheetObj.remarkCol) {
+        if (sheetObj.remarkCol && !focus) {
           tds += `
             <td class="remark-cell">
               ${(sheetObj.gradeCols || []).length ? "" : `<div class="remark-who">${escapeHtml(((st.lastName || "") + " " + (st.firstName || "")).trim() || ("تلميذ " + (idx + 1)))}</div>`}
               <input type="text" class="remark-input${(sheetObj.gradeCols || []).length ? "" : " remark-big"}" style="direction:${isAr ? "rtl" : "ltr"}; text-align:${isAr ? "right" : "left"};" data-row="${idx}" value="${escapeHtml(st.remark)}" placeholder="..." />
             </td>`;
         }
-        if (sheetObj.dobCol) {
+        if (sheetObj.dobCol && !focus) {
           tds += `<td style="font-size:11.5px; color:var(--text-muted); font-weight:700;">${escapeHtml(st.dob)}</td>`;
         }
-        if (sheetObj.idCol) {
+        if (sheetObj.idCol && !focus) {
           tds += `<td style="font-size:11px; color:var(--text-muted); font-family:monospace;">${escapeHtml(st.id)}</td>`;
         }
 
@@ -2738,7 +2747,10 @@
           if (currentMethod === "exam") {
             const shObj = parsedSheets[currentSheetName];
             const ex = examColOf(shObj);
-            if (ex && ex.key === field) fillContinuousFromExam(shObj, st, rowIdx);
+            if (ex && ex.key === field) {
+              fillContinuousFromExam(shObj, st, rowIdx);
+              checkExamFocusComplete(shObj);
+            }
           }
           evaluateStudentRemark(rowIdx);
           updateClassStats();
@@ -3264,11 +3276,41 @@
       bar.classList.remove("hidden");
       const sObj = parsedSheets[currentSheetName];
       const txt = document.getElementById("examModeText");
+      const gen = document.getElementById("examGenButtons");
+      const reveal = document.getElementById("examRevealBtn");
       if (sObj && examColOf(sObj) && contColsOf(sObj).length) {
-        txt.innerHTML = "🎯 أدخل <b>علامة الاختبار</b> والبرنامج يدخل لك <b>التقويمات والملاحظة</b> (الخانات الزرقاء المتقطعة). يمكنك تعديل أي نقطة، والنقطة التي تكتبها بنفسك لا تتغيّر أبداً.";
+        const focus = examFocusActive(sObj);
+        txt.innerHTML = focus
+          ? "🎯 أدخل <b>علامة الاختبار</b> لكل تلميذ. بعد اكتمال القسم ستظهر لك كل التقويمات والملاحظات تلقائياً للمراجعة والتعديل."
+          : "🎯 التقويمات والملاحظة مُولَّدة من علامة الاختبار (الخانات الزرقاء المتقطعة). يمكنك تعديل أي نقطة، والنقطة التي تكتبها بنفسك لا تتغيّر أبداً.";
+        if (gen) gen.classList.toggle("hidden", focus);
+        if (reveal) reveal.classList.toggle("hidden", !focus);
       } else {
         txt.textContent = "هذا القسم لا يحتوي على خانة اختبار مع خانات تقويم، فيُدخَل كما هو في الملف.";
+        if (gen) gen.classList.add("hidden");
+        if (reveal) reveal.classList.add("hidden");
       }
+    }
+
+    function checkExamFocusComplete(sObj) {
+      if (!examFocusActive(sObj)) return;
+      const ex = examColOf(sObj);
+      const sts = sObj.students || [];
+      if (sts.length && sts.every(st => isValFilled(getStudentGradeVal(st, ex.key)))) {
+        showToast("✅ اكتملت نقاط الاختبار! اضغط «إظهار كل التقويمات» لمراجعتها وتعديلها");
+        updateExamBar();
+      }
+    }
+
+    function revealContinuousColumns() {
+      const sObj = parsedSheets[currentSheetName];
+      if (!sObj) return;
+      sObj.examFocusRevealed = true;
+      (sObj.students || []).forEach((st, i) => fillContinuousFromExam(sObj, st, i));
+      renderTable(sObj);
+      updateExamBar();
+      updateClassStats(); updateGlobalProgressBar(); autoSaveSession(true);
+      showToast("📂 ظهرت كل التقويمات والملاحظة — يمكنك تعديل أي نقطة");
     }
 
 
