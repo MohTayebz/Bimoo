@@ -1,7 +1,15 @@
 <!DOCTYPE html>
+<!--
+  حجز نقاط الرقمنة — Created By MohTayeb (mohtay2021@gmail.com)
+  جميع الحقوق محفوظة لصاحب العمل الأصلي. منشور في مستودع GitHub: MohTayebz/bimoo
+  Build fingerprint: a2e093163ff4980d — 2026-12-12
+  هذه البصمة تثبت تاريخ وملكية هذه النسخة من الملف.
+-->
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
+  <meta name="build-fingerprint" content="a2e093163ff4980d" />
+  <meta name="author" content="MohTayeb (mohtay2021@gmail.com)" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0a0a0a" />
   <link rel="manifest" href="manifest.webmanifest" />
@@ -961,6 +969,43 @@
 
     .grade-input.auto-gen { background: rgba(14, 165, 233, 0.16) !important; border-style: dashed !important; }
 
+    /* وضع إدخال نقطة الاختبار فقط (قائمة الأسماء + علامة صح) */
+    .grades-table.exam-names-only { min-width: 100%; }
+    .exam-only-row-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 4px 6px;
+      min-height: 36px;
+    }
+    .exam-only-name {
+      font-size: 14px;
+      font-weight: 800;
+      text-align: right;
+      flex: 1;
+    }
+    .exam-check-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--success);
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 900;
+      flex-shrink: 0;
+      box-shadow: 0 2px 6px rgba(5, 150, 105, 0.30);
+    }
+    .exam-inline-input {
+      width: 82px !important;
+      height: 36px !important;
+      font-size: 16px !important;
+      flex-shrink: 0;
+    }
+
     .toast {
       position: fixed;
       bottom: 20px;
@@ -1391,6 +1436,7 @@
     let activeSheetIdx = 0;
     let currentSheetName = "";
     let lastStudentIdx = 0;
+    let activeExamEntryRow = null;
     let currentMethod = "";
     let continuousOnlyMode = false;
     let studentFilterMode = "all";
@@ -2489,28 +2535,27 @@
 
     function chooseInputMethod(method) {
       if (!sheetNamesList.length) { showToast("يرجى استيراد ملف Excel أولاً (الخطوة 1)"); return; }
+      clearTimeout(autoAdvanceTimer);
+      resetTimerBar();
+      activeExamEntryRow = null;
       currentMethod = method;
+      const sObj = parsedSheets[currentSheetName];
+      if (method === "exam" && sObj) {
+        sObj.examFocusRevealed = false;
+      }
       updateStepsUI();
       if (method === "groups") {
+        if (sObj) renderTable(sObj);
         document.getElementById("documentWrapper").scrollIntoView({ behavior: "smooth", block: "start" });
       } else if (method === "exam") {
-        const sObj = parsedSheets[currentSheetName];
-        if (!examColOf(sObj) || !contColsOf(sObj).length) {
-          showToast("هذا القسم لا يحتوي على خانة اختبار مع خانات تقويم؛ ستعمل الطريقة في الأقسام التي تحتويها");
-        } else {
-          renderTable(sObj);
+        if (!examColOf(sObj)) {
+          showToast("هذا القسم لا يحتوي على خانة اختبار؛ ستعمل الطريقة في الأقسام التي تحتويها");
         }
+        if (sObj) renderTable(sObj);
+        updateExamBar();
         document.getElementById("documentWrapper").scrollIntoView({ behavior: "smooth", block: "start" });
-        setTimeout(() => {
-          const ex = examColOf(parsedSheets[currentSheetName]);
-          if (!ex) return;
-          const sts = parsedSheets[currentSheetName].students || [];
-          let idx = sts.findIndex(st => !isValFilled(getStudentGradeVal(st, ex.key)));
-          if (idx < 0) idx = 0;
-          const inp = document.querySelector(`.grade-input[data-row="${idx}"][data-field="${ex.key}"]`);
-          if (inp) { inp.focus(); inp.scrollIntoView({ behavior: "smooth", block: "center", inline: "center" }); }
-        }, 250);
       } else {
+        if (sObj) renderTable(sObj);
         document.getElementById("documentWrapper").scrollIntoView({ behavior: "smooth", block: "start" });
         setTimeout(() => {
           const cols = getActiveGradeCols(parsedSheets[currentSheetName]);
@@ -2602,6 +2647,7 @@
     }
 
     function switchSheet(name, save = true) {
+      activeExamEntryRow = null;
       currentSheetName = name;
       activeSheetIdx = Math.max(0, sheetNamesList.indexOf(name));
       document.querySelectorAll(".sheet-tab").forEach(b => b.classList.toggle("active", b.textContent === name));
@@ -2628,16 +2674,88 @@
     }
 
     function examFocusActive(sheetObj) {
-      return currentMethod === "exam" && !!examColOf(sheetObj) && contColsOf(sheetObj).length > 0 && !sheetObj.examFocusRevealed;
+      return currentMethod === "exam" && !!examColOf(sheetObj) && !sheetObj.examFocusRevealed;
+    }
+
+    function openExamInputForStudent(rowIdx) {
+      clearTimeout(autoAdvanceTimer);
+      resetTimerBar();
+      const sheetObj = parsedSheets[currentSheetName];
+      if (!sheetObj || !examFocusActive(sheetObj)) return;
+      const ex = examColOf(sheetObj);
+      if (!ex) return;
+      activeExamEntryRow = rowIdx;
+      lastStudentIdx = rowIdx;
+      renderTable(sheetObj);
+      const inp = document.querySelector(`.grade-input[data-row="${rowIdx}"][data-field="${ex.key}"]`);
+      if (inp) {
+        inp.focus();
+        inp.select();
+        inp.scrollIntoView({ behavior: "smooth", block: "center", inline: "center" });
+      }
+    }
+
+    function finishExamNameEntry() {
+      clearTimeout(autoAdvanceTimer);
+      resetTimerBar();
+      if (activeExamEntryRow === null) return;
+      activeExamEntryRow = null;
+      const sheetObj = parsedSheets[currentSheetName];
+      if (sheetObj && examFocusActive(sheetObj)) {
+        renderTable(sheetObj);
+        checkExamFocusComplete(sheetObj);
+      }
     }
 
     function renderTable(sheetObj) {
       const thead = document.getElementById("gradesHead");
       const tbody = document.getElementById("gradesBody");
+      const tableEl = document.getElementById("gradesTable");
       const isAr = appSettings.remarkLang === "ar";
       const focus = examFocusActive(sheetObj);
+      if (tableEl) tableEl.classList.toggle("exam-names-only", focus);
       const gCols = focus ? (sheetObj.gradeCols || []).filter(c => c.isExam) : (sheetObj.gradeCols || []);
       const students = sheetObj.students || [];
+
+      if (focus) {
+        const ex = examColOf(sheetObj);
+        thead.innerHTML = `<tr><th class="student-name-cell">أسماء التلاميذ (اضغط على الاسم لإدخال نقطة الاختبار)</th></tr>`;
+        const frag = document.createDocumentFragment();
+        students.forEach((st, idx) => {
+          const tr = document.createElement("tr");
+          tr.id = `student-row-${idx}`;
+          const fullName = [st.lastName, st.firstName].filter(Boolean).join(" ").trim() || `تلميذ ${idx + 1}`;
+          const escName = escapeHtml(fullName);
+          const val = ex ? getStudentGradeVal(st, ex.key) : "";
+          const isDone = isValFilled(val);
+          const isEditing = (activeExamEntryRow === idx);
+
+          if (isEditing && ex) {
+            tr.classList.add("active-student-row");
+            tr.innerHTML = `
+              <td class="student-name-cell" onclick="openExamInputForStudent(${idx})">
+                <div class="exam-only-row-wrap">
+                  <span class="exam-only-name">${escName}</span>
+                  <input type="text" inputmode="decimal" class="grade-input exam-inline-input ${val !== "" ? "filled" : ""}" data-row="${idx}" data-field="${ex.key}" data-max="${ex.maxGrade || 10}" value="${val}" placeholder="/${ex.maxGrade || 10}" onclick="event.stopPropagation()" />
+                </div>
+              </td>`;
+          } else {
+            tr.innerHTML = `
+              <td class="student-name-cell" onclick="openExamInputForStudent(${idx})">
+                <div class="exam-only-row-wrap">
+                  <span class="exam-only-name">${escName}</span>
+                  ${isDone ? '<span class="exam-check-badge" title="تم إدخال نقطة الاختبار">✓</span>' : ''}
+                </div>
+              </td>`;
+          }
+          frag.appendChild(tr);
+        });
+        tbody.innerHTML = "";
+        tbody.appendChild(frag);
+        attachInputListeners();
+        applyTableFilters();
+        return;
+      }
 
       let thHtml = `<th class="student-name-cell">اللقب والاسم</th>`;
       gCols.forEach(gc => {
@@ -2713,7 +2831,26 @@
           this.select();
         });
 
-        input.addEventListener("blur", () => autoSaveSession(false));
+        input.addEventListener("blur", function () {
+          autoSaveSession(false);
+          const rowIdx = parseInt(this.dataset.row, 10);
+          const shObj = parsedSheets[currentSheetName];
+          if (shObj && examFocusActive(shObj)) {
+            setTimeout(() => {
+              if (activeExamEntryRow === rowIdx) finishExamNameEntry();
+            }, 140);
+          }
+        });
+
+        input.addEventListener("keydown", function (ev) {
+          if (ev.key === "Enter") {
+            const shObj = parsedSheets[currentSheetName];
+            if (shObj && examFocusActive(shObj)) {
+              ev.preventDefault();
+              finishExamNameEntry();
+            }
+          }
+        });
 
         input.addEventListener("input", function () {
           clearTimeout(autoAdvanceTimer);
@@ -2866,6 +3003,10 @@
 
     function advanceCursorSmartly(rowIdx, currentField) {
       const sheetObj = parsedSheets[currentSheetName];
+      if (examFocusActive(sheetObj)) {
+        finishExamNameEntry();
+        return;
+      }
       if (currentMethod === "exam") {
         const ex = examColOf(sheetObj);
         if (ex) {
@@ -2937,13 +3078,17 @@
       if (!sheetObj) return;
       const students = sheetObj.students || [];
       const cols = getActiveGradeCols(sheetObj);
+      const focus = examFocusActive(sheetObj);
+      const ex = focus ? examColOf(sheetObj) : null;
 
       students.forEach((st, idx) => {
         const rowEl = document.getElementById(`student-row-${idx}`);
         if (!rowEl) return;
         const nameStr = `${st.lastName} ${st.firstName} ${st.id}`.toLowerCase();
         const matchesSearch = !q || nameStr.includes(q);
-        const hasMissing = cols.some(c => !isValFilled(getStudentGradeVal(st, c.key)));
+        const hasMissing = (focus && ex)
+          ? !isValFilled(getStudentGradeVal(st, ex.key))
+          : cols.some(c => !isValFilled(getStudentGradeVal(st, c.key)));
         let matchesFilter = true;
         if (studentFilterMode === "missing") matchesFilter = hasMissing;
         else if (studentFilterMode === "complete") matchesFilter = !hasMissing;
@@ -2955,6 +3100,19 @@
       const sheetObj = parsedSheets[currentSheetName];
       if (!sheetObj) return;
       const students = sheetObj.students || [];
+      if (examFocusActive(sheetObj)) {
+        const ex = examColOf(sheetObj);
+        if (ex) {
+          for (let i = 0; i < students.length; i++) {
+            if (!isValFilled(getStudentGradeVal(students[i], ex.key))) {
+              openExamInputForStudent(i);
+              return;
+            }
+          }
+        }
+        showToast("✅ جميع نقاط الاختبار في هذا القسم مكتملة!");
+        return;
+      }
       const cols = getActiveGradeCols(sheetObj);
       for (let i = 0; i < students.length; i++) {
         for (const c of cols) {
@@ -3160,6 +3318,7 @@
       if (last.sheet !== currentSheetName) switchSheet(last.sheet, false);
       const st = parsedSheets[last.sheet].students[last.rowIdx];
       if (!st.grades) st.grades = {};
+      activeExamEntryRow = null;
       st.grades[last.field] = last.oldVal;
       st.remark = last.oldRemark;
       renderTable(parsedSheets[last.sheet]);
@@ -3278,15 +3437,21 @@
       const txt = document.getElementById("examModeText");
       const gen = document.getElementById("examGenButtons");
       const reveal = document.getElementById("examRevealBtn");
-      if (sObj && examColOf(sObj) && contColsOf(sObj).length) {
+      if (sObj && examColOf(sObj)) {
         const focus = examFocusActive(sObj);
+        const hasCont = contColsOf(sObj).length > 0;
         txt.innerHTML = focus
-          ? "🎯 أدخل <b>علامة الاختبار</b> لكل تلميذ. بعد اكتمال القسم ستظهر لك كل التقويمات والملاحظات تلقائياً للمراجعة والتعديل."
-          : "🎯 التقويمات والملاحظة مُولَّدة من علامة الاختبار (الخانات الزرقاء المتقطعة). يمكنك تعديل أي نقطة، والنقطة التي تكتبها بنفسك لا تتغيّر أبداً.";
-        if (gen) gen.classList.toggle("hidden", focus);
-        if (reveal) reveal.classList.toggle("hidden", !focus);
+          ? "🎯 اضغط على اسم أي تلميذ لإدخال <b>علامة الاختبار</b>، وستظهر علامة ✓ بجانب اسمه فور الإدخال."
+          : (hasCont
+              ? "🎯 التقويمات والملاحظة مُولَّدة من علامة الاختبار (الخانات الزرقاء المتقطعة). يمكنك تعديل أي نقطة، والنقطة التي تكتبها بنفسك لا تتغيّر أبداً."
+              : "🎯 تم عرض الجدول الكامل للقسم.");
+        if (gen) gen.classList.toggle("hidden", focus || !hasCont);
+        if (reveal) {
+          reveal.textContent = hasCont ? "📂 إظهار كل التقويمات" : "📂 إظهار الجدول الكامل";
+          reveal.classList.toggle("hidden", !focus);
+        }
       } else {
-        txt.textContent = "هذا القسم لا يحتوي على خانة اختبار مع خانات تقويم، فيُدخَل كما هو في الملف.";
+        txt.textContent = "هذا القسم لا يحتوي على خانة اختبار، فيُدخَل كما هو في الملف.";
         if (gen) gen.classList.add("hidden");
         if (reveal) reveal.classList.add("hidden");
       }
@@ -3303,6 +3468,7 @@
     }
 
     function revealContinuousColumns() {
+      activeExamEntryRow = null;
       const sObj = parsedSheets[currentSheetName];
       if (!sObj) return;
       sObj.examFocusRevealed = true;
